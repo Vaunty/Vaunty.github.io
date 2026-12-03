@@ -42,6 +42,9 @@ jobs:
           test -f dist/index.html
           test -f dist/hero.js
           test -f dist/assets/mascot.glb
+          test -s dist/assets/mascot-rigged-arm-review.glb
+          test ! -e dist/assets/mascot-rigged.glb
+          test ! -e dist/assets/mascot-rigged-body-review.glb
           test -f dist/assets/vending-machine.glb
           test -f dist/assets/mobile-bubble.glb
           test -f dist/assets/poster.webp

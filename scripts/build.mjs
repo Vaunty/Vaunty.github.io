@@ -6,6 +6,8 @@ import { packGlbLossless, splitGlbByRoots } from './pack-glb.mjs';
 import { finishBustSurfaces } from './frog/bust-finish/apply.mjs';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const RELEASE_FROG = 'mascot-rigged-arm-review.glb';
+const REVIEW_FROGS = ['mascot-rigged.glb', 'mascot-rigged-body-review.glb'];
 const WORLD_ASSETS = [
   { name: 'playlist-props.glb', label: 'Playlist world props', prefix: 'Prop_', output: 'world-props', effect: name => name.slice('Prop_'.length).toLowerCase().replaceAll('_', '-') },
   { name: 'frog-outfits.glb', label: 'Frog world outfits', prefix: 'Outfit_', output: 'world-outfits', effect: name => name.slice('Outfit_'.length).toLowerCase() },
@@ -45,19 +47,16 @@ export async function buildSite(directory = projectRoot, { rigReview = false } =
   const nativeHints = metafile.outputs['dist/app.js'].imports
     .filter(dependency => dependency.kind === 'import-statement' && !dependency.external)
     .map(dependency => '<link rel="modulepreload" href="' + posix.relative('dist', dependency.path) + '" />');
-  let html = (await readFile(join(root, 'index.html'), 'utf8'))
+  const html = (await readFile(join(root, 'index.html'), 'utf8'))
+    .replace(/<link\b[^>]*\brel="preload"[^>]*\bhref="assets\/mascot\.glb"[^>]*>\s*/g, '')
     .replace(appHint, [...nativeHints, appHint].join('\n'));
-  if (rigReview) html = html.replace(/<link\b[^>]*\brel="preload"[^>]*\bhref="assets\/mascot\.glb"[^>]*>\s*/g, '');
   await writeFile(join(output, 'index.html'), html);
-  // The full-body derivatives are available only in an explicit local review
-  // build (?glb=assets/<name>.glb). The original bust remains the default
-  // until visual approval; the body-review candidate (shorts) and the
-  // arm-review candidate (shorts + smooth wrist weights) are further opt-ins.
-  const reviewFrogs = ['mascot-rigged.glb', 'mascot-rigged-body-review.glb', 'mascot-rigged-arm-review.glb'].map(name => join(root, 'assets', name));
-  const worldMasters = WORLD_ASSETS.map(({ name }) => join(root, 'assets', name));
+  // Packed frogs and per-world chunks are written below from their source masters.
+  const masters = [RELEASE_FROG, ...REVIEW_FROGS, ...WORLD_ASSETS.map(asset => asset.name)];
+  const masterPaths = new Set(masters.map(name => join(root, 'assets', name)));
   await cp(join(root, 'assets'), join(output, 'assets'), {
     recursive: true,
-    filter: source => (rigReview || !reviewFrogs.includes(resolve(source))) && !worldMasters.includes(resolve(source)),
+    filter: source => !masterPaths.has(resolve(source)),
   });
   const bustPath = join(output, 'assets/mascot.glb');
   const originalBust = await readFile(bustPath);
@@ -100,14 +99,16 @@ export async function buildSite(directory = projectRoot, { rigReview = false } =
   if (propEffects && outfitEffects && [...propEffects].sort().join() !== [...outfitEffects].sort().join()) {
     throw new Error('Playlist prop and frog outfit worlds do not match');
   }
-  if (rigReview) {
-    for (const source of reviewFrogs) {
-      const bytes = await readFile(source).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
-      if (!bytes) continue;
-      const frog = await packGlbLossless(bytes), name = source.slice(join(root, 'assets').length + 1);
-      await writeFile(join(output, 'assets', name), frog.bytes);
-      console.log(`Review frog GLB ${name}: ${frog.stats.inputBytes.toLocaleString('en-US')} -> ${frog.stats.outputBytes.toLocaleString('en-US')} bytes (lossless meshopt)`);
-    }
+  const frogs = rigReview ? [RELEASE_FROG, ...REVIEW_FROGS] : [RELEASE_FROG];
+  for (const name of frogs) {
+    const bytes = await readFile(join(root, 'assets', name)).catch(error => {
+      if (error.code === 'ENOENT' && name !== RELEASE_FROG) return null;
+      throw error;
+    });
+    if (!bytes) continue;
+    const frog = await packGlbLossless(bytes);
+    await writeFile(join(output, 'assets', name), frog.bytes);
+    console.log(`Frog GLB ${name}: ${frog.stats.inputBytes.toLocaleString('en-US')} -> ${frog.stats.outputBytes.toLocaleString('en-US')} bytes (lossless meshopt)`);
   }
 }
 

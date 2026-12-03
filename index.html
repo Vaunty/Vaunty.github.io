@@ -12,10 +12,9 @@
       if (document.documentElement.dataset.portfolioBoot === 'pending') document.documentElement.dataset.portfolioBoot = 'basic';
     }, { once: true });
   }
-  // Select the review loading treatment before the first paint, not after the
-  // module/GLB downloads. The original bust poster does not represent this scene.
-  if (/^assets\/mascot-rigged(?:-(?:body|arm)-review)?\.glb$/.test(new URLSearchParams(location.search).get('glb') || '')) {
-    document.documentElement.classList.add('mascot-review');
+  // The archived poster belongs only to the explicitly selected bust.
+  if (new URLSearchParams(location.search).get('glb') === 'assets/mascot.glb') {
+    document.documentElement.classList.add('legacy-bust');
   }
 </script>
 <title>Matthew Ngoy · Projects, research & experience</title>
@@ -92,7 +91,7 @@
   .mascot-ready .mascot-poster { opacity: 0; visibility: hidden; transition: none; }
   .mascot-fallback .mascot-canvas { display: none; }
   .mascot-fallback .mascot-poster { opacity: 1; visibility: visible; }
-  .mascot-review .mascot-poster, .vending-hero:not(.mascot-fallback) .mascot-poster { display: none; }
+  html:not(.legacy-bust) .mascot-poster, .vending-hero:not(.mascot-fallback) .mascot-poster { display: none; }
   .mascot-loading { display: none; position: absolute; inset: 0; place-content: center; padding: 2rem; color: #526357; text-align: center; font-size: .9rem; pointer-events: none; }
   .mascot-fallback .mascot-loading { display: grid; }
   .vending-hero:not(.mascot-ready).is-answering .mascot-loading { display: none; }
@@ -1491,7 +1490,7 @@
       <p class="subtitle header-subtitle-short">Cybersecurity &amp; AI systems</p>
     </header>
 
-    <section class="hero-card vending-hero" id="hero" data-view="home" data-stack-section data-mascot data-mascot-glb="assets/mascot.glb">
+    <section class="hero-card vending-hero" id="hero" data-view="home" data-stack-section data-mascot data-mascot-glb="assets/mascot-rigged-arm-review.glb">
       <div class="experience-shell" inert>
       <div class="mascot-companion">
       <div class="companion-top-bar">

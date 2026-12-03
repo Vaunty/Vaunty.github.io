@@ -480,7 +480,7 @@ const manifest = {
   blendCopy: 'scripts/frog/arm-review/mascot-rigged-arm-review.blend (shorts rule + wrist rule + sleeve shoulder rule + forearm volume + arm and sleeve shape keys)', weights: 'scripts/frog/arm-review/arm-weights.json',
   sleeveWeightsJson: 'scripts/frog/arm-review/arm-sleeve-weights.json',
   shapes: 'scripts/frog/arm-review/arm-sleeve-shapes.json', supersedes: 'scripts/frog/arm-review/arm-motion-shapes.json (arm-motion pass)',
-  optIn: 'Review only: ?glb=assets/mascot-rigged-arm-review.glb in a --rig-review build. Never the default model.',
+  runtime: 'The production build packs this full-body mascot for the homepage and animated section guide.',
 };
 await writeFile(MANIFEST, JSON.stringify(manifest, null, 1) + '\n');
 console.log(JSON.stringify({ sha256: manifest.sha256, bytes: manifest.bytes, baseShape: manifest.baseShape, sleeveWeights: manifest.sleeveWeights, morphTargets: { Hand: Object.keys(handTargets.added), Sleeves: Object.keys(sleeveTargets.added) }, widened, output: relative(repo, OUTPUT) }, null, 1));

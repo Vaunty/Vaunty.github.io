@@ -213,7 +213,7 @@ test('used controls are suppressed for the session and activity dismisses a live
   f.dom.window.close();
 });
 
-test('vending hints anchor outside the fallback menu or whole key bank in default, mobile and rig-review layouts', () => {
+test('vending hints anchor outside the fallback menu or whole key bank in default and full-body mobile layouts', () => {
   const modes = [
     { name: 'fallback', width: 320, configure(f) {
       f.hero.classList.remove('mascot-ready');
@@ -224,8 +224,7 @@ test('vending hints anchor outside the fallback menu or whole key bank in defaul
       bank.classList.add('vending-controls', 'vending-projected');
       rect(bank, 410, 170, 180, 260);
     }, anchor: 'projected-bank', placement: 'right' },
-    { name: 'rig-review mobile', width: 320, configure(f) {
-      f.document.documentElement.classList.add('mascot-review');
+    { name: 'full-body mobile', width: 320, configure(f) {
       const bank = f.document.querySelector('.home-selections nav');
       bank.classList.add('vending-controls', 'vending-projected');
       rect(bank, 190, 130, 116, 230);
