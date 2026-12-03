@@ -1,0 +1,18 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+dist/
+/hero.js
+__pycache__/
+*.py[cod]
+worker-configuration.d.ts
+test-results/
+.playwright-mcp/
+
+!.dev.vars.example
+!.env.example
+
+# Blender auto-backups and preview renders: regenerable, and too heavy to version
+*.blend1
+scripts/**/previews/

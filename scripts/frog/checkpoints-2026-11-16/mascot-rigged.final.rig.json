@@ -1,0 +1,1007 @@
+{
+ "version": "frog-rig-1.1",
+ "generator": "scripts/frog/build_frog_rig.py",
+ "sourceGlb": "assets/mascot.glb (b48f3455...)",
+ "units": "original mascot units (upper body identical to assets/mascot.glb)",
+ "fps": 30,
+ "axes": {
+  "up": "+Y",
+  "forward": "+Z (face)",
+  "left": "+X",
+  "note": "glTF; authored in Blender Z-up with the frog facing -Y"
+ },
+ "ground": {
+  "y": -2.55,
+  "node": "Ground",
+  "soleTolerance": 0.01
+ },
+ "restBounds": {
+  "min": [
+   -1.26185,
+   -2.54889,
+   -0.99101
+  ],
+  "max": [
+   1.26185,
+   1.3701,
+   1.18825
+  ],
+  "note": "every mesh vertex of the frog at rest (glTF axes)"
+ },
+ "motionBounds": {
+  "min": [
+   -1.72527,
+   -3.0,
+   -1.54967
+  ],
+  "max": [
+   1.77756,
+   1.83507,
+   2.24066
+  ],
+  "note": "rest bounds + all joints/markers over every clip, padded 0.45 (glTF axes)"
+ },
+ "skeleton": {
+  "node": "Skeleton",
+  "joints": {
+   "Root": {
+    "parent": "",
+    "head": [
+     0.0,
+     -2.55,
+     -0.0
+    ],
+    "tail": [
+     0.0,
+     -2.55,
+     0.45
+    ],
+    "length": 0.45,
+    "role": "motion root (turn yaw only)"
+   },
+   "Pelvis": {
+    "parent": "Root",
+    "head": [
+     0.0,
+     -1.2,
+     -0.02
+    ],
+    "tail": [
+     0.0,
+     -0.9,
+     -0.02
+    ],
+    "length": 0.3,
+    "role": "hip centre / gait"
+   },
+   "Spine": {
+    "parent": "Pelvis",
+    "head": [
+     0.0,
+     -0.9,
+     -0.02
+    ],
+    "tail": [
+     0.0,
+     -0.5,
+     -0.0
+    ],
+    "length": 0.4005,
+    "role": "lower torso"
+   },
+   "Chest": {
+    "parent": "Spine",
+    "head": [
+     0.0,
+     -0.5,
+     -0.0
+    ],
+    "tail": [
+     0.0,
+     -0.12,
+     -0.0
+    ],
+    "length": 0.38,
+    "role": "upper torso, arm parent"
+   },
+   "Neck": {
+    "parent": "Chest",
+    "head": [
+     0.0,
+     -0.12,
+     -0.0
+    ],
+    "tail": [
+     0.0,
+     0.03,
+     -0.0
+    ],
+    "length": 0.15,
+    "role": "neck"
+   },
+   "HeadBone": {
+    "parent": "Neck",
+    "head": [
+     0.0,
+     0.03,
+     -0.0
+    ],
+    "tail": [
+     0.0,
+     0.95,
+     -0.0
+    ],
+    "length": 0.92,
+    "role": "head controller parent (HeadTrack/HeadSquash/Head/Lips/Visor are rigid children)"
+   },
+   "Clavicle.L": {
+    "parent": "Chest",
+    "head": [
+     0.16,
+     -0.1,
+     0.03
+    ],
+    "tail": [
+     0.74,
+     -0.05,
+     0.08
+    ],
+    "length": 0.58429,
+    "role": "clavicle +X (character left, viewer right; holds the carton)"
+   },
+   "UpperArm.L": {
+    "parent": "Clavicle.L",
+    "head": [
+     0.74,
+     -0.05,
+     0.08
+    ],
+    "tail": [
+     1.03,
+     -0.43,
+     0.7
+    ],
+    "length": 0.78288,
+    "role": "upper arm +X (character left, viewer right; holds the carton)"
+   },
+   "Forearm.L": {
+    "parent": "UpperArm.L",
+    "head": [
+     1.03,
+     -0.43,
+     0.7
+    ],
+    "tail": [
+     0.4382,
+     -0.2879,
+     0.8932
+    ],
+    "length": 0.63855,
+    "role": "forearm +X (character left, viewer right; holds the carton)"
+   },
+   "Hand.L": {
+    "parent": "Forearm.L",
+    "head": [
+     0.4382,
+     -0.2879,
+     0.8932
+    ],
+    "tail": [
+     0.2835,
+     -0.2821,
+     1.1223
+    ],
+    "length": 0.2765,
+    "role": "hand (rigid palm/fingers) +X (character left, viewer right; holds the carton)"
+   },
+   "Clavicle.R": {
+    "parent": "Chest",
+    "head": [
+     -0.16,
+     -0.1,
+     0.03
+    ],
+    "tail": [
+     -0.74,
+     -0.05,
+     0.08
+    ],
+    "length": 0.58429,
+    "role": "clavicle -X (character right, viewer left; presses keys)"
+   },
+   "UpperArm.R": {
+    "parent": "Clavicle.R",
+    "head": [
+     -0.74,
+     -0.05,
+     0.08
+    ],
+    "tail": [
+     -1.03,
+     -0.43,
+     0.7
+    ],
+    "length": 0.78288,
+    "role": "upper arm -X (character right, viewer left; presses keys)"
+   },
+   "Forearm.R": {
+    "parent": "UpperArm.R",
+    "head": [
+     -1.03,
+     -0.43,
+     0.7
+    ],
+    "tail": [
+     -0.3952,
+     -0.2001,
+     0.9515
+    ],
+    "length": 0.72047,
+    "role": "forearm -X (character right, viewer left; presses keys)"
+   },
+   "Hand.R": {
+    "parent": "Forearm.R",
+    "head": [
+     -0.3952,
+     -0.2001,
+     0.9515
+    ],
+    "tail": [
+     -0.2126,
+     -0.2298,
+     1.157
+    ],
+    "length": 0.27651,
+    "role": "hand (rigid palm/fingers) -X (character right, viewer left; presses keys)"
+   },
+   "Thigh.L": {
+    "parent": "Pelvis",
+    "head": [
+     0.42,
+     -1.22,
+     -0.03
+    ],
+    "tail": [
+     0.47,
+     -1.93,
+     0.13
+    ],
+    "length": 0.72952,
+    "role": "thigh +X (character left, viewer right; holds the carton)"
+   },
+   "Shin.L": {
+    "parent": "Thigh.L",
+    "head": [
+     0.47,
+     -1.93,
+     0.13
+    ],
+    "tail": [
+     0.49,
+     -2.42,
+     -0.04
+    ],
+    "length": 0.51904,
+    "role": "shin +X (character left, viewer right; holds the carton)"
+   },
+   "Foot.L": {
+    "parent": "Shin.L",
+    "head": [
+     0.49,
+     -2.42,
+     -0.04
+    ],
+    "tail": [
+     0.49,
+     -2.55,
+     0.36
+    ],
+    "length": 0.42059,
+    "role": "foot (ankle -> floor-level toe hinge) +X (character left, viewer right; holds the carton)"
+   },
+   "Toes.L": {
+    "parent": "Foot.L",
+    "head": [
+     0.49,
+     -2.55,
+     0.36
+    ],
+    "tail": [
+     0.49,
+     -2.55,
+     0.7
+    ],
+    "length": 0.34,
+    "role": "toes (hinge on the floor plane) +X (character left, viewer right; holds the carton)"
+   },
+   "Thigh.R": {
+    "parent": "Pelvis",
+    "head": [
+     -0.42,
+     -1.22,
+     -0.03
+    ],
+    "tail": [
+     -0.47,
+     -1.93,
+     0.13
+    ],
+    "length": 0.72952,
+    "role": "thigh -X (character right, viewer left; presses keys)"
+   },
+   "Shin.R": {
+    "parent": "Thigh.R",
+    "head": [
+     -0.47,
+     -1.93,
+     0.13
+    ],
+    "tail": [
+     -0.49,
+     -2.42,
+     -0.04
+    ],
+    "length": 0.51904,
+    "role": "shin -X (character right, viewer left; presses keys)"
+   },
+   "Foot.R": {
+    "parent": "Shin.R",
+    "head": [
+     -0.49,
+     -2.42,
+     -0.04
+    ],
+    "tail": [
+     -0.49,
+     -2.55,
+     0.36
+    ],
+    "length": 0.42059,
+    "role": "foot (ankle -> floor-level toe hinge) -X (character right, viewer left; presses keys)"
+   },
+   "Toes.R": {
+    "parent": "Foot.R",
+    "head": [
+     -0.49,
+     -2.55,
+     0.36
+    ],
+    "tail": [
+     -0.49,
+     -2.55,
+     0.7
+    ],
+    "length": 0.34,
+    "role": "toes (hinge on the floor plane) -X (character right, viewer left; presses keys)"
+   }
+  },
+  "chains": {
+   "armL": [
+    "Clavicle.L",
+    "UpperArm.L",
+    "Forearm.L",
+    "Hand.L"
+   ],
+   "armR": [
+    "Clavicle.R",
+    "UpperArm.R",
+    "Forearm.R",
+    "Hand.R"
+   ],
+   "legL": [
+    "Thigh.L",
+    "Shin.L",
+    "Foot.L",
+    "Toes.L"
+   ],
+   "legR": [
+    "Thigh.R",
+    "Shin.R",
+    "Foot.R",
+    "Toes.R"
+   ],
+   "spine": [
+    "Root",
+    "Pelvis",
+    "Spine",
+    "Chest",
+    "Neck",
+    "HeadBone"
+   ]
+  },
+  "chainLengths": {
+   "armL": 1.42143,
+   "armR": 1.50335,
+   "legL": 1.24856,
+   "legR": 1.24856
+  },
+  "poles": {
+   "elbow.L": {
+    "direction": [
+     0.88211,
+     -0.42504,
+     0.20303
+    ],
+    "position": [
+     2.08853,
+     -0.94005,
+     0.94364
+    ],
+    "frame": "Mascot (rest); rotate with Chest"
+   },
+   "knee.L": {
+    "direction": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "position": [
+     0.47,
+     -1.93,
+     1.33
+    ],
+    "frame": "foot forward axis; rotate with the foot yaw"
+   },
+   "elbow.R": {
+    "direction": [
+     -0.82585,
+     -0.51085,
+     0.23875
+    ],
+    "position": [
+     -2.02102,
+     -1.04302,
+     0.98651
+    ],
+    "frame": "Mascot (rest); rotate with Chest"
+   },
+   "knee.R": {
+    "direction": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "position": [
+     -0.47,
+     -1.93,
+     1.33
+    ],
+    "frame": "foot forward axis; rotate with the foot yaw"
+   }
+  },
+  "limits": {
+   "elbow": [
+    10,
+    140
+   ],
+   "knee": [
+    5,
+    125
+   ],
+   "hipPitch": [
+    -45,
+    75
+   ],
+   "hipYaw": [
+    -30,
+    30
+   ],
+   "shoulderPitch": [
+    -80,
+    160
+   ],
+   "shoulderAbduct": [
+    -20,
+    110
+   ],
+   "wrist": [
+    -40,
+    40
+   ],
+   "anklePitch": [
+    -30,
+    35
+   ],
+   "toes": [
+    -10,
+    45
+   ],
+   "spineTotalBend": [
+    -15,
+    30
+   ],
+   "note": "practical ranges used in review (degrees), not enforced"
+  }
+ },
+ "markers": {
+  "Grip.L": {
+   "parent": "Hand.L",
+   "rest": [
+    0.3694,
+    -0.276,
+    0.9286
+   ]
+  },
+  "Grip.R": {
+   "parent": "Hand.R",
+   "rest": [
+    -0.3211,
+    -0.2032,
+    0.9769
+   ]
+  },
+  "HeadTop": {
+   "parent": "HeadBone",
+   "rest": [
+    0.0,
+    1.37,
+    -0.0
+   ]
+  },
+  "HeadTrack": {
+   "parent": "HeadBone",
+   "rest": [
+    0.0,
+    0.03,
+    -0.0
+   ]
+  },
+  "Heel.L": {
+   "parent": "Foot.L",
+   "rest": [
+    0.49,
+    -2.55,
+    -0.26
+   ]
+  },
+  "Heel.R": {
+   "parent": "Foot.R",
+   "rest": [
+    -0.49,
+    -2.55,
+    -0.26
+   ]
+  },
+  "HeldDrinkSocket": {
+   "parent": "Hand.L",
+   "rest": [
+    0.0,
+    -0.46,
+    0.94
+   ]
+  },
+  "HipCenter": {
+   "parent": "Pelvis",
+   "rest": [
+    0.0,
+    -1.2,
+    -0.02
+   ]
+  },
+  "MouthContact": {
+   "parent": "HeadBone",
+   "rest": [
+    0.0,
+    0.395,
+    0.985
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "PressContact": {
+   "parent": "Hand.R",
+   "rest": [
+    -0.19445,
+    -0.23351,
+    1.17829
+   ],
+   "normal": [
+    0.66039,
+    -0.10741,
+    0.7432
+   ]
+  },
+  "Sole.L": {
+   "parent": "Foot.L",
+   "rest": [
+    0.49,
+    -2.55,
+    0.1
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  "Sole.R": {
+   "parent": "Foot.R",
+   "rest": [
+    -0.49,
+    -2.55,
+    0.1
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  "StrawMouth": {
+   "parent": "HeadBone",
+   "rest": [
+    0.16,
+    0.364,
+    0.95
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "ToeTip.L": {
+   "parent": "Toes.L",
+   "rest": [
+    0.49,
+    -2.55,
+    0.74
+   ]
+  },
+  "ToeTip.R": {
+   "parent": "Toes.R",
+   "rest": [
+    -0.49,
+    -2.55,
+    0.74
+   ]
+  },
+  "Ground": {
+   "parent": "Mascot",
+   "rest": [
+    0.0,
+    -2.55,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "skinned": [
+   "Base",
+   "Sleeves",
+   "Hand",
+   "Legs",
+   "Shorts"
+  ],
+  "rigid": {
+   "Head": "HeadSquash",
+   "Lips": "HeadSquash",
+   "VisorFrame": "Visor",
+   "VisorLenses": "Visor",
+   "Box": "DrinkRig",
+   "Straw": "DrinkRig",
+   "Liquid": "DrinkRig"
+  },
+  "materialMap": {
+   "Legs": "skin (same as Head/Hand)",
+   "Shorts": "base (same as Base/Sleeves)"
+  },
+  "maxInfluences": 4,
+  "preserveVolume": false
+ },
+ "heldDrink": {
+  "socket": "HeldDrinkSocket",
+  "parentJoint": "Hand.L",
+  "drinkRigLocal": "identity (DrinkRig is the socket's child in its authored rest hold)"
+ },
+ "clips": {
+  "Idle": {
+   "loop": true,
+   "frames": 72,
+   "durationSeconds": 2.4,
+   "owns": [
+    "Pelvis",
+    "Chest",
+    "feet IK (planted)"
+   ],
+   "events": {}
+  },
+  "WalkCycle": {
+   "loop": true,
+   "frames": 32,
+   "durationSeconds": 1.0666666666666667,
+   "inPlace": true,
+   "strideLength": 0.96,
+   "speed": 0.9,
+   "contacts": {
+    "L": [
+     [
+      0.0,
+      0.64
+     ]
+    ],
+    "R": [
+     [
+      0.5333333333333333,
+      1.0666666666666667
+     ],
+     [
+      0.0,
+      0.10666666666666665
+     ]
+    ]
+   },
+   "contactNote": "some part of the foot is on the ground during each contact interval; the pivot rolls heel -> flat sole -> toes",
+   "contactPivots": {
+    "heelStrike": "Heel.* (floor point behind the ankle)",
+    "flat": "Sole.* (whole sole)",
+    "toeOff": "Toes.* joint with the toes counter-rotated flat: ToeTip.* stays planted until footUp"
+   },
+   "noSlip": "every Sole/Heel/ToeTip marker that touches the floor moves at exactly -speed along +Z (validated at 60 Hz)",
+   "rollPhases": {
+    "heelStrike": [
+     0.0,
+     0.12
+    ],
+    "flat": [
+     0.12,
+     0.7
+    ],
+    "toeOff": [
+     0.7,
+     1.0
+    ],
+    "unit": "fraction of the stance interval"
+   },
+   "swingLift": 0.16,
+   "events": {
+    "footDown.L": 0.0,
+    "footUp.L": 0.64,
+    "footDown.R": 0.5333333333333333,
+    "footUp.R": 0.10666666666666665
+   },
+   "owns": [
+    "Pelvis",
+    "Chest",
+    "Thigh/Shin/Foot/Toes x2 (via feet IK)"
+   ],
+   "runtime": "translate the placement node forward (local +Z glTF) by speed*dt while playing; Root joint stays at rest"
+  },
+  "Press": {
+   "loop": false,
+   "frames": 48,
+   "durationSeconds": 1.6,
+   "events": {
+    "reachStart": 0.0,
+    "preContact": 0.5333333333333333,
+    "contact": 0.6333333333333333,
+    "pressed": 0.7333333333333333,
+    "release": 0.9666666666666667,
+    "retracted": 1.6
+   },
+   "nominalKey": {
+    "contact": [
+     -0.6,
+     0.15,
+     1.3
+    ],
+    "faceNormal": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "travel": 0.05,
+    "fingerDirection": [
+     0.08,
+     -0.05,
+     0.99
+    ]
+   },
+   "owns": [
+    "Chest (yaw)",
+    "UpperArm.R/Forearm.R/Hand.R (via hand IK)"
+   ],
+   "runtime": "reference only for a nominal key; retarget Hand.R with IK (UpperArm.R/Forearm.R, elbow pole) so PressContact meets the real key face"
+  },
+  "Pickup": {
+   "loop": false,
+   "frames": 48,
+   "durationSeconds": 1.6,
+   "events": {
+    "bendStart": 0.0,
+    "atTray": 0.6666666666666666,
+    "catch": 0.7333333333333333,
+    "liftStart": 0.8,
+    "settled": 1.6
+   },
+   "owns": [
+    "Pelvis (drop)",
+    "Chest (pitch)",
+    "both arms via CTRL_Drink",
+    "knees via planted feet IK"
+   ],
+   "trayPoint": [
+    -0.08,
+    -1.62,
+    1.32
+   ]
+  },
+  "Discard": {
+   "loop": false,
+   "frames": 36,
+   "durationSeconds": 1.2,
+   "events": {
+    "windup": 0.26666666666666666,
+    "release": 0.5333333333333333,
+    "followThrough": 0.6666666666666666,
+    "settled": 1.2
+   },
+   "owns": [
+    "Pelvis",
+    "Chest",
+    "both arms via CTRL_Drink"
+   ],
+   "releaseVelocityHint": [
+    0.9,
+    0.3,
+    0.7
+   ]
+  },
+  "SipLift": {
+   "loop": false,
+   "frames": 40,
+   "durationSeconds": 1.3333333333333333,
+   "events": {
+    "atMouth": 0.4666666666666667,
+    "leave": 0.8666666666666667,
+    "settled": 1.3333333333333333
+   },
+   "owns": [
+    "both arms via CTRL_Drink"
+   ],
+   "socketLift": [
+    0.0,
+    0.3,
+    0.03
+   ],
+   "socketTiltDeg": -22,
+   "runtime": "reference for cans/bottles; solve both hands so the drink spout/strawTip meets MouthContact"
+  },
+  "Sip": {
+   "loop": false,
+   "frames": 104,
+   "durationSeconds": 3.466666666666667,
+   "owns": [
+    "HeadSquash rotation/scale",
+    "Visor translation/rotation",
+    "Head/Lips/Box/Hand/Liquid morph weights",
+    "CTRL_Drink follows the head lean (both arms)"
+   ],
+   "events": {},
+   "note": "original Sip tracks; the carton follows the authored HeadSquash lean exactly as before"
+  },
+  "TurnLeft45": {
+   "loop": false,
+   "frames": 32,
+   "durationSeconds": 1.0666666666666667,
+   "rootYawDeltaDeg": 45,
+   "events": {
+    "innerFootUp": 0.05333333333333334,
+    "innerFootDown": 0.5333333333333333,
+    "outerFootUp": 0.5546666666666666,
+    "outerFootDown": 1.0133333333333332
+   },
+   "owns": [
+    "Root (yaw)",
+    "Pelvis",
+    "Chest",
+    "both legs via feet IK"
+   ],
+   "runtime": "Root joint ends yawed by rootYawDeltaDeg; on completion add that yaw to the placement node and return Root to rest"
+  },
+  "TurnRight45": {
+   "loop": false,
+   "frames": 32,
+   "durationSeconds": 1.0666666666666667,
+   "rootYawDeltaDeg": -45,
+   "events": {
+    "innerFootUp": 0.05333333333333334,
+    "innerFootDown": 0.5333333333333333,
+    "outerFootUp": 0.5546666666666666,
+    "outerFootDown": 1.0133333333333332
+   },
+   "owns": [
+    "Root (yaw)",
+    "Pelvis",
+    "Chest",
+    "both legs via feet IK"
+   ],
+   "runtime": "Root joint ends yawed by rootYawDeltaDeg; on completion add that yaw to the placement node and return Root to rest"
+  },
+  "TurnLeft90": {
+   "loop": false,
+   "frames": 32,
+   "durationSeconds": 1.0666666666666667,
+   "rootYawDeltaDeg": 90,
+   "events": {
+    "innerFootUp": 0.05333333333333334,
+    "innerFootDown": 0.5333333333333333,
+    "outerFootUp": 0.5546666666666666,
+    "outerFootDown": 1.0133333333333332
+   },
+   "owns": [
+    "Root (yaw)",
+    "Pelvis",
+    "Chest",
+    "both legs via feet IK"
+   ],
+   "runtime": "Root joint ends yawed by rootYawDeltaDeg; on completion add that yaw to the placement node and return Root to rest"
+  },
+  "TurnRight90": {
+   "loop": false,
+   "frames": 32,
+   "durationSeconds": 1.0666666666666667,
+   "rootYawDeltaDeg": -90,
+   "events": {
+    "innerFootUp": 0.05333333333333334,
+    "innerFootDown": 0.5333333333333333,
+    "outerFootUp": 0.5546666666666666,
+    "outerFootDown": 1.0133333333333332
+   },
+   "owns": [
+    "Root (yaw)",
+    "Pelvis",
+    "Chest",
+    "both legs via feet IK"
+   ],
+   "runtime": "Root joint ends yawed by rootYawDeltaDeg; on completion add that yaw to the placement node and return Root to rest"
+  }
+ },
+ "transitions": {
+  "loops": [
+   "Idle",
+   "WalkCycle"
+  ],
+  "startAtRest": [
+   "Idle",
+   "Press",
+   "Pickup",
+   "Discard",
+   "SipLift",
+   "Sip",
+   "TurnLeft45",
+   "TurnRight45",
+   "TurnLeft90",
+   "TurnRight90"
+  ],
+  "endAtRest": [
+   "Press",
+   "Pickup",
+   "Discard",
+   "SipLift",
+   "Sip"
+  ],
+  "turnsEndAtYawedRest": "pose(end) == rest pose rotated by rootYawDeltaDeg about the Root axis (Ground x/z); on the last frame add that yaw to the placement node and drop the clip",
+  "walkEntry": "WalkCycle phase 0 = left heel strike (feet apart); crossfade from Idle over ~0.2 s while the placement node starts translating",
+  "recommendedCrossfadeSeconds": 0.2
+ },
+ "locomotion": {
+  "inPlace": true,
+  "speed": 0.9,
+  "strideLength": 0.96,
+  "headingResidual": "turn clips cover +/-45 and +/-90 deg; absorb a residual of up to 22.5 deg by yawing the placement node during the first half of the approach walk",
+  "floor": "all clips keep the soles on Ground.y; the placement node keeps y = 0 and only moves in x/z + yaw"
+ },
+ "runtimeOwned": [
+  "Mascot placement (position/yaw)",
+  "HeadTrack cursor look",
+  "HeadSquash squash/lean outside Sip",
+  "morph weights outside Sip",
+  "BubbleRig",
+  "drink swapping on HeldDrinkSocket",
+  "IK retargeting of hands to real keys/drinks"
+ ]
+}
