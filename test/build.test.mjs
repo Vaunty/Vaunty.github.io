@@ -52,7 +52,8 @@ test('Build emits only into dist, preserves public assets/URLs and removes stale
   await writeFile(join(folder, 'src/part.js'), 'export const ready = Date.now();');
   await writeFile(join(folder, 'hero.js'), 'legacy source sentinel');
   const html = '<link rel="modulepreload" href="app.js" />\n<script type="module" src="app.js"></script>';
-  await writeFile(join(folder, 'index.html'), html);
+  const bustPreload = '<link rel="preload" href="assets/mascot.glb" as="fetch" crossorigin>';
+  await writeFile(join(folder, 'index.html'), bustPreload + '\n' + html);
   await writeFile(join(folder, 'assets/vending-machine.glb'), minimalCabinet());
   const paths = [
     'mascot.glb', 'poster.webp', 'spotify-logo-white.svg', 'audio/roblox_nom.mp3',
@@ -62,8 +63,13 @@ test('Build emits only into dist, preserves public assets/URLs and removes stale
   for (const path of paths) await writeFile(join(folder, 'assets', path), `unchanged ${path}`);
   await writeFile(join(folder, 'assets/mascot-rigged.glb'), 'unfinished source');
   await writeFile(join(folder, 'assets/mascot-rigged-body-review.glb'), 'unfinished body review');
-  await writeFile(join(folder, 'assets/mascot-rigged-arm-review.glb'), 'unfinished arm review');
+  const releasePath = 'assets/mascot-rigged-arm-review.glb';
+  const source = await readFile(new URL('../assets/mobile-bubble.glb', import.meta.url));
+  const expected = Buffer.from((await packGlbLossless(source)).bytes);
+  assert.notDeepEqual(expected, source, 'the stand-in GLB exercises mesh compression');
+  await writeFile(join(folder, releasePath), source);
   await writeFile(join(folder, 'dist/assets/mascot-rigged.glb'), 'old copied derivative');
+  await writeFile(join(folder, 'dist/assets/mascot-rigged-body-review.glb'), 'old copied derivative');
   await writeFile(join(folder, 'dist/stale.js'), 'old artifact');
   await buildSite(folder);
   assert.equal(await readFile(join(folder, 'hero.js'), 'utf8'), 'legacy source sentinel', 'Build never rewrites the source root');
@@ -81,24 +87,23 @@ test('Build emits only into dist, preserves public assets/URLs and removes stale
   assert.equal(readGlb(await readFile(join(folder, 'dist/assets/vending-machine.glb'))).json.asset.version, '2.0');
   await assert.rejects(access(join(folder, 'dist/stale.js')), { code: 'ENOENT' });
   await assert.rejects(access(join(folder, 'dist/assets/mascot-rigged.glb')), { code: 'ENOENT' });
-  // The body-review (shorts) and arm-review (shorts + wrists) derivatives are
-  // opt-in review data too.
   await assert.rejects(access(join(folder, 'dist/assets/mascot-rigged-body-review.glb')), { code: 'ENOENT' });
-  await assert.rejects(access(join(folder, 'dist/assets/mascot-rigged-arm-review.glb')), { code: 'ENOENT' });
+  assert.deepEqual(await readFile(join(folder, 'dist', releasePath)), expected);
   assert.equal(await readFile(join(folder, 'assets/mascot-rigged.glb'), 'utf8'), 'unfinished source');
   assert.equal(await readFile(join(folder, 'assets/mascot-rigged-body-review.glb'), 'utf8'), 'unfinished body review');
-  assert.equal(await readFile(join(folder, 'assets/mascot-rigged-arm-review.glb'), 'utf8'), 'unfinished arm review');
+  assert.deepEqual(await readFile(join(folder, releasePath)), source);
+  await rm(join(folder, releasePath));
+  await assert.rejects(buildSite(folder), { code: 'ENOENT', path: join(folder, releasePath) });
 });
 
-test('The review build packs every opt-in frog derivative and strips the bust preload', async t => {
+test('The review build ships the release frog and both review alternatives without preloading the bust', async t => {
   const folder = await mkdtemp(join(tmpdir(), 'portfolio-review-build-'));
   t.after(() => rm(folder, { recursive: true, force: true }));
   for (const path of ['src', 'assets']) await mkdir(join(folder, path), { recursive: true });
   await writeFile(join(folder, 'src/hero.js'), 'window.fixture = 1;');
   await writeFile(join(folder, 'src/app.js'), 'import("./hero.js");');
   await writeFile(join(folder, 'index.html'), '<link rel="preload" href="assets/mascot.glb" as="fetch" crossorigin><script type="module" src="hero.js"></script>');
-  // A real (small, protected, read-only) GLB with meshes stands in for both
-  // frog derivatives, so packing visibly changes its bytes.
+  // A small GLB with meshes stands in for each rig, so packing visibly changes its bytes.
   const source = await readFile(new URL('../assets/mobile-bubble.glb', import.meta.url)), packed = Buffer.from((await packGlbLossless(source)).bytes);
   assert.notEqual(Buffer.compare(packed, source), 0, 'the stand-in GLB is compressible');
   await writeFile(join(folder, 'assets/vending-machine.glb'), minimalCabinet());

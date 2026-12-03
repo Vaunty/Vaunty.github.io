@@ -117,7 +117,7 @@ The helper app still renews Embark access; the personal API key doesn't replace 
 `npm run worker:deploy` deploys the backend separately. GitHub Pages publishes only
 `dist/`, excluding backend code, local tooling, and credentials.
 
-The separate live demo is https://matthew-portfolio-preview.matthew-portfolio.workers.dev.
+The live portfolio is [vaunty.github.io](https://vaunty.github.io/). The separate [Cloudflare preview](https://matthew-portfolio-preview.matthew-portfolio.workers.dev/) can be deployed independently.
 Run `npm run preview:deploy` to build and publish only `dist/` to that preview.
 The backend allows both the production and preview origins; credentials remain
 in the backend Worker. Preview deployment does not change GitHub Pages.
