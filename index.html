@@ -94,6 +94,10 @@
   html:not(.legacy-bust) .mascot-poster, .vending-hero:not(.mascot-fallback) .mascot-poster { display: none; }
   .mascot-loading { display: none; position: absolute; inset: 0; place-content: center; padding: 2rem; color: #526357; text-align: center; font-size: .9rem; pointer-events: none; }
   .mascot-fallback .mascot-loading { display: grid; }
+  html:not(.legacy-bust) .mascot-fallback[data-view='home'] .mascot-loading::before {
+    content: ''; justify-self: center; width: min(66vw, 52vh, 440px); aspect-ratio: 3 / 2;
+    background: url('assets/loading-frog.webp') center / contain no-repeat; mix-blend-mode: multiply;
+  }
   .vending-hero:not(.mascot-ready).is-answering .mascot-loading { display: none; }
 
   /* Both layers use the same scan. Its faint pencil impression stays visible
