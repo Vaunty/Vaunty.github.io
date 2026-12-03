@@ -665,5 +665,5 @@
  "sleeveWeightsJson": "scripts/frog/arm-review/arm-sleeve-weights.json",
  "shapes": "scripts/frog/arm-review/arm-sleeve-shapes.json",
  "supersedes": "scripts/frog/arm-review/arm-motion-shapes.json (arm-motion pass)",
- "optIn": "Review only: ?glb=assets/mascot-rigged-arm-review.glb in a --rig-review build. Never the default model."
+ "runtime": "The production build packs this full-body mascot for the homepage and animated section guide."
 }

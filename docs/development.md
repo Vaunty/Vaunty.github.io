@@ -2,6 +2,10 @@
 
 The first screen invites visitors to play. The harder design problem was giving someone who came for one project, one résumé or one answer a short way to get there. The cabinet, the guide and the browser’s Back button all lead into the same portfolio.
 
+## December 3, 2026 · Full-body frog on the live site
+
+The homepage and the animated section guide use the full-body frog from the README screenshots. The standard production build includes its mesh, skeleton and animations. The small illustrations on individual tabs use separate, drink-free poses.
+
 ## December 2, 2026 · From a question to the work
 
 The opening drawing starts in gray. Color reaches the frog’s glasses and carton as the browser downloads the mascot, cabinet and bubble, prepares their meshes and draws the first frame. Visitors can ask a question or browse sections while the drawing fills. [Progress calculation](../src/scene-load-progress.js)
@@ -258,7 +262,7 @@ There are explicit limits:
 - A correct grip marker and fixed limb lengths do not prove a pose looks natural. Rendered hand silhouettes, apparent drink scale and full animation playback still need visual judgment.
 - Phone-sized browser viewports are not physical iOS/Android testing. Screen-reader behavior has not been comprehensively certified.
 - Local latency measurements separate note selection from texture redraw and frame rendering. Fast retrieval alone is not an end-to-end response-time guarantee.
-- The original bust remains the default character. The integrated full-body derivative is available only in the explicit local review build.
+- At this checkpoint, the original bust was the default character and the full-body derivative was available in the local review build.
 
 The remaining character work is visual refinement of pacing, intermediate arm/cabinet clearance and real-device usability. Passing geometry checks does not establish that the interaction feels finished.
 
@@ -275,7 +279,7 @@ The review path now uses one skeletal deformation driver, fixed-length arm/leg I
 
 ![Full-body frog in the local review build](images/rig-review-home.png)
 
-*Development checkpoint: original face and carton preserved, full body beside the larger cabinet. This is an opt-in review, not the default published character.*
+*Development checkpoint showing the original face and carton on the full-body frog beside the larger cabinet.*
 
 ![The frog facing the cabinet to press a key](images/rig-review-press.png)
 

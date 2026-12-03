@@ -17,6 +17,8 @@ import { BUBBLE_INDEX } from '../src/bubble.js';
 // an empty stage until the browser produced the next frame (250 ms on a cold
 // GPU). It also repainted the hidden compact bubble for the narrow column.
 const require = createRequire(import.meta.url);
+const DEFAULT_MASCOT = 'assets/mascot-rigged-arm-review.glb';
+const LEGACY_BUST = 'assets/mascot.glb';
 const flush = () => new Promise(resolve => setImmediate(resolve));
 // SECTION_OPENING_HERO=<path to another hero.js> runs these tests against that
 // source (e.g. a pre-fix checkpoint) to show that they detect the defect.
@@ -30,7 +32,7 @@ async function openSection(f, key) {
 }
 
 for (const rigged of [true, false]) for (const width of [1440, 390]) {
-  test(`A section opened between frames is drawn before its frame can be committed (${rigged ? 'full body' : 'original'}, ${width}px)`, { timeout: 30000 }, async t => {
+  test(`A section opened between frames is drawn before its frame can be committed (${rigged ? 'full body' : 'legacy bust'}, ${width}px)`, { timeout: 30000 }, async t => {
     const f = await fixture(t, { rigged, width }), m = f.mascot;
     assert.equal(m.state.running, true);
     await openSection(f, 'projects');
@@ -276,7 +278,7 @@ test('Returning home without an answer reuses the note and avoids repeated DOM p
 });
 
 for (const rigged of [false, true]) {
-  test(`Looking and sipping keep the story pointer rigid (${rigged ? 'full body' : 'bust'})`, async t => {
+  test(`Looking and sipping keep the story pointer rigid (${rigged ? 'full body' : 'legacy bust'})`, async t => {
     const { mascot: m } = await fixture(t, { rigged, width: 1440 });
     m.freeze();
     m.advance(.4);
@@ -291,7 +293,7 @@ for (const rigged of [false, true]) {
 }
 
 for (const rigged of [true, false]) for (const width of [1440, 1024]) {
-  test(`Idle notes and answers use the same desktop slot (${rigged ? 'full body' : 'original'}, ${width}px)`, { timeout: 30000 }, async t => {
+  test(`Idle notes and answers use the same desktop slot (${rigged ? 'full body' : 'legacy bust'}, ${width}px)`, { timeout: 30000 }, async t => {
     const f = await fixture(t, { rigged, width }), m = f.mascot;
     const slot = parseFloat(document.querySelector('.mascot-stage').style.getPropertyValue('--speech-width'));
     m.nextBubbleCard(); m.advance(.25);
@@ -309,7 +311,7 @@ for (const rigged of [true, false]) for (const width of [1440, 1024]) {
 // The hero fixture of hero-context.test.mjs, reduced to settled loads, with
 // three additions: the stage reports a narrow section column while a section
 // is open and the GPU stub records setSize/render order.
-async function fixture(t, { rigged = false, width = 900, coarse = false, pixelRatio = 1, deferredFonts = false, compactFailure = false } = {}) {
+async function fixture(t, { rigged = true, width = 900, coarse = false, pixelRatio = 1, deferredFonts = false, compactFailure = false } = {}) {
   bundle ||= build({ entryPoints: [heroEntry],
     bundle: true, write: false, format: 'cjs', platform: 'node', logLevel: 'silent',
     plugins: [{ name: 'cpu-webgl-fixture', setup(builder) {
@@ -328,7 +330,9 @@ async function fixture(t, { rigged = false, width = 900, coarse = false, pixelRa
         }
       ` }));
     } }], external: ['three/addons/libs/meshopt_decoder.module.js'] });
-  const dom = new JSDOM(await readFile(new URL('../index.html', import.meta.url), 'utf8'), { url: `http://localhost:4173/${rigged ? '?glb=assets/mascot-rigged.glb' : ''}` });
+  const modelUrl = rigged ? DEFAULT_MASCOT : LEGACY_BUST;
+  const search = rigged ? '' : `?glb=${LEGACY_BUST}`;
+  const dom = new JSDOM(await readFile(new URL('../index.html', import.meta.url), 'utf8'), { url: `http://localhost:4173/${search}` });
   const win = dom.window, frames = new Map(), loads = [];
   let stageHeight = 635;
   const section = width <= 760 ? { width: 300, height: 210 } : { width: 263, height: 290 };
@@ -381,6 +385,7 @@ async function fixture(t, { rigged = false, width = 900, coarse = false, pixelRa
   Object.defineProperties(stage, { clientWidth: { get: () => width }, clientHeight: { get: () => stageHeight } });
   const dependency = name => name === 'three' ? THREE : name.endsWith('/meshopt_decoder.module.js') ? { MeshoptDecoder } : require(name);
   new Function('require', 'module', 'exports', (await bundle).outputFiles[0].text)(dependency, { exports: {} }, {});
+  assert(loads.some(load => load.url === modelUrl), `${search ? 'Explicit legacy-bust' : 'Bare'} URL requested ${modelUrl}`);
   for (let i = 0; i < loads.length; i++) {
     const { url, ready, failed } = loads[i];
     if (compactFailure && url.includes('mobile-bubble')) { failed(new Error('compact asset unavailable')); continue; }
@@ -391,6 +396,8 @@ async function fixture(t, { rigged = false, width = 900, coarse = false, pixelRa
   }
   const mascot = win.__mascot, root = win.document.querySelector('[data-mascot]');
   assert.equal(mascot.state.ready, true); assert.equal(mascot.vending.ready, true);
+  assert.equal(Boolean(mascot.state.skeletal), rigged, `${modelUrl} selects the intended animation path`);
+  assert.equal(stage.classList.contains('full-body'), rigged, `${modelUrl} selects the intended stage layout`);
   const assertUnlocked = () => {
     assert.equal(mascot.vending.busy, false);
     assert.equal(mascot.discard.active, false);
