@@ -1,0 +1,33 @@
+{
+ "derivative": "assets/mascot-rigged-body-review.glb",
+ "sha256": "8bf2b86abd8582e982801e0d08494d66ef00e5a4e0822117c8dc4d8336295586",
+ "bytes": 6748148,
+ "base": {
+  "path": "assets/mascot-rigged.glb",
+  "sha256": "525408ae7d7542f4b32abac95cf6533a3d34449ab2a360d1b2391d7cb007b2c8"
+ },
+ "original": {
+  "path": "assets/mascot.glb",
+  "sha256": "b48f3455e59f7b350901c4a667f7238b35ab64fb4153113dfb96206062fa114d"
+ },
+ "change": "leg-tube shells weighted 100% to their own thigh; hip block unchanged",
+ "mesh": "Shorts",
+ "shells": {
+  "hip": 1634,
+  "L": 1490,
+  "R": 1490
+ },
+ "patchedVertices": 1268,
+ "differingBytes": 9020,
+ "check": {
+  "maxPositionError": 4.999847411646385e-7,
+  "maxOriginalWeightError": 4.9978876114076254e-8
+ },
+ "generator": [
+  "scripts/frog/body-review/shorts_rigid_tubes.py (Blender MCP, live scene)",
+  "scripts/frog/body-review/make-body-review-glb.mjs"
+ ],
+ "blendCopy": "scripts/frog/body-review/mascot-rigged-body-review.blend",
+ "weights": "scripts/frog/body-review/shorts-weights.json",
+ "optIn": "Review only: ?glb=assets/mascot-rigged-body-review.glb in a --rig-review build. Never the default model."
+}

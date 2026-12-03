@@ -1,0 +1,26 @@
+{
+  "authoritative_current_asset": "assets\\mascot.glb",
+  "sha256": "b48f3455e59f7b350901c4a667f7238b35ab64fb4153113dfb96206062fa114d",
+  "matching_export": "out\\mascot.glb",
+  "source_note": "Source scene found alongside byte-identical export. Artist must still verify source appearance/topology against current GLB before using; old pro/perfect blends are not authoritative. Reference copies are immutable.",
+  "files": [
+    {
+      "file": "scripts\\frog\\reference-original\\mascot-source.blend",
+      "source": "out\\mascot.blend",
+      "sha256": "5119fd249bbd9769ccb7aa66507b70d87196e9cb2df9e001363d5f79ac23c737",
+      "bytes": 3486349
+    },
+    {
+      "file": "scripts\\frog\\reference-original\\build_mascot.reference.py",
+      "source": "tools\\build_mascot.py",
+      "sha256": "bd746156fd7217ccff9c99599cbb53116f2a2037e2d815bc5c1e60569a38b3e1",
+      "bytes": 64782
+    },
+    {
+      "file": "scripts\\frog\\reference-original\\mascot_geo.reference.py",
+      "source": "tools\\mascot_geo.py",
+      "sha256": "1cb9b3d903704dc5f9d1c0ce2a1321a08f09e3820153827c00cbd434a3aa2b95",
+      "bytes": 17672
+    }
+  ]
+}
