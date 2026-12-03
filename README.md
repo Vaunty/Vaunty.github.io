@@ -4,13 +4,21 @@ Pick Mountain Dew from the vending machine and you’ll open my projects. If you
 
 **[Visit my portfolio](https://vaunty.github.io/)**
 
-<img src="docs/images/readme/2026-12-03-home-default.webp" width="920" alt="A frog holding a Yoo-hoo carton sits beside a stocked red vending machine. Eight labeled keys open portfolio sections, and a question field sits below the scene.">
+<img src="docs/images/readme/full-body-home.webp" width="920" alt="The full-body frog stands beside a red vending machine, holding a Yoo-hoo carton. The guide introduces Matthew in a speech bubble to the left.">
+
+*The full-body frog in the local preview. The setup below opens this version.*
 
 ## Why a vending machine?
 
-Eight drinks gave me room for projects, research, experience and both résumés. The hard part was making tiny cabinet keys usable on a phone. **Choose a drink** brings the same keys closer. Once a section opens, you can read it, copy a link to a specific card, or use your browser’s Back button.
+Eight drinks gave me room for projects, research, experience and both résumés. On a phone, the cabinet keys were too small to read at their normal size. **Choose a drink** brings them within reach. From **Projects**, you can open an entry like CougarCTF, share a link to that exact card, or use Back to return.
+
+<img src="docs/images/readme/phone-keys.webp" width="245" alt="Phone view after zooming in. The cabinet’s eight keys fill the screen, including Projects in the upper right."> <img src="docs/images/readme/phone-project.webp" width="245" alt="The CougarCTF project on a phone, with a description of the reference-solver checks and expandable links and contributor credits.">
 
 The frog answers from notes I wrote. Its links and the section controls load before the 3D renderer, so visitors can still explore if WebGL fails. I designed and playtested the experience. Development was AI-assisted. [Design decisions](docs/ux-design.md) · [Build history and images](docs/development.md)
+
+Pick **Mood Junkie** from the music menu and the scene changes with the playlist. The frog wears Finn’s hood and backpack, and the treehouse appears behind the cabinet.
+
+<img src="docs/images/readme/playlist-world.webp" width="760" alt="The full-body frog wears Finn’s white hood and blue shirt in front of the treehouse. The selected playlist’s player is open in the lower right.">
 
 ## Run locally
 
