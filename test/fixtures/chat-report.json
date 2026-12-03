@@ -1,0 +1,242 @@
+{
+  "node": "v24.14.1",
+  "generatedAt": "2026-12-02T17:36:40.592Z",
+  "corpusSha256": "1a0bbe761bf1978767c1b4d25530103e307e6f61b443eeb44a651aa732252b45",
+  "baseline": {
+    "commit": "84cd4b054abe158bd71614d4d3aee19305a2aa5e",
+    "total": 683,
+    "passed": 521,
+    "accuracy": 0.7628111273792094
+  },
+  "after": {
+    "total": 692,
+    "passed": 692,
+    "accuracy": 1,
+    "failures": []
+  },
+  "compilationMs": 49.414199999999994,
+  "firstPass": {
+    "count": 692,
+    "meanMs": 0.7413528901734118,
+    "medianMs": 0.47460000000000946,
+    "p95Ms": 1.580600000000004,
+    "p99Ms": 5.842399999999998,
+    "maxMs": 57.06090000000003,
+    "above5Ms": [
+      {
+        "id": "chat-001",
+        "ms": 57.06090000000003
+      },
+      {
+        "id": "chat-002",
+        "ms": 20.225099999999998
+      },
+      {
+        "id": "chat-178",
+        "ms": 6.636200000000031
+      },
+      {
+        "id": "chat-475",
+        "ms": 5.932399999999916
+      },
+      {
+        "id": "chat-589",
+        "ms": 6.049199999999928
+      },
+      {
+        "id": "chat-634",
+        "ms": 25.283700000000067
+      },
+      {
+        "id": "chat-671",
+        "ms": 5.842399999999998
+      }
+    ]
+  },
+  "warmed": {
+    "count": 3460,
+    "meanMs": 0.5880744508670491,
+    "medianMs": 0.47199999999998,
+    "p95Ms": 1.2244000000000597,
+    "p99Ms": 2.921100000000024,
+    "maxMs": 35.38890000000015,
+    "above5Ms": [
+      {
+        "id": "chat-100",
+        "ms": 14.762000000000057
+      },
+      {
+        "id": "chat-104",
+        "ms": 13.979100000000017
+      },
+      {
+        "id": "chat-237",
+        "ms": 16.212800000000016
+      },
+      {
+        "id": "chat-291",
+        "ms": 16.050299999999993
+      },
+      {
+        "id": "chat-443",
+        "ms": 35.38890000000015
+      },
+      {
+        "id": "chat-452",
+        "ms": 5.148100000000113
+      },
+      {
+        "id": "chat-497",
+        "ms": 14.690800000000081
+      },
+      {
+        "id": "chat-499",
+        "ms": 10.614100000000008
+      },
+      {
+        "id": "chat-055",
+        "ms": 26.354000000000042
+      },
+      {
+        "id": "chat-485",
+        "ms": 17.6099999999999
+      },
+      {
+        "id": "chat-486",
+        "ms": 9.41840000000002
+      },
+      {
+        "id": "chat-267",
+        "ms": 9.080999999999904
+      },
+      {
+        "id": "chat-299",
+        "ms": 9.846500000000106
+      },
+      {
+        "id": "chat-417",
+        "ms": 25.79379999999992
+      },
+      {
+        "id": "chat-518",
+        "ms": 5.623499999999922
+      },
+      {
+        "id": "chat-136",
+        "ms": 22.61830000000009
+      },
+      {
+        "id": "chat-311",
+        "ms": 7.488400000000183
+      },
+      {
+        "id": "chat-383",
+        "ms": 7.65079999999989
+      },
+      {
+        "id": "chat-396",
+        "ms": 8.945800000000418
+      },
+      {
+        "id": "chat-681",
+        "ms": 5.10759999999982
+      },
+      {
+        "id": "chat-019",
+        "ms": 5.908600000000206
+      },
+      {
+        "id": "chat-058",
+        "ms": 11.926099999999678
+      },
+      {
+        "id": "chat-152",
+        "ms": 7.173999999999978
+      },
+      {
+        "id": "chat-175",
+        "ms": 5.94380000000001
+      },
+      {
+        "id": "chat-199",
+        "ms": 8.821799999999712
+      },
+      {
+        "id": "chat-631",
+        "ms": 8.098399999999856
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": "what did the model do in Debate Coach?",
+      "topicId": "debate_coach",
+      "body": "I **helped fine-tune** the coaches, tuned conversational tone and reading level, stress-tested edge cases, and helped run rubric scoring, citation checks, and user interviews. This was shared team work, not a solo lead. [View details](#/research/debate-coach).",
+      "actions": [
+        {
+          "label": "Debate Coach",
+          "tab": "research",
+          "card": "debate-coach"
+        }
+      ]
+    },
+    {
+      "input": "is hadagnet fixed?",
+      "topicId": "research_verification",
+      "body": "I disclosed score-validation and endpoint-trust gaps to the authors. The first author **reported fixes**, and **independent real-model retesting is pending** since quick source checks cannot confirm real-model behavior. [View details](#/research/hadagent-verification-study).",
+      "actions": [
+        {
+          "label": "HadAgent verification study",
+          "tab": "research",
+          "card": "hadagent-verification-study"
+        }
+      ]
+    },
+    {
+      "input": "are u real?",
+      "topicId": "guide",
+      "behavior": "meta",
+      "body": "I’m a scripted guide speaking in Matthew’s first person from his written notes. I match questions locally, including typos and follow-ups; I don’t browse or generate new facts. Matthew built this portfolio with AI assistance.",
+      "actions": [
+        {
+          "label": "Interactive 3D portfolio",
+          "tab": "projects",
+          "card": "interactive-3d-portfolio"
+        }
+      ]
+    },
+    {
+      "input": "whats ur phone number?",
+      "behavior": "privacy",
+      "body": "I keep private details out of this portfolio. For professional questions, email **ngoym@kean.edu** or connect on LinkedIn. I can share my public projects, skills, and experience.",
+      "actions": [
+        {
+          "label": "Email Matthew",
+          "href": "mailto:ngoym@kean.edu"
+        },
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/matthewngoy/"
+        }
+      ]
+    },
+    {
+      "input": "pockwth",
+      "behavior": "clarify",
+      "body": "Did you mean **PocketWatch**? Pick one and I’ll use the notes for that topic.",
+      "actions": [
+        {
+          "label": "PocketWatch",
+          "tab": "projects",
+          "card": "pocketwatch"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Corpus accuracy is a finite regression measure, not a claim to understand all language.",
+    "Ambiguous or distant misspellings ask for clarification; unsupported details stay unknown.",
+    "Two topics can be compared from their notes; longer requests ask the visitor to choose.",
+    "Timing depends on host load and garbage collection; no per-call hard realtime guarantee."
+  ]
+}

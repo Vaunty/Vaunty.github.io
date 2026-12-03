@@ -1,0 +1,109 @@
+/* The three horizontal positions frame the same 16:9 painting behind the home
+   stage in landscape, portrait tablet and phone views. Section cards use a
+   separate crop because their camera frames the frog and its collectible. */
+html[data-music-world='slap-vinyl'] {
+  --world-bg-image: url('slap-vinyl.webp');
+  --landscape-x: 78%; --tablet-x: 10%; --phone-x: 22%; --section-x: 7%;
+}
+html[data-music-world='ooo-dusk'] {
+  --world-bg-image: url('ooo-dusk.webp');
+  --landscape-x: 100%; --tablet-x: 85%; --phone-x: 67%; --section-x: 56%;
+}
+html[data-music-world='chowder-swirl'] {
+  --world-bg-image: url('chowder-swirl.webp');
+  --landscape-x: 62%; --tablet-x: 17%; --phone-x: 11%; --section-x: 2%;
+}
+html[data-music-world='last-call'] {
+  --world-bg-image: url('last-call.webp');
+  --landscape-x: 46%; --tablet-x: 48%; --phone-x: 51%; --section-x: 39%;
+}
+html[data-music-world='transmutation'] {
+  --world-bg-image: url('transmutation.webp');
+  --landscape-x: 25%; --tablet-x: 41%; --phone-x: 29%; --section-x: 24%;
+}
+html[data-music-world='flat-sunshine'] {
+  --world-bg-image: url('flat-sunshine.webp');
+  --landscape-x: 15%; --tablet-x: 92%; --phone-x: 85%; --section-x: 100%;
+}
+html[data-music-world='tv-left-on'] {
+  --world-bg-image: url('tv-left-on.webp');
+  --landscape-x: 6%; --tablet-x: 68%; --phone-x: 85%; --section-x: 81%;
+}
+html[data-music-world='castle-baile'] {
+  --world-bg-image: url('castle-baile.webp');
+  --landscape-x: 59%; --tablet-x: 64%; --phone-x: 52%; --section-x: 24%;
+}
+
+html[data-music-world] {
+  --world-bg-pos: var(--landscape-x) 100%;
+  --world-bg-section-pos: var(--section-x) 100%;
+  --world-bg-size: cover;
+}
+html[data-music-world='last-call'] {
+  /* The orchard path occupies just the bottom seventh of the illustration. */
+  --world-bg-size: max(100%, 375vh) auto;
+}
+@media (orientation: landscape) and (min-width: 601px) {
+  /* Add a little horizontal travel even where the viewport is wider than
+     the painting. Keep the Tree Fort and Peach's window out of the cabinet. */
+  html[data-music-world='ooo-dusk'] { --world-bg-size: max(150%, 267vh) auto; --world-bg-pos: 100% 74%; }
+  html[data-music-world='castle-baile'] { --world-bg-size: max(137%, 244vh) auto; }
+  html[data-music-world='tv-left-on'] { --world-bg-size: max(124%, 221vh) auto; --world-bg-pos: 0% 86%; }
+}
+@media (orientation: landscape) and (min-width: 1000px) {
+  /* Opening the picker shifts the frog left. Keep the window in the gap
+     between the frog and the cabinet in both positions. */
+  html[data-music-world='castle-baile']:has([data-view='home'] #heroMusicToggle[aria-expanded='true']) { --landscape-x: 36%; }
+}
+@media (orientation: portrait) and (min-width: 601px) {
+  html[data-music-world] { --world-bg-pos: var(--tablet-x) 100%; }
+}
+@media (max-width: 600px) {
+  html[data-music-world] { --world-bg-pos: var(--phone-x) 100%; }
+  html[data-music-world='castle-baile'] { --section-x: 65%; }
+}
+
+html[data-music-world] .home-scenery {
+  background-color: #e8eee5;
+  background-image: var(--stage-scrim), var(--world-bg-image);
+  background-size: 100% 100%, var(--world-bg-size);
+  background-position: center, var(--world-bg-pos);
+  background-repeat: no-repeat;
+}
+.home-scenery::before {
+  background-image: var(--world-bg-prev-stage, none);
+  background-size: 100% 100%, var(--world-bg-prev-size, cover);
+  background-position: center, var(--world-bg-prev-pos, center);
+}
+
+/* The art has its own frame behind the companion. End the painted foreground
+   just beyond the projected floor. The bottom of the form moves independently
+   when the disclosure wraps or the visitor opens an answer. */
+html[data-music-world] [data-view='section'] .mascot-companion {
+  background: var(--music-page, #0d1117);
+}
+@media (max-width: 760px) {
+  [data-view='section'] .mascot-companion { position: relative; top: auto; }
+}
+[data-view='section'] .mascot-companion::before,
+html[data-music-world] [data-view='section'] .mascot-companion::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--companion-floor-y, 59%) + 22px);
+  border-radius: 22px 22px 0 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, cover;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black calc(100% - 20px), transparent);
+}
+html[data-music-world] [data-view='section'] .mascot-companion::after {
+  z-index: 0;
+  background-image: linear-gradient(to bottom, #0a0e1238, transparent 15%), var(--world-bg-image);
+  background-position: center, var(--world-bg-section-pos);
+}
+[data-view='section'] .mascot-companion::before {
+  z-index: 1;
+  background-image: linear-gradient(to bottom, #0a0e1238, transparent 15%), var(--world-bg-prev-img, none);
+  background-position: center, var(--world-bg-prev-section-pos, center bottom);
+}

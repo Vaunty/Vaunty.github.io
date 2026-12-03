@@ -1,48 +1,75 @@
-name: automerge
+﻿name: automerge
 
+# Opt in with the automerge label after approval and required checks are green.
+# If checks finish later, remove/reapply the label to retry this one PR.
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, unlabeled]
-  workflow_run:
-    workflows: [deploy-portfolio]
-    types: [completed]
-  workflow_dispatch:
+    types: [labeled, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted]
 
 permissions:
   contents: write
   pull-requests: write
   checks: read
   statuses: read
-  actions: read
 
 concurrency:
-  group: automerge
-  cancel-in-progress: false
+  group: automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   merge:
+    # Fork tokens cannot merge. Do not run PR code or request an elevated token.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.repository.default_branch }}
-
-      - name: Check PR eligibility and auto-merge
+      - name: Merge only the opted-in, approved, verified triggering PR
+        uses: actions/github-script@v7
         env:
           GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: |
-          echo "Checking open pull requests for auto-merge eligibility..."
-          gh pr list --repo "$REPO" --state open --json number,title,mergeable,isDraft | jq -c '.[]' | while read -r pr; do
-            NUMBER=$(echo "$pr" | jq -r '.number')
-            IS_DRAFT=$(echo "$pr" | jq -r '.isDraft')
-            MERGEABLE=$(echo "$pr" | jq -r '.mergeable')
-            
-            if [ "$IS_DRAFT" = "false" ] && [ "$MERGEABLE" = "MERGEABLE" ]; then
-              echo "Merging PR #$NUMBER automatically..."
-              gh pr merge "$NUMBER" --repo "$REPO" --squash --auto --delete-branch || echo "Could not auto-merge #$NUMBER"
-            else
-              echo "PR #$NUMBER is draft or not mergeable yet ($MERGEABLE)."
-            fi
-          done
+        with:
+          script: |
+            const { execFileSync } = require('node:child_process');
+            const number = context.payload.pull_request?.number;
+            if (!Number.isSafeInteger(number) || number <= 0) {
+              core.setFailed('A triggering pull request is required.');
+              return;
+            }
+            const repo = `${context.repo.owner}/${context.repo.repo}`;
+            const run = args => execFileSync('gh', args, {
+              encoding: 'utf8', env: process.env, stdio: ['ignore', 'pipe', 'pipe'],
+            });
+            const view = () => JSON.parse(run(['pr', 'view', String(number), '--repo', repo,
+              '--json', 'number,state,isDraft,isCrossRepository,baseRefName,labels,reviewDecision,mergeable,mergeStateStatus,headRefOid']));
+            const eligible = pr => pr.number === number && pr.state === 'OPEN' && !pr.isDraft &&
+              !pr.isCrossRepository && pr.baseRefName === context.payload.repository.default_branch &&
+              pr.labels.some(label => label.name === 'automerge') && pr.reviewDecision === 'APPROVED' &&
+              pr.mergeable === 'MERGEABLE' && pr.mergeStateStatus === 'CLEAN';
+            const pr = view();
+            if (!eligible(pr)) {
+              core.info('Not eligible: require automerge label, approval, default branch, and clean merge state.');
+              return;
+            }
+            let checks;
+            try {
+              checks = JSON.parse(run(['pr', 'checks', String(number), '--repo', repo, '--required', '--json', 'name,state']));
+            } catch {
+              core.info('Required checks are absent, pending, failing, or unavailable; leaving this PR unchanged.');
+              return;
+            }
+            // Fail closed when no required-check policy is configured. Skipped,
+            // neutral, cancelled and pending checks are not a successful build.
+            if (!Array.isArray(checks) || !checks.length || !checks.every(check => check.state?.toUpperCase() === 'SUCCESS')) {
+              core.info('Every required check must explicitly succeed.');
+              return;
+            }
+            const latest = view();
+            if (!eligible(latest) || latest.headRefOid !== pr.headRefOid) {
+              core.info('PR eligibility or head changed during verification; leaving it unchanged.');
+              return;
+            }
+            // Merge now under repository protection; do not queue a future merge
+            // whose opt-in label or approval may have changed in the meantime.
+            run(['pr', 'merge', String(number), '--repo', repo, '--squash', '--match-head-commit', pr.headRefOid]);
