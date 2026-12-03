@@ -6,8 +6,6 @@ Pick Mountain Dew from the vending machine and you’ll open my projects. If you
 
 <img src="docs/images/readme/full-body-home.webp" width="920" alt="The full-body frog stands beside a red vending machine, holding a Yoo-hoo carton. The guide introduces Matthew in a speech bubble to the left.">
 
-*The full-body frog in the local preview. The setup below opens this version.*
-
 ## Why a vending machine?
 
 Eight drinks gave me room for projects, research, experience and both résumés. On a phone, the cabinet keys were too small to read at their normal size. **Choose a drink** brings them within reach. From **Projects**, you can open an entry like CougarCTF, share a link to that exact card, or use Back to return.
@@ -30,7 +28,7 @@ npm test
 npm run dev
 ```
 
-Open [the local site](http://localhost:4173/). Rebuild after source edits. To try the full-body frog, run `npm run build -- --rig-review` and open [the full-body view](http://localhost:4173/?glb=assets/mascot-rigged-arm-review.glb) with the local server running.
+Open [the local site](http://localhost:4173/). The standard build includes the full-body frog. Rebuild after source edits.
 
 ## Credits
 

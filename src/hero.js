@@ -42,16 +42,16 @@ function boot(root) {
   let answerBridge = null, suspendedBubble = null;
   let mobileBubbleFace, speechLayout, drawnSpeech, noteCard, fontRevision = 0;
   let contextLost = false;
-  const ALLOWED_MASCOT_GLBS = new Set([
-    'assets/mascot.glb',
+  const DEFAULT_MASCOT_GLB = 'assets/mascot-rigged-arm-review.glb';
+  const reviewGlbs = new Set([
     'assets/mascot-rigged.glb',
     'assets/mascot-rigged-body-review.glb',
-    'assets/mascot-rigged-arm-review.glb',
   ]);
+  const allowedGlbs = new Set([DEFAULT_MASCOT_GLB, 'assets/mascot.glb', ...reviewGlbs]);
   const params = new URLSearchParams(location.search);
   const requestedGlb = params.get("glb");
-  const safeGlb = requestedGlb && ALLOWED_MASCOT_GLBS.has(requestedGlb) ? requestedGlb : null;
-  const modelUrl = safeGlb || root.dataset.mascotGlb || "assets/mascot.glb";
+  const safeGlb = allowedGlbs.has(requestedGlb) ? requestedGlb : null;
+  const modelUrl = safeGlb || root.dataset.mascotGlb || DEFAULT_MASCOT_GLB;
   const loadingMessage = stage.querySelector('.mascot-loading');
   const loadProgress = createSceneLoadProgress(root.querySelector('.crayon-loader'));
   function showSceneFallback() {
@@ -81,7 +81,7 @@ function boot(root) {
     renderer = new THREE.WebGLRenderer({ canvas, antialias, alpha: true, powerPreference: "high-performance" });
   } catch (e) {
     showSceneFallback();
-    console.warn("[mascot] WebGL unavailable, showing the poster", e);
+    console.warn("[mascot] WebGL unavailable", e);
     return;
   }
   loadProgress.rendererReady();
@@ -652,17 +652,25 @@ function boot(root) {
     loadProgress.settled('bubble');
     revealScene();
   });
-  loader.load(modelUrl, (gltf) => {
-    setup(gltf.scene, gltf.animations);
-    state.ready = true;
-    prepareBootPart('model', state.nodes.Mascot);
-    revealScene();
-  }, event => loadProgress.transferred('model', event), (err) => {
-    console.warn("[mascot] model failed to load, keeping the poster", err);
-    showSceneFallback();
-    vending.setFallback(true); focusButton.hidden = true;
-    stage.classList.remove('has-machine-focus');
-  });
+  function loadMascot(url) {
+    loader.load(url, (gltf) => {
+      setup(gltf.scene, gltf.animations);
+      state.ready = true;
+      prepareBootPart('model', state.nodes.Mascot);
+      revealScene();
+    }, event => loadProgress.transferred('model', event), (err) => {
+      // A bookmarked local preview can point to a rig absent from Pages.
+      if (reviewGlbs.has(url)) {
+        loadMascot(DEFAULT_MASCOT_GLB);
+        return;
+      }
+      console.warn("[mascot] model failed to load", err);
+      showSceneFallback();
+      vending.setFallback(true); focusButton.hidden = true;
+      stage.classList.remove('has-machine-focus');
+    });
+  }
+  loadMascot(modelUrl);
 
   // Let the browser start all three asset requests and present the native controls
   // before generating the studio reflections. A cached asset can prepare them first.

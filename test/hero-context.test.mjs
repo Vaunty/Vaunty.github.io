@@ -11,6 +11,9 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const require = createRequire(import.meta.url);
 const WORLD_PROP_NODE = effect => `Prop_${effect.replaceAll('-', '_')}`;
+const DEFAULT_MASCOT = 'assets/mascot-rigged-arm-review.glb';
+const LEGACY_BUST = 'assets/mascot.glb';
+const OPTIONAL_REVIEW_MASCOTS = ['assets/mascot-rigged.glb', 'assets/mascot-rigged-body-review.glb'];
 const flush = () => new Promise(resolve => setImmediate(resolve));
 let bundle;
 
@@ -19,7 +22,7 @@ const traverse = direction => new Promise(resolve => {
   window.history[direction]();
 });
 
-test('The crayon drawing tracks first-scene transfers, waits through GPU preparation, and finishes on a rendered frame', async t => {
+test('The bare URL loads the full-body mascot while the crayon tracks transfer through the first rendered frame', async t => {
   const f = await fixture(t, { deferLoads: true });
   const drawing = f.root.querySelector('.crayon-loader');
   const setAttribute = drawing.setAttribute.bind(drawing);
@@ -38,8 +41,9 @@ test('The crayon drawing tracks first-scene transfers, waits through GPU prepara
   f.mascot.renderer.compileAsync = () => new Promise(resolve => jobs.push(resolve));
   const startsAt = percent();
   let previous = startsAt;
-  for (const filename of ['mascot.glb', 'vending-machine.glb', 'mobile-bubble.glb']) {
-    const load = globalThis.__heroGPU.loads.find(item => item.url.endsWith('/' + filename));
+  for (const filename of [f.modelUrl, 'assets/vending-machine.glb', 'assets/mobile-bubble.glb']) {
+    const load = globalThis.__heroGPU.loads.find(item => item.url === filename);
+    assert(load, `Requested ${filename}`);
     load.progress({ lengthComputable: false, loaded: 5000, total: 0 });
     assert.equal(percent(), previous, 'Unknown totals cannot advance the transfer');
     load.progress({ lengthComputable: true, loaded: 50, total: 100 });
@@ -59,6 +63,10 @@ test('The crayon drawing tracks first-scene transfers, waits through GPU prepara
   jobs.forEach(resolve => resolve()); await flush();
   assert.equal(percent(), 100);
   assert(f.mascot.renderer.renders > 0 && f.root.classList.contains('mascot-ready'));
+  assert.equal(window.location.search, '');
+  assert.equal(f.modelUrl, DEFAULT_MASCOT);
+  assert(f.mascot.state.skeletal, 'The ordinary route enters the skeletal full-body path');
+  assert(f.root.querySelector('.mascot-stage').classList.contains('full-body'));
 });
 
 test('Visible first-frame meshes compile in parallel while native navigation stays usable', async t => {
@@ -294,19 +302,45 @@ test('Native selection during a slow load remains usable when the scene eventual
   assert(document.querySelector('nav.tabs').hidden, 'Late readiness does not reopen home navigation over a section');
 });
 
-test('The review URL suppresses the obsolete poster before the module can execute', async t => {
+test('Only the explicit legacy bust can reveal its archived poster before the module executes', async t => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const dom = new JSDOM(html, { url: 'http://localhost:4173/?glb=assets/mascot-rigged-arm-review.glb', runScripts: 'dangerously' });
-  t.after(() => dom.window.close());
-  const { document } = dom.window;
-  assert(document.documentElement.classList.contains('mascot-review'));
-  assert.equal(dom.window.getComputedStyle(document.querySelector('.mascot-poster')).display, 'none');
-  assert.equal(dom.window.getComputedStyle(document.querySelector('.mascot-loading')).display, 'none');
-  assert.equal(document.querySelector('nav.tabs').closest('.home-selections').open, false);
-  assert.equal(document.querySelector('.mascot-canvas'), null, 'This assertion is before any renderer exists');
+  const cases = [
+    ['bare default', '', false],
+    ['new full-body rig', `?glb=${DEFAULT_MASCOT}`, false],
+    ['older full-body rig', `?glb=${OPTIONAL_REVIEW_MASCOTS[0]}`, false],
+    ['body-review rig', `?glb=${OPTIONAL_REVIEW_MASCOTS[1]}`, false],
+    ['invalid override', '?glb=assets/not-allowed.glb', false],
+    ['legacy bust', `?glb=${LEGACY_BUST}`, true],
+  ];
+  for (const [name, search, legacyBust] of cases) {
+    const dom = new JSDOM(html, { url: `http://localhost:4173/${search}`, runScripts: 'dangerously' });
+    t.after(() => dom.window.close());
+    const { document } = dom.window;
+    const root = document.querySelector('[data-mascot]');
+    const poster = document.querySelector('.mascot-poster');
+    assert.equal(document.documentElement.classList.contains('legacy-bust'), legacyBust, `${name} gets the right pre-render class`);
+    assert(!document.documentElement.classList.contains('mascot-review'), `${name} has no stale review-mode class`);
+    assert.equal(dom.window.getComputedStyle(poster).display, 'none', `${name} hides the archived poster while loading`);
+    root.classList.add('mascot-fallback');
+    assert.equal(dom.window.getComputedStyle(poster).display === 'none', !legacyBust, `${name} keeps the poster ${legacyBust ? 'available' : 'suppressed'} on failure`);
+    assert.equal(document.querySelector('nav.tabs').hidden, false, `${name} retains the native section links`);
+    assert.equal(document.querySelector('nav.tabs').querySelectorAll('button').length, 8);
+    assert.equal(document.querySelector('.mascot-canvas'), null, 'This assertion is before any renderer exists');
+  }
 });
 
-for (const rigged of [false, true]) test(`Browser Back/Forward restores the actual drink without replaying motion (${rigged ? 'full body' : 'original'})`, async t => {
+for (const requestedGlb of OPTIONAL_REVIEW_MASCOTS) {
+  test(`A missing bookmarked ${requestedGlb.split('/').at(-1)} loads the production full-body model once`, async t => {
+    const f = await fixture(t, { requestedGlb, missingRequestedModel: true });
+    assert.deepEqual(f.modelRequests, [requestedGlb, DEFAULT_MASCOT]);
+    assert(f.mascot.state.skeletal);
+    assert(f.root.querySelector('.mascot-stage').classList.contains('full-body'));
+    assert(f.root.classList.contains('mascot-ready'));
+    assert(!f.root.classList.contains('mascot-fallback'));
+  });
+}
+
+for (const rigged of [false, true]) test(`Browser Back/Forward restores the actual drink without replaying motion (${rigged ? 'full body' : 'legacy bust'})`, async t => {
   const f = await fixture(t, { rigged, width: 390 }), m = f.mascot;
   m.freeze(); f.choose('projects'); m.advance(12); await flush();
   assert.equal(f.root.dataset.section, 'projects');
@@ -445,6 +479,8 @@ for (const cabinetFirst of [false, true]) {
     assert.equal(nav.style.transform, '');
     assert.equal(nav.style.width, '');
     assert.equal(document.querySelector('.machine-focus').hidden, true);
+    assert.deepEqual(f.modelRequests, [DEFAULT_MASCOT], 'A missing production model falls back to native navigation without retrying another GLB');
+    assert(f.root.classList.contains('mascot-fallback'));
     assert.equal(nav.querySelector('[data-tab="industry"]').textContent, 'Industry resume');
     f.choose('industry'); await flush();
     assert.equal(f.root.dataset.section, 'industry'); f.assertUnlocked();
@@ -454,7 +490,7 @@ for (const cabinetFirst of [false, true]) {
 }
 
 for (const rigged of [false, true]) for (const width of [320, 390]) {
-  test(`Machine focus enlarges physical targets and resets before selection (${rigged ? 'full body' : 'original'}, ${width}px)`, { timeout: 20000 }, async t => {
+  test(`Machine focus enlarges physical targets and resets before selection (${rigged ? 'full body' : 'legacy bust'}, ${width}px)`, { timeout: 20000 }, async t => {
     const f = await fixture(t, { rigged, width }), m = f.mascot;
     const button = document.querySelector('.machine-focus');
     assert.equal(button.hidden, false);
@@ -615,7 +651,8 @@ for (const offset of [.2, 4.5, 9.2]) {
 // Execute the actual hero, navigation, vend and discard together. Only GPU
 // calls, canvas painting and network asset transport are replaced; geometry,
 // callbacks, DOM events and promise ordering remain the production code.
-async function fixture(t, { rigged = false, width = 900, modelFailure = false, cabinetFirst = true, reducedMotion = false, deferLoads = false } = {}) {
+async function fixture(t, { rigged = true, requestedGlb = null, missingRequestedModel = false,
+  width = 900, modelFailure = false, cabinetFirst = true, reducedMotion = false, deferLoads = false } = {}) {
   bundle ||= build({ entryPoints: [fileURLToPath(new URL('../src/hero.js', import.meta.url))],
     bundle: true, write: false, format: 'cjs', platform: 'node', logLevel: 'silent',
     plugins: [{ name: 'cpu-webgl-fixture', setup(builder) {
@@ -634,7 +671,10 @@ async function fixture(t, { rigged = false, width = 900, modelFailure = false, c
         }
       ` }));
     } }], external: ['three/addons/libs/meshopt_decoder.module.js'] });
-  const dom = new JSDOM(await readFile(new URL('../index.html', import.meta.url), 'utf8'), { url: `http://localhost:4173/${rigged ? '?glb=assets/mascot-rigged.glb' : ''}` });
+  const requestedModelUrl = requestedGlb || (rigged ? DEFAULT_MASCOT : LEGACY_BUST);
+  const modelUrl = missingRequestedModel ? DEFAULT_MASCOT : requestedModelUrl;
+  const search = requestedGlb ? `?glb=${requestedGlb}` : rigged ? '' : `?glb=${LEGACY_BUST}`;
+  const dom = new JSDOM(await readFile(new URL('../index.html', import.meta.url), 'utf8'), { url: `http://localhost:4173/${search}` });
   const win = dom.window, frames = new Map(), loads = [];
   let frameID = 0, stageHeight = 635;
   const previous = new Map();
@@ -649,7 +689,7 @@ async function fixture(t, { rigged = false, width = 900, modelFailure = false, c
   const cancel = id => frames.delete(id);
   win.matchMedia = query => ({ matches: query.includes('max-width: 600px') ? width <= 600 : query.includes('max-width: 920px') ? width <= 920 : query.includes('prefers-reduced-motion') && reducedMotion, addEventListener() {}, removeEventListener() {} });
   win.requestAnimationFrame = request; win.cancelAnimationFrame = cancel;
-  win.scrollBy = () => {};
+  win.scrollBy = () => {}; win.scrollTo = () => {};
   win.HTMLElement.prototype.scrollIntoView = () => {};
   win.HTMLElement.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, right: width, bottom: stageHeight, width, height: stageHeight });
   win.HTMLCanvasElement.prototype.getContext = () => new Proxy({ measureText: text => ({ width: String(text).length * 12 }) },
@@ -671,15 +711,26 @@ async function fixture(t, { rigged = false, width = 900, modelFailure = false, c
   Object.defineProperties(stage, { clientWidth: { get: () => width }, clientHeight: { get: () => stageHeight } });
   const dependency = name => name === 'three' ? THREE : name.endsWith('/meshopt_decoder.module.js') ? { MeshoptDecoder } : require(name);
   new Function('require', 'module', 'exports', (await bundle).outputFiles[0].text)(dependency, { exports: {} }, {});
+  const requestedModelLoad = loads.find(load => load.url === requestedModelUrl);
+  assert(requestedModelLoad, `${search ? 'Explicit' : 'Bare'} URL requested ${requestedModelUrl}`);
+  let missingLoad = null;
+  if (missingRequestedModel) {
+    assert(OPTIONAL_REVIEW_MASCOTS.includes(requestedModelUrl), 'Only an optional review model may use the compatibility fallback fixture');
+    missingLoad = requestedModelLoad;
+    missingLoad.failed(new Error('bookmarked review model unavailable'));
+  }
+  const modelLoad = loads.find(load => load.url === modelUrl && load !== missingLoad);
+  assert(modelLoad, `${requestedModelUrl} resolved to ${modelUrl}`);
   if (modelFailure) t.mock.method(console, 'warn', () => {});
   let failedModel;
   if (modelFailure && !cabinetFirst) {
-    failedModel = loads.find(load => /assets\/mascot(?:-rigged)?\.glb/.test(load.url));
+    failedModel = modelLoad;
     failedModel.failed(new Error('mascot unavailable'));
   }
   const settledLoads = new Set();
   async function settleAsset(name, { fail = false } = {}) {
-    const load = loads.find(load => name === 'cabinet' ? load.url.includes('vending-machine') : name === 'bubble' ? load.url.includes('mobile-bubble') : /assets\/mascot(?:-rigged)?\.glb/.test(load.url));
+    const load = name === 'cabinet' ? loads.find(item => item.url.includes('vending-machine'))
+      : name === 'bubble' ? loads.find(item => item.url.includes('mobile-bubble')) : modelLoad;
     assert(load, `Requested ${name}`); assert(!settledLoads.has(load), `Settle ${name} once`);
     settledLoads.add(load);
     if (fail) { load.failed(new Error(`${name} unavailable`)); return; }
@@ -689,15 +740,21 @@ async function fixture(t, { rigged = false, width = 900, modelFailure = false, c
     load.ready(await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), ''));
   }
   for (let i = 0; !deferLoads && i < loads.length; i++) {
-    if (loads[i] === failedModel) continue;
-    if (modelFailure && /assets\/mascot(?:-rigged)?\.glb/.test(loads[i].url)) { loads[i].failed(new Error('mascot unavailable')); continue; }
+    if (loads[i] === failedModel || loads[i] === missingLoad) continue;
+    if (modelFailure && loads[i] === modelLoad) { loads[i].failed(new Error('mascot unavailable')); continue; }
     const { url, ready } = loads[i], bytes = await readFile(new URL(`../${url}`, import.meta.url));
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     loader.register(parser => { parser.loadTextureImage = async () => new THREE.Texture(); return { name: 'NoImageDecode' }; });
     ready(await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), ''));
   }
   const mascot = win.__mascot, root = document.querySelector('[data-mascot]'), canvas = stage.querySelector('.mascot-canvas');
-  if (!deferLoads) { assert.equal(mascot.state.ready, !modelFailure); assert.equal(mascot.vending.ready, true); }
+  if (!deferLoads) {
+    assert.equal(mascot.state.ready, !modelFailure); assert.equal(mascot.vending.ready, true);
+    if (!modelFailure) {
+      assert.equal(Boolean(mascot.state.skeletal), rigged, `${modelUrl} selects the intended animation path`);
+      assert.equal(stage.classList.contains('full-body'), rigged, `${modelUrl} selects the intended stage layout`);
+    }
+  }
   const event = type => {
     const event = new win.Event(type, { cancelable: true }); canvas.dispatchEvent(event); return event;
   };
@@ -707,7 +764,8 @@ async function fixture(t, { rigged = false, width = 900, modelFailure = false, c
     assert.equal(document.querySelector('nav.tabs').hasAttribute('aria-busy'), false);
     assert([...document.querySelectorAll('.tab-btn')].every(button => !button.disabled));
   };
-  return { mascot, root, canvas, frames, event, assertUnlocked, settleAsset,
+  const modelRequests = loads.filter(load => [DEFAULT_MASCOT, LEGACY_BUST, ...OPTIONAL_REVIEW_MASCOTS].includes(load.url)).map(load => load.url);
+  return { mascot, root, canvas, frames, event, assertUnlocked, settleAsset, modelUrl, modelRequests,
     resize(nextWidth, nextHeight = stageHeight) {
       width = nextWidth; stageHeight = nextHeight;
       stage.dispatchEvent(new win.CustomEvent('mascot-answer-layout'));
