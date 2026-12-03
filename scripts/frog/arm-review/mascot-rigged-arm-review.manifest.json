@@ -1,0 +1,669 @@
+{
+ "derivative": "assets/mascot-rigged-arm-review.glb",
+ "sha256": "2642d0a527a652f765206bf39937890a53a4b25528677698eb93a78ba497af11",
+ "bytes": 11754204,
+ "base": {
+  "path": "assets/mascot-rigged-body-review.glb",
+  "sha256": "8bf2b86abd8582e982801e0d08494d66ef00e5a4e0822117c8dc4d8336295586",
+  "note": "rigged frog + shorts leg-tube fix (scripts/frog/body-review)"
+ },
+ "rigged": {
+  "path": "assets/mascot-rigged.glb",
+  "sha256": "525408ae7d7542f4b32abac95cf6533a3d34449ab2a360d1b2391d7cb007b2c8"
+ },
+ "original": {
+  "path": "assets/mascot.glb",
+  "sha256": "b48f3455e59f7b350901c4a667f7238b35ab64fb4153113dfb96206062fa114d"
+ },
+ "change": "wrist: Forearm->Hand smoothstep over 0.14 proximal..0.02 distal of each wrist joint (r <= 0.14; mixed vertices up to 0.05 further -> Hand), snapped at 0.02/0.98",
+ "mesh": "Hand",
+ "params": {
+  "band": 0.14,
+  "over": 0.02,
+  "tail": 0.05,
+  "rmax": 0.14,
+  "snap": 0.02
+ },
+ "patchedVertices": 485,
+ "changedBySide": {
+  "L": 250,
+  "R": 235
+ },
+ "maxInfluences": 2,
+ "baseShape": {
+  "vertices": 3450,
+  "maxDelta": 0.213501,
+  "measuredMaxMove": 0.17098819751739502,
+  "maxNormalComponentChange": 0.5306878989461898,
+  "positionBounds": {
+   "min": [
+    -1.0651028156280518,
+    -0.5582748055458069,
+    0.3899748921394348
+   ],
+   "max": [
+    1.0652917623519897,
+    -0.07553032040596008,
+    1.188249111175537
+   ]
+  },
+  "note": "forearm volume (arm_sleeve_shapes.py VOLUME), in place; Blender vertex normals of the new basis"
+ },
+ "jacketTailor": {
+  "vertices": 6194,
+  "maxDelta": 0.332172,
+  "measuredMaxMove": 0.3224110921585083,
+  "maxNormalComponentChange": 0.4721652294620514,
+  "differingBytes": 112076,
+  "positionBounds": {
+   "min": [
+    -0.9090920090675354,
+    -1.2339999675750732,
+    -0.7628316879272461
+   ],
+   "max": [
+    0.9090920090675354,
+    0.05181780084967613,
+    0.7820981740951538
+   ]
+  },
+  "params": {
+   "origShoulderX": 0.9,
+   "origHemX": 1.169,
+   "origHemZ": -1.05,
+   "origTopY": 0.725,
+   "origHemY": 0.971,
+   "centerY": 0.02,
+   "topX": 0.84,
+   "chestX": 0.922,
+   "waistX": 0.842,
+   "hemX": 0.844,
+   "topYFront": 0.655,
+   "topYBack": 0.64,
+   "chestYFront": 0.768,
+   "chestYBack": 0.728,
+   "hemYFront": 0.678,
+   "hemYBack": 0.668,
+   "shoulderDropZ": 0.088,
+   "backNeckDropZ": 0.072,
+   "frontNeckDropZ": 0.042,
+   "collarLiftZ": 0.015,
+   "hemStartZ": -0.86,
+   "hemEndZ": -1.15,
+   "hemDrop": 0.084,
+   "hemRibOut": 0.012,
+   "hemTuck": 0.02
+  },
+  "note": "natural arm carriage (2026-11-24): smooth Base lateral tailoring + hem drape (arm_jacket_tailor.py), in place with Blender vertex normals"
+ },
+ "sleeveWeights": {
+  "rule": "shoulder: every Sleeves vertex 1.0 on its side's UpperArm (Clavicle 0); was the rig builder's chain rule (Clavicle -> UpperArm over 0.07-0.25 of the shoulder-elbow line)",
+  "patchedVertices": 1449,
+  "changedBySide": {
+   "L": 724,
+   "R": 725
+  },
+  "differingBytes": 6998,
+  "note": "shoulder-cap repair (2026-11-20): each sleeve 1.0 on its UpperArm (arm_shoulder_weights.py); JOINTS_0 / WEIGHTS_0 bytes only"
+ },
+ "differingBytesSteps12": 1071078,
+ "check": {
+  "maxPositionError": 4.999885558909511e-7,
+  "maxOriginalWeightError": 4.9986648570365944e-8,
+  "sleeveMaxPositionError": 4.999618530288075e-7,
+  "sleeveMaxOriginalWeightError": 4.9975585891814944e-8,
+  "bytesOutsidePatchedAttributes": 0,
+  "morphStepsJsonOutsideAdditions": 0,
+  "steps12BinUnchanged": true
+ },
+ "morphTargets": {
+  "Hand": {
+   "added": {
+    "HandRelax.L": {
+     "vertices": 3427,
+     "maxDelta": 0.083331
+    },
+    "HandRelax.R": {
+     "vertices": 3410,
+     "maxDelta": 0.074907
+    },
+    "HandCurl.L": {
+     "vertices": 2695,
+     "maxDelta": 0.064956
+    },
+    "HandCurl.R": {
+     "vertices": 2695,
+     "maxDelta": 0.064939
+    },
+    "HandOpen.L": {
+     "vertices": 2695,
+     "maxDelta": 0.071441
+    },
+    "HandOpen.R": {
+     "vertices": 2695,
+     "maxDelta": 0.07146
+    },
+    "WristRelax.L": {
+     "vertices": 610,
+     "maxDelta": 0.02906
+    },
+    "WristRelax.R": {
+     "vertices": 630,
+     "maxDelta": 0.029038
+    },
+    "ArmLine.L": {
+     "vertices": 1225,
+     "maxDelta": 0.043887
+    },
+    "ArmLine.R": {
+     "vertices": 1264,
+     "maxDelta": 0.054081
+    },
+    "ArmRelax.L": {
+     "vertices": 1659,
+     "maxDelta": 0.08395
+    },
+    "ArmRelax.R": {
+     "vertices": 1672,
+     "maxDelta": 0.083104
+    },
+    "ArmBend.L": {
+     "vertices": 1656,
+     "maxDelta": 0.046386
+    },
+    "ArmBend.R": {
+     "vertices": 1672,
+     "maxDelta": 0.045918
+    },
+    "HandPoint.R": {
+     "vertices": 2792,
+     "maxDelta": 0.221267
+    }
+   },
+   "order": [
+    "Grip",
+    "HandRelax.L",
+    "HandRelax.R",
+    "HandCurl.L",
+    "HandCurl.R",
+    "HandOpen.L",
+    "HandOpen.R",
+    "WristRelax.L",
+    "WristRelax.R",
+    "ArmLine.L",
+    "ArmLine.R",
+    "ArmRelax.L",
+    "ArmRelax.R",
+    "ArmBend.L",
+    "ArmBend.R"
+   ],
+   "palmHullCount": 551
+  },
+  "Sleeves": {
+   "added": {
+    "SleeveRelax.L": {
+     "vertices": 2000,
+     "maxDelta": 0.073607
+    },
+    "SleeveRelax.R": {
+     "vertices": 1997,
+     "maxDelta": 0.073397
+    },
+    "SleeveBend.L": {
+     "vertices": 2000,
+     "maxDelta": 0.041439
+    },
+    "SleeveBend.R": {
+     "vertices": 1997,
+     "maxDelta": 0.040949
+    },
+    "SleeveCrown.L": {
+     "vertices": 1428,
+     "maxDelta": 0.023087
+    },
+    "SleeveCrown.R": {
+     "vertices": 1428,
+     "maxDelta": 0.014892
+    },
+    "SleeveDome.L": {
+     "vertices": 1428,
+     "maxDelta": 0.056106
+    },
+    "SleeveDome.R": {
+     "vertices": 1428,
+     "maxDelta": 0.096591
+    }
+   },
+   "order": [
+    "SleeveRelax.L",
+    "SleeveRelax.R",
+    "SleeveBend.L",
+    "SleeveBend.R",
+    "SleeveCrown.L",
+    "SleeveCrown.R",
+    "SleeveDome.L",
+    "SleeveDome.R"
+   ]
+  },
+  "Lips": {
+   "added": {
+    "Smile": {
+     "vertices": 5463,
+     "maxDelta": 0.040645
+    },
+    "Smirk": {
+     "vertices": 5438,
+     "maxDelta": 0.049031
+    },
+    "Effort": {
+     "vertices": 5533,
+     "maxDelta": 0.019586
+    }
+   },
+   "order": [
+    "CheekPuff",
+    "Pucker",
+    "Smile",
+    "Smirk",
+    "Effort"
+   ]
+  },
+  "widenedWeightSamplers": [
+   {
+    "animation": 9,
+    "sampler": 66,
+    "node": "Hand",
+    "from": 492,
+    "to": 574,
+    "keys": 104,
+    "origTargets": 1,
+    "newTargets": 16
+   },
+   {
+    "animation": 9,
+    "sampler": 72,
+    "node": "Lips",
+    "from": 498,
+    "to": 575,
+    "keys": 104,
+    "origTargets": 2,
+    "newTargets": 5
+   }
+  ],
+  "keyBends": {
+   "ArmRelax": 42,
+   "ArmBend": 74
+  },
+  "holdElbowBend": {
+   "L": 85.027,
+   "R": 86.878
+  },
+  "referenceElbowBend": {
+   "L": 27.383,
+   "R": 27.383
+  },
+  "params": {
+   "mush": {
+    "band": [
+     -0.16,
+     0.3
+    ],
+    "edge": 0.1,
+    "iters": 80
+   },
+   "unbow": {
+    "root": 0.08,
+    "ramp": [
+     0,
+     0.1
+    ],
+    "out": [
+     0.82,
+     0.98
+    ],
+    "fill": [
+     -0.1,
+     0.14
+    ]
+   },
+   "wrist": {
+    "band": [
+     0.56,
+     1.04
+    ],
+    "edge": 0.08,
+    "iters": 60,
+    "roundBlend": 0.72,
+    "minNeckRatio": 0.96
+   },
+   "hand": {
+    "relax": {
+     "angles": [
+      [
+       9,
+       10,
+       5
+      ],
+      [
+       13,
+       15,
+       7
+      ],
+      [
+       17,
+       19,
+       10
+      ]
+     ],
+     "splay": [
+      0,
+      0,
+      0
+     ],
+     "thumb_abduct": 36,
+     "thumb_oppose": 24,
+     "thumb_flex": [
+      7,
+      12
+     ]
+    },
+    "curl": {
+     "angles": [
+      [
+       22,
+       22,
+       10
+      ],
+      [
+       28,
+       28,
+       12
+      ],
+      [
+       34,
+       34,
+       14
+      ]
+     ],
+     "splay": [
+      -2.5,
+      0,
+      2.5
+     ],
+     "thumb_abduct": 18,
+     "thumb_oppose": 36,
+     "thumb_flex": [
+      16,
+      22
+     ]
+    },
+    "open": {
+     "angles": [
+      [
+       2,
+       3,
+       2
+      ],
+      [
+       2,
+       4,
+       2
+      ],
+      [
+       2,
+       5,
+       3
+      ]
+     ],
+     "splay": [
+      12.5,
+      0,
+      -13.5
+     ],
+     "thumb_abduct": 48,
+     "thumb_oppose": 14,
+     "thumb_flex": [
+      2,
+      3
+     ]
+    },
+    "vis_scale": 0.92,
+    "stagger": [
+     -0.009,
+     0,
+     -0.025
+    ],
+    "spacing": [
+     0.063,
+     0.06
+    ],
+    "radii": [
+     [
+      0.0315,
+      0.0265
+     ],
+     [
+      0.0325,
+      0.0275
+     ],
+     [
+      0.028,
+      0.0235
+     ]
+    ],
+    "thumb_radii": [
+     0.036,
+     0.025
+    ],
+    "thumb_vis_len": 0.118,
+    "thumb_u": 0.48,
+    "thumb_w": 0.068,
+    "thumb_n": 0.008,
+    "recess_scale": 0.62,
+    "flare": 0.03,
+    "palm_thickness": [
+     [
+      0.35,
+      0.168
+     ],
+     [
+      0.6,
+      0.144
+     ],
+     [
+      0.85,
+      0.122
+     ],
+     [
+      1,
+      0.108
+     ]
+    ],
+    "knuckle_mound": 0.005,
+    "thenar_mound": 0.009,
+    "cup": 0.0035
+   },
+   "sleeve": {
+    "relax": 0.72,
+    "bend": 0.4,
+    "s0": 0,
+    "s1": 0.25,
+    "smooth": 2
+   },
+   "stub": {
+    "shrink": 0.72,
+    "fade": [
+     0.78,
+     0.92
+    ],
+    "span": [
+     0.82,
+     0.95
+    ]
+   },
+   "volume": {
+    "targetD": [
+     [
+      0,
+      0.224
+     ],
+     [
+      0.18,
+      0.228
+     ],
+     [
+      0.35,
+      0.225
+     ],
+     [
+      0.6,
+      0.212
+     ],
+     [
+      0.8,
+      0.198
+     ]
+    ],
+    "in": [
+     0.14,
+     0.3
+    ],
+    "out": [
+     0.74,
+     0.86
+    ],
+    "minGain": -0.02,
+    "maxDelta": 0.028
+   },
+   "shoulder": {
+    "crown": {
+     "pose": "crown",
+     "cap": 0.056
+    },
+    "dome": {
+     "pose": "dome",
+     "cap": 0.05
+    },
+    "margin": 0.016,
+    "maxRing": 26,
+    "boundary": 32,
+    "iters": 400,
+    "ramp": 0.08,
+    "max": 2
+   },
+   "jacket": {
+    "origShoulderX": 0.9,
+    "origHemX": 1.169,
+    "origHemZ": -1.05,
+    "origTopY": 0.725,
+    "origHemY": 0.971,
+    "centerY": 0.02,
+    "topX": 0.84,
+    "chestX": 0.922,
+    "waistX": 0.842,
+    "hemX": 0.844,
+    "topYFront": 0.655,
+    "topYBack": 0.64,
+    "chestYFront": 0.768,
+    "chestYBack": 0.728,
+    "hemYFront": 0.678,
+    "hemYBack": 0.668,
+    "shoulderDropZ": 0.088,
+    "backNeckDropZ": 0.072,
+    "frontNeckDropZ": 0.042,
+    "collarLiftZ": 0.015,
+    "hemStartZ": -0.86,
+    "hemEndZ": -1.15,
+    "hemDrop": 0.084,
+    "hemRibOut": 0.012,
+    "hemTuck": 0.02
+   },
+   "armProportions": {
+    "shoulder": {
+     "L": [
+      0.72,
+      -0.1,
+      -0.11
+     ],
+     "R": [
+      -0.72,
+      -0.1,
+      -0.11
+     ]
+    },
+    "elbow": {
+     "L": [
+      0.88,
+      -0.58,
+      -0.44
+     ],
+     "R": [
+      -0.88,
+      -0.58,
+      -0.44
+     ]
+    },
+    "holdUnbend": 0.52,
+    "shoulderSeatInX": 0.048,
+    "shoulderSeatDropZ": 0.046,
+    "shoulderCapSoftIn": 0.045,
+    "shoulderCrownDropZ": 0.088,
+    "elbowCuffScale": 1.04
+   }
+  },
+  "note": "ArmRelax/ArmBend and SleeveRelax/SleeveBend: elbow-angle correctives at 42/74 deg, 0 at the carton hold bend; ArmLine/HandRelax: free arm / empty hand; SleeveCrown/SleeveDome: shoulder correctives weighted by the rise of their reference points in the chest frame (0 at the carton hold); Lips Smile/Smirk/Effort: subtle additive expression morphs (0 neutral delta); driven by src/skeletal-frog.js & src/hero.js"
+ },
+ "bodyPolish": {
+  "generator": "scripts/frog/arm-review/frog_polish_pass.py",
+  "sleevesBase": {
+   "moved": 0.18104362434692378,
+   "vertices": 4132
+  },
+  "shortsBase": {
+   "moved": 0.26990658287811287,
+   "vertices": 4614,
+   "hipBounds": {
+    "min": [
+     -0.7548,
+     -0.3799,
+     -1.4006
+    ],
+    "max": [
+     0.7548,
+     0.5337,
+     -0.92
+    ]
+   }
+  },
+  "legsBase": {
+   "moved": 0.1613025770690919,
+   "vertices": 14492,
+   "floorZ": -2.54889
+  },
+  "colorsPatched": [
+   "Lips",
+   "Base",
+   "Sleeves",
+   "Shorts",
+   "Hand",
+   "Legs"
+  ],
+  "lipsDarkVertsBeforeAfter": [
+   924,
+   0
+  ],
+  "palmHullCount": 551
+ },
+ "generator": [
+  "scripts/frog/arm-review/arm_wrist_weights.py (Blender MCP, live scene)",
+  "scripts/frog/arm-review/export-shape-pose.mjs",
+  "scripts/frog/arm-review/arm_sleeve_shapes.py (Blender MCP, live scene; reuses arm_motion_shapes.py helpers; applies arm_shoulder_weights.py)",
+  "scripts/frog/arm-review/make-arm-review-glb.mjs"
+ ],
+ "blendCopy": "scripts/frog/arm-review/mascot-rigged-arm-review.blend (shorts rule + wrist rule + sleeve shoulder rule + forearm volume + arm and sleeve shape keys)",
+ "weights": "scripts/frog/arm-review/arm-weights.json",
+ "sleeveWeightsJson": "scripts/frog/arm-review/arm-sleeve-weights.json",
+ "shapes": "scripts/frog/arm-review/arm-sleeve-shapes.json",
+ "supersedes": "scripts/frog/arm-review/arm-motion-shapes.json (arm-motion pass)",
+ "optIn": "Review only: ?glb=assets/mascot-rigged-arm-review.glb in a --rig-review build. Never the default model."
+}

@@ -1,0 +1,915 @@
+{
+ "file": "assets/mascot-rigged.glb",
+ "bytes": 7931960,
+ "generator": "Khronos glTF Blender I/O v5.2.41",
+ "extensionsUsed": [
+  "KHR_materials_clearcoat",
+  "KHR_materials_specular",
+  "KHR_materials_sheen"
+ ],
+ "extensionsRequired": [],
+ "nodeCount": 59,
+ "restWorld": {
+  "HeadTrack": [
+   -0.0,
+   0.03,
+   0.0
+  ],
+  "HeldDrinkSocket": [
+   -0.0,
+   -0.46,
+   0.94
+  ],
+  "DrinkRig": [
+   -0.0,
+   -0.46,
+   0.94
+  ],
+  "Sole.L": [
+   0.49,
+   -2.55,
+   0.1
+  ],
+  "Sole.R": [
+   -0.49,
+   -2.55,
+   0.1
+  ],
+  "Ground": [
+   0.0,
+   -2.55,
+   0.0
+  ],
+  "PressContact": [
+   -0.1944,
+   -0.2335,
+   1.1783
+  ],
+  "MouthContact": [
+   -0.0,
+   0.395,
+   0.985
+  ],
+  "Grip.L": [
+   0.3694,
+   -0.276,
+   0.9286
+  ],
+  "Grip.R": [
+   -0.3211,
+   -0.2032,
+   0.9769
+  ]
+ },
+ "skinCount": 1,
+ "skin0": {
+  "joints": 22,
+  "names": [
+   "Root",
+   "Pelvis",
+   "Spine",
+   "Chest",
+   "Clavicle.L",
+   "UpperArm.L",
+   "Forearm.L",
+   "Hand.L",
+   "Clavicle.R",
+   "UpperArm.R",
+   "Forearm.R",
+   "Hand.R",
+   "Neck",
+   "HeadBone",
+   "Thigh.L",
+   "Shin.L",
+   "Foot.L",
+   "Toes.L",
+   "Thigh.R",
+   "Shin.R",
+   "Foot.R",
+   "Toes.R"
+  ]
+ },
+ "meshes": {
+  "ChatBubbleFace": {
+   "primitives": 1,
+   "verts": 1236,
+   "tris": 2298,
+   "skin": null,
+   "attributes": [
+    "COLOR_0",
+    "COLOR_1",
+    "COLOR_2",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0"
+   ]
+  },
+  "ChatBubbleFrame": {
+   "primitives": 1,
+   "verts": 2002,
+   "tris": 3428,
+   "skin": null,
+   "attributes": [
+    "COLOR_0",
+    "COLOR_1",
+    "COLOR_2",
+    "NORMAL",
+    "POSITION"
+   ]
+  },
+  "Box": {
+   "primitives": 1,
+   "verts": 2828,
+   "tris": 5240,
+   "skin": null,
+   "attributes": [
+    "COLOR_0",
+    "COLOR_1",
+    "COLOR_2",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0"
+   ]
+  },
+  "Liquid": {
+   "primitives": 1,
+   "verts": 2882,
+   "tris": 5760,
+   "skin": null,
+   "attributes": [
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0"
+   ]
+  },
+  "Straw": {
+   "primitives": 1,
+   "verts": 3840,
+   "tris": 7632,
+   "skin": null,
+   "attributes": [
+    "NORMAL",
+    "POSITION"
+   ]
+  },
+  "Head": {
+   "primitives": 1,
+   "verts": 11618,
+   "tris": 23232,
+   "skin": null,
+   "attributes": [
+    "COLOR_0",
+    "COLOR_1",
+    "COLOR_2",
+    "NORMAL",
+    "POSITION"
+   ]
+  },
+  "Lips": {
+   "primitives": 1,
+   "verts": 6774,
+   "tris": 13544,
+   "skin": null,
+   "attributes": [
+    "COLOR_0",
+    "COLOR_1",
+    "COLOR_2",
+    "NORMAL",
+    "POSITION"
+   ]
+  },
+  "VisorFrame": {
+   "primitives": 1,
+   "verts": 6300,
+   "tris": 10804,
+   "skin": null,
+   "attributes": [
+    "COLOR_0",
+    "COLOR_1",
+    "COLOR_2",
+    "NORMAL",
+    "POSITION"
+   ]
+  },
+  "VisorLenses": {
+   "primitives": 1,
+   "verts": 2196,
+   "tris": 4148,
+   "skin": null,
+   "attributes": [
+    "COLOR_0",
+    "COLOR_1",
+    "COLOR_2",
+    "NORMAL",
+    "POSITION"
+   ]
+  },
+  "Base": {
+   "primitives": 1,
+   "verts": 6194,
+   "tris": 12384,
+   "skin": 0,
+   "attributes": [
+    "COLOR_0",
+    "COLOR_1",
+    "COLOR_2",
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "WEIGHTS_0"
+   ],
+   "maxInfluences": 3,
+   "jointsUsed": [
+    "Chest",
+    "Pelvis",
+    "Spine"
+   ],
+   "weightSumRange": [
+    1.0,
+    1.0
+   ]
+  },
+  "Hand": {
+   "primitives": 1,
+   "verts": 10148,
+   "tris": 20256,
+   "skin": 0,
+   "attributes": [
+    "COLOR_0",
+    "COLOR_1",
+    "COLOR_2",
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "WEIGHTS_0"
+   ],
+   "maxInfluences": 2,
+   "jointsUsed": [
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "weightSumRange": [
+    1.0,
+    1.0
+   ]
+  },
+  "Legs": {
+   "primitives": 1,
+   "verts": 15452,
+   "tris": 30864,
+   "skin": 0,
+   "attributes": [
+    "COLOR_0",
+    "COLOR_1",
+    "COLOR_2",
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "WEIGHTS_0"
+   ],
+   "maxInfluences": 2,
+   "jointsUsed": [
+    "Foot.L",
+    "Foot.R",
+    "Shin.L",
+    "Shin.R",
+    "Thigh.L",
+    "Thigh.R",
+    "Toes.L",
+    "Toes.R"
+   ],
+   "weightSumRange": [
+    1.0,
+    1.0
+   ]
+  },
+  "Shorts": {
+   "primitives": 1,
+   "verts": 4614,
+   "tris": 9216,
+   "skin": 0,
+   "attributes": [
+    "COLOR_0",
+    "COLOR_1",
+    "COLOR_2",
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "WEIGHTS_0"
+   ],
+   "maxInfluences": 2,
+   "jointsUsed": [
+    "Pelvis",
+    "Thigh.L",
+    "Thigh.R"
+   ],
+   "weightSumRange": [
+    1.0,
+    1.0
+   ]
+  },
+  "Sleeves": {
+   "primitives": 1,
+   "verts": 4132,
+   "tris": 8256,
+   "skin": 0,
+   "attributes": [
+    "COLOR_0",
+    "COLOR_1",
+    "COLOR_2",
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "WEIGHTS_0"
+   ],
+   "maxInfluences": 2,
+   "jointsUsed": [
+    "Clavicle.L",
+    "Clavicle.R",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "weightSumRange": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "triangles": 157062,
+ "materials": [
+  "BubbleFace",
+  "BaseBlack",
+  "BoxPaper",
+  "ChocLiquid",
+  "StrawClear",
+  "Skin",
+  "Lip",
+  "VisorWhite",
+  "LensRed"
+ ],
+ "images": [
+  [
+   "bubble_default",
+   "image/png"
+  ],
+  [
+   "yoohoo_label",
+   "image/png"
+  ]
+ ],
+ "rigVersion": "frog-rig-1.0",
+ "animations": {
+  "Idle": {
+   "durationSeconds": 2.4,
+   "channels": 69,
+   "samplers": 69,
+   "animatedNodes": [
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "HeadBone",
+    "Neck",
+    "Pelvis",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Skeleton",
+    "Spine",
+    "Thigh.L",
+    "Thigh.R",
+    "Toes.L",
+    "Toes.R",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "firstKeyTime": 0.0,
+   "maxBoneLengthVariation": 0.0,
+   "rootYawDeg": [
+    0.0,
+    0.0
+   ],
+   "soleLMinY": -2.55,
+   "soleRMinY": -2.55
+  },
+  "WalkCycle": {
+   "durationSeconds": 1.0667,
+   "channels": 69,
+   "samplers": 69,
+   "animatedNodes": [
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "HeadBone",
+    "Neck",
+    "Pelvis",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Skeleton",
+    "Spine",
+    "Thigh.L",
+    "Thigh.R",
+    "Toes.L",
+    "Toes.R",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "firstKeyTime": 0.0,
+   "maxBoneLengthVariation": 1e-06,
+   "rootYawDeg": [
+    0.0,
+    0.0
+   ],
+   "soleLMinY": -2.55,
+   "soleRMinY": -2.55,
+   "contactL_0.00-0.64": {
+    "slideSpeedZ": -0.8803,
+    "expected": -0.9,
+    "linearityResidual": 0.0132,
+    "heightRange": [
+     -2.55,
+     -2.4481
+    ],
+    "lateralDrift": 0.0
+   },
+   "contactR_0.53-1.07": {
+    "slideSpeedZ": -0.898,
+    "expected": -0.9,
+    "linearityResidual": 0.0012,
+    "heightRange": [
+     -2.55,
+     -2.5145
+    ],
+    "lateralDrift": 0.0
+   }
+  },
+  "TurnLeft45": {
+   "durationSeconds": 1.0667,
+   "channels": 69,
+   "samplers": 69,
+   "animatedNodes": [
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "HeadBone",
+    "Neck",
+    "Pelvis",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Skeleton",
+    "Spine",
+    "Thigh.L",
+    "Thigh.R",
+    "Toes.L",
+    "Toes.R",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "firstKeyTime": 0.0,
+   "maxBoneLengthVariation": 1e-06,
+   "rootYawDeg": [
+    0.0,
+    180.0
+   ],
+   "soleLMinY": -2.55,
+   "soleRMinY": -2.55,
+   "plantedDriftR": 0.0,
+   "plantedDriftL": 0.0
+  },
+  "TurnRight45": {
+   "durationSeconds": 1.0667,
+   "channels": 69,
+   "samplers": 69,
+   "animatedNodes": [
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "HeadBone",
+    "Neck",
+    "Pelvis",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Skeleton",
+    "Spine",
+    "Thigh.L",
+    "Thigh.R",
+    "Toes.L",
+    "Toes.R",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "firstKeyTime": 0.0,
+   "maxBoneLengthVariation": 1e-06,
+   "rootYawDeg": [
+    0.0,
+    180.0
+   ],
+   "soleLMinY": -2.55,
+   "soleRMinY": -2.55,
+   "plantedDriftL": 0.0,
+   "plantedDriftR": 0.0
+  },
+  "TurnLeft90": {
+   "durationSeconds": 1.0667,
+   "channels": 69,
+   "samplers": 69,
+   "animatedNodes": [
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "HeadBone",
+    "Neck",
+    "Pelvis",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Skeleton",
+    "Spine",
+    "Thigh.L",
+    "Thigh.R",
+    "Toes.L",
+    "Toes.R",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "firstKeyTime": 0.0,
+   "maxBoneLengthVariation": 1e-06,
+   "rootYawDeg": [
+    0.0,
+    153.43
+   ],
+   "soleLMinY": -2.55,
+   "soleRMinY": -2.55,
+   "plantedDriftR": 0.0,
+   "plantedDriftL": 0.0
+  },
+  "TurnRight90": {
+   "durationSeconds": 1.0667,
+   "channels": 69,
+   "samplers": 69,
+   "animatedNodes": [
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "HeadBone",
+    "Neck",
+    "Pelvis",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Skeleton",
+    "Spine",
+    "Thigh.L",
+    "Thigh.R",
+    "Toes.L",
+    "Toes.R",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "firstKeyTime": 0.0,
+   "maxBoneLengthVariation": 1e-06,
+   "rootYawDeg": [
+    0.0,
+    -153.43
+   ],
+   "soleLMinY": -2.55,
+   "soleRMinY": -2.55,
+   "plantedDriftL": 0.0,
+   "plantedDriftR": 0.0
+  },
+  "Press": {
+   "durationSeconds": 1.6,
+   "channels": 69,
+   "samplers": 69,
+   "animatedNodes": [
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "HeadBone",
+    "Neck",
+    "Pelvis",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Skeleton",
+    "Spine",
+    "Thigh.L",
+    "Thigh.R",
+    "Toes.L",
+    "Toes.R",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "firstKeyTime": 0.0,
+   "maxBoneLengthVariation": 0.0,
+   "rootYawDeg": [
+    0.0,
+    0.0
+   ],
+   "soleLMinY": -2.55,
+   "soleRMinY": -2.55
+  },
+  "Pickup": {
+   "durationSeconds": 1.6,
+   "channels": 69,
+   "samplers": 69,
+   "animatedNodes": [
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "HeadBone",
+    "Neck",
+    "Pelvis",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Skeleton",
+    "Spine",
+    "Thigh.L",
+    "Thigh.R",
+    "Toes.L",
+    "Toes.R",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "firstKeyTime": 0.0,
+   "maxBoneLengthVariation": 1e-06,
+   "rootYawDeg": [
+    0.0,
+    0.0
+   ],
+   "soleLMinY": -2.5503,
+   "soleRMinY": -2.5503
+  },
+  "Discard": {
+   "durationSeconds": 1.2,
+   "channels": 69,
+   "samplers": 69,
+   "animatedNodes": [
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "HeadBone",
+    "Neck",
+    "Pelvis",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Skeleton",
+    "Spine",
+    "Thigh.L",
+    "Thigh.R",
+    "Toes.L",
+    "Toes.R",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "firstKeyTime": 0.0,
+   "maxBoneLengthVariation": 0.0,
+   "rootYawDeg": [
+    0.0,
+    0.0
+   ],
+   "soleLMinY": -2.55,
+   "soleRMinY": -2.55
+  },
+  "SipLift": {
+   "durationSeconds": 1.3333,
+   "channels": 69,
+   "samplers": 69,
+   "animatedNodes": [
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "HeadBone",
+    "Neck",
+    "Pelvis",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Skeleton",
+    "Spine",
+    "Thigh.L",
+    "Thigh.R",
+    "Toes.L",
+    "Toes.R",
+    "UpperArm.L",
+    "UpperArm.R"
+   ],
+   "firstKeyTime": 0.0,
+   "maxBoneLengthVariation": 0.0,
+   "rootYawDeg": [
+    0.0,
+    0.0
+   ],
+   "soleLMinY": -2.55,
+   "soleRMinY": -2.55
+  },
+  "Sip": {
+   "durationSeconds": 3.4333,
+   "channels": 80,
+   "samplers": 80,
+   "animatedNodes": [
+    "Box",
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand",
+    "Hand.L",
+    "Hand.R",
+    "Head",
+    "HeadBone",
+    "HeadSquash",
+    "Lips",
+    "Liquid",
+    "Neck",
+    "Pelvis",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Skeleton",
+    "Spine",
+    "Thigh.L",
+    "Thigh.R",
+    "Toes.L",
+    "Toes.R",
+    "UpperArm.L",
+    "UpperArm.R",
+    "Visor"
+   ],
+   "firstKeyTime": 0.0,
+   "maxBoneLengthVariation": 0.0,
+   "rootYawDeg": [
+    0.0,
+    0.0
+   ],
+   "soleLMinY": -2.55,
+   "soleRMinY": -2.55
+  }
+ },
+ "originalPreservation": {
+  "ChatBubbleFace": {
+   "glbVerts": 1236,
+   "snapshotVerts": 1236,
+   "maxNearestDist": 0.0,
+   "maxColorDiff": 0.00434
+  },
+  "ChatBubbleFrame": {
+   "glbVerts": 2002,
+   "snapshotVerts": 2002,
+   "maxNearestDist": 0.0,
+   "maxColorDiff": 0.0048
+  },
+  "Box": {
+   "glbVerts": 2828,
+   "snapshotVerts": 2622,
+   "maxNearestDist": 0.0,
+   "maxColorDiff": 0.0,
+   "morph:Squeeze": 0.0,
+   "morph:Sag": 0.0
+  },
+  "Liquid": {
+   "glbVerts": 2882,
+   "snapshotVerts": 2882,
+   "maxNearestDist": 0.0,
+   "morph:Fill": 0.0
+  },
+  "Straw": {
+   "glbVerts": 3840,
+   "snapshotVerts": 3840,
+   "maxNearestDist": 0.0
+  },
+  "Head": {
+   "glbVerts": 11618,
+   "snapshotVerts": 11618,
+   "maxNearestDist": 0.0,
+   "maxColorDiff": 0.0,
+   "morph:CheekPuff": 0.0,
+   "morph:Pucker": 0.0,
+   "morph:SwallowHigh": 0.0,
+   "morph:SwallowLow": 0.0
+  },
+  "Lips": {
+   "glbVerts": 6774,
+   "snapshotVerts": 6774,
+   "maxNearestDist": 0.0,
+   "maxColorDiff": 0.0,
+   "morph:CheekPuff": 0.0,
+   "morph:Pucker": 0.0
+  },
+  "VisorFrame": {
+   "glbVerts": 6300,
+   "snapshotVerts": 6300,
+   "maxNearestDist": 1.096052,
+   "maxColorDiff": 0.32554
+  },
+  "VisorLenses": {
+   "glbVerts": 2196,
+   "snapshotVerts": 2196,
+   "maxNearestDist": 1.096052,
+   "maxColorDiff": 0.17146
+  },
+  "Base": {
+   "glbVerts": 6194,
+   "snapshotVerts": 6194,
+   "maxNearestDist": 0.0,
+   "maxColorDiff": 0.0
+  },
+  "Hand": {
+   "glbVerts": 10148,
+   "snapshotVerts": 10148,
+   "maxNearestDist": 0.0,
+   "maxColorDiff": 0.0,
+   "morph:Grip": 0.0
+  },
+  "Sleeves": {
+   "glbVerts": 4132,
+   "snapshotVerts": 4132,
+   "maxNearestDist": 0.0,
+   "maxColorDiff": 0.0
+  }
+ },
+ "problems": [
+  "WalkCycle Sole.L: planted sole lifts 0.1019",
+  "WalkCycle Sole.R: planted sole lifts 0.0355",
+  "TurnLeft45: root yaw delta 180.00",
+  "TurnRight45: root yaw delta 180.00",
+  "TurnLeft90: root yaw delta 153.43",
+  "TurnRight90: root yaw delta -153.43",
+  "VisorFrame: geometry deviates from the original snapshot by 1.09605",
+  "VisorFrame: vertex colours deviate by 0.3255",
+  "VisorLenses: geometry deviates from the original snapshot by 1.09605",
+  "VisorLenses: vertex colours deviate by 0.1715"
+ ],
+ "passed": false
+}

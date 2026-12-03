@@ -1,0 +1,17 @@
+[
+  {
+    "input": "tell me a fun fact",
+    "decision": "accept the written hobby fact; no invented superlative",
+    "evidence": "hobbies/overview"
+  },
+  {
+    "input": "when did you become a peer mentor again",
+    "decision": "accept paid appointment or volunteer return note; both state September 2026",
+    "evidence": "samurai_paid/overview; samurai_volunteer/dates"
+  },
+  {
+    "input": "what did you do for the summer camp laptops",
+    "decision": "accept the camp preparation note, which says Matthew set up and tested 30 laptops",
+    "evidence": "steam_camp/preparation"
+  }
+]
