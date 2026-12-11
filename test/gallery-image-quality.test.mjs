@@ -12,15 +12,37 @@ const expectedSizes = new Map([
   ['debate-coach-poster-session', [[750, 1000], [144, 192]]],
   ['wknj-radio-panel', [[800, 600], [176, 132]]],
   ['gmis-adaptive-learning-poster', [[800, 600], [176, 132]]],
+  ['gmis-2025-smash-burger', [[774, 1376], [74, 132]]],
   ['cornell-ifwy-dialogue', [[800, 600], [176, 132]]],
   ['well-smart-home-lab', [[541, 312], [180, 104]]],
   ['new-orleans-showcase', [[1440, 749], [180, 94]]],
   ['seoul-forum-posters', [[1300, 677], [180, 94]]],
+  ['korea-riverside-morning', [[1440, 1080], [176, 132]]],
+  ['ifwy-final-conference-backdrop', [[1440, 1080], [176, 132]]],
+  ['ifwy-final-conference-lectern', [[1008, 1344], [99, 132]]],
+  ['ifwy-big-screen', [[720, 818], [116, 132]]],
+  ['ifwy-conference-lunch', [[1440, 1080], [176, 132]]],
+  ['ifwy-concert-stage', [[1440, 1080], [176, 132]]],
+  ['ifwy-concert-light-balloon', [[1008, 1344], [99, 132]]],
+  ['ifwy-jinkwansa-performance', [[1440, 1080], [176, 132]]],
+  ['jinkwansa-lanterns', [[1440, 1080], [176, 132]]],
+  ['jinkwansa-temple-pines', [[1008, 1344], [99, 132]]],
+  ['korea-last-morning-selfie', [[719, 960], [99, 132]]],
   ['tryon-fitz-use-cases', [[1280, 1176], [144, 132]]],
   ['breakbricks-scoring-playtest', [[960, 505], [320, 168]]],
+  ['gmis-2026-gen-z-poster', [[935, 990], [125, 132]]],
   ['gen-z-county-rent', [[1322, 683], [180, 93]]],
+  ['gmis-2026-cahsi-students', [[800, 530], [180, 119]]],
+  ['sandia-peak-albuquerque', [[1440, 810], [180, 101]]],
   ['upe-induction', [[840, 629], [176, 132]]],
+  ['wenzhou-shared-dinner', [[1008, 1344], [99, 132]]],
+  ['wenzhou-bridge-at-night', [[1440, 810], [180, 101]]],
+  ['wenzhou-dragon-boat', [[1440, 810], [180, 101]]],
+  ['shuomen-ancient-port-ruins', [[1440, 810], [180, 101]]],
+  ['wutian-old-street-lanterns', [[1008, 1344], [99, 132]]],
+  ['forbidden-city-hall', [[1440, 810], [180, 101]]],
   ['great-wall-exchange', [[773, 1375], [74, 132]]],
+  ['great-wall-ridges', [[1440, 1080], [176, 132]]],
   ['google-cybersecurity-course', [[1170, 579], [180, 89]]],
   ['deloitte-cyber-simulation', [[1178, 835], [180, 128]]],
   ['os-page-replacement', [[1440, 810], [180, 101]]],
@@ -40,6 +62,12 @@ const nativeJpegHashes = new Map([
   ['assets/gallery/originals/tryon-fitz-use-cases.jpg', 'c738e4a093e90ebe4adb2f97bf51dae34456e3f6f04356cfdcc10747f96ed42b'],
   ['assets/gallery/originals/great-wall-exchange.jpg', '55422eb70229c2aab2e4a29f6cc79d89ae918105440f75d620ae81ec2d645f31'],
   ['assets/gallery/originals/breakbricks-scoring-playtest.jpg', '3c9438408130c707fb08fac121dd41406ba55d9f76703411d2610c5cc98fbeda'],
+  ['assets/gallery/originals/gmis-2026-gen-z-poster.jpg', '9cc1f4b03a5143558c8ee5d029b591a1de16ceccba1afadde51e68ac633adb48'],
+  ['assets/gallery/originals/gmis-2026-cahsi-students.jpg', 'f41f35fe05105012c1f59163a60b42e27aeea2d9aa70819589fd8cc2bd2158e4'],
+  ['assets/gallery/originals/ifwy-big-screen.jpg', 'c5e7211aba9b766c66b925ddb0abdd2e4e078b1fd10ccc12cd4e886c1a643487'],
+  ['assets/gallery/originals/korea-last-morning-selfie.jpg', 'a6da76c80a820f3d622268aceff4909bcb144f79209139e1546883c46d247ff4'],
+  // Matthew's Snapchat save with only its EXIF block (capture location) removed; the image data is unchanged.
+  ['assets/gallery/originals/gmis-2025-smash-burger.jpg', 'f03419ec3a5cad4bd18420929dba1f9c3d7e66d1e20fcc89467d0117dca17fa1'],
 ]);
 
 function projectUrl(path) {
@@ -70,6 +98,20 @@ test('every gallery preview and thumbnail is VP8L at its registered dimensions',
       const metadata = await sharp(projectUrl(path)).metadata();
       assert.deepEqual([metadata.width, metadata.height], [width, height], path);
       assert((await webpChunks(path)).includes('VP8L'), `${path} is not lossless WebP`);
+    }
+  }
+});
+
+test('gallery images ship without EXIF, XMP or IPTC metadata such as camera location', async () => {
+  for (const photo of GALLERY_PHOTOS) {
+    for (const path of [photo.src, photo.thumb, photo.original].filter(Boolean)) {
+      if (path.endsWith('.webp')) {
+        const chunks = await webpChunks(path);
+        assert(!chunks.includes('EXIF') && !chunks.includes('XMP '), `${path} embeds metadata`);
+      } else if (path.endsWith('.jpg')) {
+        const { exif, xmp, iptc } = await sharp(projectUrl(path)).metadata();
+        assert(!exif && !xmp && !iptc, `${path} embeds metadata`);
+      }
     }
   }
 });
