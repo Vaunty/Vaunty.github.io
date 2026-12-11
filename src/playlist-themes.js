@@ -448,7 +448,7 @@ const atmospheres = new WeakMap();
 export function getMusicAtmosphere(doc) {
   if (atmospheres.has(doc)) return atmospheres.get(doc);
   const win = doc.defaultView;
-  let canvas = null, ctx = null, raf = 0, plate = null;
+  let canvas = null, ctx = null, raf = 0;
   let current = null, outgoing = null, transition = 1, lastNow = 0;
   let cachedBounds = null;
   const assets = {
@@ -466,17 +466,6 @@ export function getMusicAtmosphere(doc) {
     assets.chowderPattern = null;
     assets.chowderLoading = false;
     assets.patterns.clear();
-  }
-
-  function ensurePlate(visible) {
-    if (!doc.body) return;
-    if (!visible) { plate?.remove(); plate = null; return; }
-    if (plate) return;
-    plate = doc.createElement('aside');
-    plate.className = 'moebius-gallery-plate';
-    plate.setAttribute('aria-hidden', 'true');
-    plate.innerHTML = '<figure><img src="assets/moebius-ooo.webp" alt="" width="641" height="1920" decoding="async" /><figcaption>Pangborn, after Moebius &amp; Ward</figcaption></figure>';
-    doc.body.appendChild(plate);
   }
 
   function loadArtForEffect(effect) {
@@ -583,7 +572,6 @@ export function getMusicAtmosphere(doc) {
 
   function setTheme(theme) {
     const nextEffect = theme?.effect || null;
-    ensurePlate(nextEffect === 'ooo-dusk');
     if (current?.effect === nextEffect) {
       if (current) schedulePaint();
       return;
@@ -638,7 +626,6 @@ export function getMusicAtmosphere(doc) {
   function clear() {
     stopLoop();
     current = outgoing = null;
-    ensurePlate(false);
     teardownCanvas();
   }
 
