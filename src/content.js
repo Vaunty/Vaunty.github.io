@@ -1377,13 +1377,12 @@ export const TIMELINE = [
   {
     "id": "deloitte-cyber-simulation",
     "credentialIssuer": "Deloitte Australia · Forage",
-    "evidenceNote": "My dated completion certificate is in the photo gallery on this milestone.",
+    "evidenceNote": "My completion certificate is dated July 28, 2026. The Forage page describes the simulation.",
     "guideAliases": ["Deloitte simulation", "Forage simulation"],
     "year": 2026, "date": "July 28, 2026", "dateTime": "2026-07-28", "datePrecision": "day",
     "group": "security", "title": "Deloitte Australia Cyber Job Simulation",
     "org": "Forage", "desc": "I completed Deloitte Australia’s virtual cybersecurity job simulation by reading web activity logs and identifying the suspicious user activity behind a simulated data breach.",
-    "link": "https://www.theforage.com/simulations/deloitte-au/cyber-c1e3", "linkLabel": "Review the Deloitte Australia simulation task",
-    "galleryPhoto": { "file": "deloitte-cyber-simulation", "label": "View my dated completion certificate" }
+    "link": "https://www.theforage.com/simulations/deloitte-au/cyber-c1e3", "linkLabel": "Review the Deloitte Australia simulation task"
   },
   {
     "id": "student-group-leadership-2026",

@@ -403,17 +403,6 @@ export const GALLERY_PHOTOS = [
     linkLabel: 'Verify my course certificate',
   },
   {
-    src: 'assets/gallery/deloitte-cyber-simulation.webp',
-    original: 'assets/gallery/originals/deloitte-cyber-simulation.webp',
-    widths: [1178, 2716],
-    thumb: 'assets/gallery/thumbs/deloitte-cyber-simulation.webp',
-    alt: 'A Deloitte certificate of completion dated July 28, 2026, names Matthew Ngoy and the Cyber Job Simulation.',
-    title: 'Deloitte Cyber Job Simulation',
-    caption: 'I completed Deloitte Australia’s virtual cybersecurity job simulation through Forage on July 28, 2026.',
-    href: 'https://www.theforage.com/simulations/deloitte-au/cyber-c1e3',
-    linkLabel: 'View the Deloitte Cyber Job Simulation',
-  },
-  {
     src: 'assets/gallery/os-page-replacement.webp',
     original: 'assets/gallery/os-page-replacement-excerpt.pdf',
     thumb: 'assets/gallery/thumbs/os-page-replacement.webp',
