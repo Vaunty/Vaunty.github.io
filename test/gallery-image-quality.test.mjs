@@ -34,7 +34,7 @@ const expectedSizes = new Map([
   ['gen-z-county-rent', [[1322, 683], [180, 93]]],
   ['gmis-2026-cahsi-students', [[800, 530], [180, 119]]],
   ['sandia-peak-albuquerque', [[1440, 810], [180, 101]]],
-  ['upe-induction', [[840, 629], [176, 132]]],
+  ['upe-induction', [[1497, 1264], [156, 132]]],
   ['wenzhou-shared-dinner', [[1008, 1344], [99, 132]]],
   ['wenzhou-bridge-at-night', [[1440, 810], [180, 101]]],
   ['wenzhou-dragon-boat', [[1440, 810], [180, 101]]],
