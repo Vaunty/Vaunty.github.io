@@ -44,7 +44,6 @@ const expectedSizes = new Map([
   ['great-wall-exchange', [[773, 1375], [74, 132]]],
   ['great-wall-ridges', [[1440, 1080], [176, 132]]],
   ['google-cybersecurity-course', [[1170, 579], [180, 89]]],
-  ['deloitte-cyber-simulation', [[1178, 835], [180, 128]]],
   ['os-page-replacement', [[1440, 810], [180, 101]]],
   ['game-preservation-outline', [[1539, 741], [180, 87]]],
   ['cabinet-evolution', [[864, 482], [208, 116]]],
