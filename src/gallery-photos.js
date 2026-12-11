@@ -296,7 +296,7 @@ export const GALLERY_PHOTOS = [
   {
     src: 'assets/gallery/upe-induction.webp',
     thumb: 'assets/gallery/thumbs/upe-induction.webp',
-    alt: 'Detail of the Upsilon Pi Epsilon certificate naming Matthew Ngoy and the Kean University chapter.',
+    alt: 'The upper part of an Upsilon Pi Epsilon certificate, which certifies that Matthew Kikombo Ngoy was duly elected by the Kean University chapter in spring 2026.',
     title: 'Upsilon Pi Epsilon induction',
     caption: 'This certificate records my election to Kean’s Upsilon Pi Epsilon chapter in spring 2026.',
     href: '#/timeline/upe-induction',
