@@ -29,8 +29,10 @@ export function entryLinks(tab, card) {
   const sources = [...(card.link ? [{ href: card.link, label: card.linkLabel || 'Learn more' }] : []), ...(card.links || [])]
     .filter(link => !postKeys.has(postKey(link.href)));
   if (posts.length === 1) sources.push({ href: posts[0].href, label: 'LinkedIn · ' + posts[0].label });
-  // A card may point at one gallery photo or a list of them.
-  for (const photo of [].concat(card.galleryPhoto || [])) sources.push({ href: `assets/gallery/${photo.file}.webp`, label: photo.label, gallery: true });
-  const references = linkGroup(sources);
+  // A card may point at one gallery photo or a list of them. Several photos get
+  // their own list so they don't bury the sources.
+  const photos = [].concat(card.galleryPhoto || []).map(photo => ({ href: `assets/gallery/${photo.file}.webp`, label: photo.label, gallery: true }));
+  if (photos.length < 2) sources.push(...photos);
+  const references = linkGroup(sources) + (photos.length > 1 ? linkGroup(photos, 'Photos', 'entry-photos') : '');
   return posts.length > 1 ? references + linkGroup(posts, 'LinkedIn posts', 'linkedin-posts') : references;
 }

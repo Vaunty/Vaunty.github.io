@@ -531,8 +531,8 @@ test('On-machine labels stay concise while the same original buttons retain full
     assert.equal(button.title, button.getAttribute('aria-label'));
     assert.equal(button.querySelector('button, a, input, [tabindex]'), null, 'Label spans add no duplicate interactive target');
   }
-  assert.equal(controls.querySelector('[data-tab="experience"]').getAttribute('aria-label'), 'Leadership — Fanta');
-  assert.equal(controls.querySelector('[data-tab="industry"]').getAttribute('aria-label'), 'Industry resume — Coca-Cola');
+  assert.equal(controls.querySelector('[data-tab="experience"]').getAttribute('aria-label'), 'Leadership (Fanta)');
+  assert.equal(controls.querySelector('[data-tab="industry"]').getAttribute('aria-label'), 'Industry resume (Coca-Cola)');
   assert.equal(controls.parentElement, stage);
 });
 

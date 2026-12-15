@@ -14,6 +14,7 @@ const stops = {
   hackathon: {
     label: 'PocketWatch', note: 'overview', title: 'An overnight build for students',
     introduction: 'Start with {card} to see how an idea became a working demo overnight. Our team built a student-discount finder. I worked on the scraper, the human review step that kept unverified deals out, voice input, and the assistant.',
+    highlight: '{card} shows how an idea became a working demo overnight. Our team built a student-discount finder. I worked on the scraper, the human review step that kept unverified deals out, voice input, and the assistant.',
     followup: 'What happened during the PocketWatch all-nighter?',
   },
   samurai_paid: {
@@ -145,7 +146,9 @@ export function createVisitorGuide() {
     const link = `[${stop.label}](#/${topic.tab}/${topic.card})`;
     return {
       id, note: stop.note, title: stop.title,
-      body: (strongestProject.test(query) ? 'I haven’t ranked my projects. Here’s one you can look at closely. ' : '') + stop.introduction.replace('{card}', link),
+      body: strongestProject.test(query)
+        ? 'I haven’t ranked my projects, but this one is worth a close look. ' + (stop.highlight || stop.introduction).replace('{card}', link)
+        : stop.introduction.replace('{card}', link),
       suggestions: [stop.followup, index + 1 < path.length ? 'Show me another example' : 'What have you built?'],
     };
   }

@@ -92,13 +92,13 @@ test('Unknown counts and precision stay unknown instead of returning an unrelate
   const guide = createPortfolioGuide();
   assert.match(guide.answerQuestion('How many chairs were at PyCon?').title, /detail isn’t in my notes/);
   assert.match(guide.answerQuestion('How many students did you mentor in Code Samurai?').body, /do not have a verified total/);
-  assert.match(guide.answerQuestion('How many users did PocketWatch have?').body, /do.*not.*establish.*production user count/);
+  assert.match(guide.answerQuestion('How many users did PocketWatch have?').body, /can’t point to.*production user count/);
   assert.match(guide.answerQuestion('How many incidents did you personally investigate for NPCIR?').body, /not my personal incident count/);
-  assert.match(guide.answerQuestion('When exactly were you inducted into UPE?').body, /do not establish an exact induction day/);
+  assert.match(guide.answerQuestion('When exactly were you inducted into UPE?').body, /haven’t listed an exact induction day/);
   assert.match(guide.answerQuestion('When did you start at Kean?').body, /fall 2023.*May 2027/);
   const pycon = guide.answerQuestion('When was PyCon US 2024?');
-  assert.match(pycon.body, /event dates.*do not establish.*personal attendance/);
-  assert.match(guide.answerQuestion('When did you present adaptive learning?').body, /do not establish my exact presentation day/);
+  assert.match(pycon.body, /official event dates.*haven’t listed which days I attended/);
+  assert.match(guide.answerQuestion('When did you present adaptive learning?').body, /haven’t listed my exact presentation day/);
   assert.match(guide.answerQuestion('How many probes did the harness test?').body, /28 probes on 2 local models/);
   assert.match(guide.answerQuestion('How many people attended PHD4FREE?').body, /15 attendees/);
 });
@@ -158,7 +158,7 @@ test('Hobbies and current activity do not become a co-panelist’s biography or 
   assert.equal(hobbies.topicId, 'hobbies');
   assert.doesNotMatch(hobbies.body, /Sherwin|billiards|anime/);
   assert.match(guide.answerQuestion('Tell me about cyber burnout').body, /Sherwin.*his examples/);
-  assert.match(guide.answerQuestion('What is your current rank in THE FINALS?').body, /does .*not.*claim a current rank/);
+  assert.match(guide.answerQuestion('What is your current rank in THE FINALS?').body, /don’t claim a current rank/);
 });
 
 test('Comparison questions preserve separate research and project boundaries', () => {
@@ -200,8 +200,8 @@ test('Fuzzy typo tolerance, natural follow-ups, recruiter queries, and expanded 
   assert.match(guide.answerQuestion('show me your resum').title, /Read a resume here/);
   assert.match(guide.answerQuestion('Why should we hire you?').body, /Summer 2027/);
   assert.match(guide.answerQuestion('Tell me about your honors and CAHSI').body, /CAHSI Scholar Finalist/);
-  assert.match(guide.answerQuestion('What security tools do you use like Nmap or Wireshark?').body, /OSINT, Nmap.*OWASP LLM Top 10/);
-  assert.match(guide.answerQuestion('sup').title, /Matthew's portfolio guide/);
+  assert.match(guide.answerQuestion('What security tools do you use like Nmap or Wireshark?').body, /OSINT.*Nmap.*OWASP LLM Top 10/);
+  assert.match(guide.answerQuestion('sup').title, /Matthew’s portfolio guide/);
   assert.match(guide.answerQuestion('thanks').title, /Anytime/);
   guide.resetConversation();
   assert.equal(guide.answerQuestion('Tell me about Debate Coach').topicId, 'debate_coach');

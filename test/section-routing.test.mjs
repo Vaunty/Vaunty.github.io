@@ -151,7 +151,7 @@ test('Card routes restore on arrival, reveal without rerendering, and recover fi
   document.getElementById('askGuide').click();
   assert.equal(document.activeElement.id, 'answerTitle');
   assert.equal(document.getElementById('guideAnswer').hidden, false);
-  assert.match(document.querySelector('.asked-question').textContent, /2023|2024|2025|Dean’s List/);
+  assert.match(document.querySelector('.asked-question').textContent, /\b20\d\d\b|Dean’s List/);
   assert(document.querySelector('#askGuide svg[aria-hidden="true"]'));
 
   window.location.hash = '#/timeline'; await settle();

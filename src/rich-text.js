@@ -32,6 +32,26 @@ export function richText(value, destinations = new Set()) {
   return html + linkedPeople(source.slice(end), destinations);
 }
 
+// A multi-line answer renders one block per line: “• ” items get a hanging
+// indent, and a blank line or the first line after a list starts a new
+// paragraph. The newline characters stay inside the blocks, so textContent
+// still equals the plain answer and a copied reply keeps its line breaks.
+export function richBody(value, destinations = new Set()) {
+  const source = String(value ?? '');
+  if (!source.includes('\n')) return richText(source, destinations);
+  const lines = source.split('\n');
+  let html = '', carried = '', gap = false, previous = '';
+  lines.forEach((line, index) => {
+    const newline = index < lines.length - 1 ? '\n' : '';
+    if (!line) { carried += newline; gap = Boolean(html); return; }
+    const kind = line.startsWith('• ') ? 'speech-item' : 'speech-line';
+    const paragraph = gap || (kind === 'speech-line' && previous === 'speech-item');
+    html += `<span class="${kind}${paragraph ? ' speech-gap' : ''}">${carried}${richText(line, destinations)}${newline}</span>`;
+    carried = ''; gap = false; previous = kind;
+  });
+  return html + carried;
+}
+
 export function bubblePlainText(value) {
   return String(value ?? '').replace(richToken, (token, strong, label, href) =>
     strong ? bubblePlainText(strong) : isBubbleHref(href) ? label : token);

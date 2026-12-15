@@ -3,7 +3,7 @@ import { TOPICS, TABS, TIMELINE, PROFILE } from './content.js';
 import { createVisitorGuide } from './visitor-guide.js';
 import { playlistAnswer } from './playlist-guide.js';
 import { createTimelineGuide, timelineCardContext } from './timeline-guide.js';
-import { GUIDE_TARGETS, GUIDE_SUMMARIES, GUIDE_SKILLS } from './guide-notes.js';
+import { GUIDE_TARGETS, GUIDE_SUMMARIES, GUIDE_SKILLS, GUIDE_RELATED, GUIDE_PROMPTS } from './guide-notes.js';
 import { linkedinPostsFor } from './linkedin-posts.js';
 
 const labels = { experience: 'Leadership & teaching', research: 'Research', security: 'Security work', projects: 'Projects', timeline: 'Timeline', industry: 'Industry resume', research_resume: 'Research resume', activity: 'Off duty' };
@@ -110,8 +110,11 @@ function intentsFor(q) {
   if (/\b(limit|limits|limitations|not establish|cannot|prove|proved|reliable|caveats|learning gains|measure learning|causal|causation)\b/.test(q)) intents.push('limits');
   if (/\b(fund|funded|funding)\b/.test(q)) intents.push('motivation');
   if (/\b(role|contribute|contributed|contribution|responsibility|responsibilities|personally|lead|led|your part|discuss|talk about)\b/.test(q) || /\bwhat (?:did|do|does) you (do|build|work on|teach)\b/.test(q)) intents.push('role');
-  if (/\b(who|team|teammates|partner|partners|advisor|adviser|mentor|supervisor|professor|prof)\b/.test(q)) intents.push('team');
-  if (/\b(current|currently|latest|status|finished|deployed|submitted|published|accepted|fixed|retested|live|done|ongoing|ship|shipped|was it built)\b/.test(q)) intents.push('status');
+  // “Red team” names a kind of testing, not the people on a project.
+  if (/\b(who|team|teammates|partner|partners|advisor|adviser|mentor|supervisor|professor|prof)\b/.test(q.replace(/\bred team(?:ing|ers?)?\b/g, ''))) intents.push('team');
+  // “Is it done?” asks for status; “Have you done any teaching?” does not.
+  const statusText = q.replace(/\b(?:(?:have|has) (?:you|he) (?:ever )?|you have |what (?:have )?you )done\b/g, '');
+  if (/\b(current|currently|latest|status|finished|deployed|submitted|published|accepted|fixed|retested|live|done|ongoing|ship|shipped|was it built)\b/.test(statusText)) intents.push('status');
   if (/\b(result|results|outcome|outcomes|find|found|finding|findings|achieve|achieved|won|win|learn|learned|takeaway|caught|bug|issue|how did it go|did it work|in the end)\b/.test(q)) intents.push('results');
   if (/\b(why|inspired|interested|interest|motivation|sparked)\b/.test(q)) intents.push('motivation');
   if (/\b(tools|stack|tech|language|languages|course|courses|coursework|subjects|framework|built with)\b/.test(q)) intents.push('tools');
@@ -152,10 +155,15 @@ const conversationPatterns = {
   contact: /\b(?:contact|email|linkedin)\b|\b(?:reach (?:out to )?you|(?:get in touch|connect) with you)\b|\bhow (?:can|do|should) (?:i|we) get in touch$/,
   availability: /\b(why hire|why should we hire|why you|stand out|strengths|elevator pitch|looking for|open to|seeking|summer 2027|available|availability|job do you want|start work)\b/,
   timeline: /\b(timeline|your journey|career journey)\b|^(what did you do|what happened) in 20\d\d$/,
-  ai: /^(?:tell me about )?(?:your )?(?:ai|cybersecurity|cyber security)(?: work| research)?$/,
+  ai: /^(?:tell me about )?(?:your )?(?:ai|artificial intelligence|machine learning)(?: work| research| projects| experience)?$/,
+  security: /^(?:tell me about )?(?:your )?(?:cybersecurity|cyber security|security)(?: work| projects| experience)$|^(?:cybersecurity|cyber security)$/,
+  fieldExperience: /^(?:(?:do|have) you (?:have )?(?:any )?(?:experience|background|worked?|done anything) (?:with|in|on)|what (?:kind of )?(?:experience|background) do you have (?:with|in)|(?:are you|how) (?:familiar|experienced) (?:are you )?(?:with|in)|(?:what is |tell me about )?your (?:experience|background) (?:with|in)) (?:machine learning|ml|ai|artificial intelligence|llms?|large language models?|cybersecurity|cyber security|security|infosec)(?: work| research| projects?| models?| systems?)?$|^what (?:ai|machine learning|ml|llm|cybersecurity|cyber security|security) experience do you have$|^(?:what is |tell me about )?your (?:ai|machine learning|ml|llm|cybersecurity|cyber security|security) (?:experience|background)$/,
+  challenge: /^(?:(?:can you |could you )?(?:describe|tell me about|walk me through|give me an example of|share) )?(?:a|one|your) (?:biggest |hardest |toughest |big )?(?:challenge|obstacle|setback|failure|problem|time you (?:failed|struggled|overcame|solved|fixed) (?:something|a problem|a challenge))(?: (?:you|that you) (?:faced|overcame|overcome|solved|worked through|had|have faced|have overcome))?$|^how do you (?:handle|deal with|respond to|approach) (?:failure|failures|setbacks?|problems?|mistakes?|challenges?|things going wrong|pressure)$|^what (?:challenges|obstacles|problems) (?:have you|did you) (?:faced?|overcome|overcame|solved|run into)$|^(?:have you|did you) ever (?:failed|fail)(?: at something)?$|^(?:an? )?example of (?:your )?problem solving$/,
+  snapshot: /^(?:(?:can you |could you |please )?(?:give me |tell me )?(?:a |the |your )?(?:quick |short |brief |fast )?(?:summary|rundown|recap|overview|tl ?dr|short version)(?: of)?(?: (?:you|yourself|your (?:experience|background|work|profile|resume|career)|him|this (?:guy|person)))?|(?:(?:can you |could you |please )?(?:summarize|summarise|sum up) (?:you|yourself|your (?:experience|background|work|profile|resume|career)|him)(?: (?:quickly|briefly|in a few lines))?)|(?:you|yourself) in a nutshell|sum (?:yourself|you|him) up)$/,
+  plans: /^what is next(?: for you)?$|\bnext for you\b|\bwhere do you see yourself\b|\b(?:career|professional|future|long term) goals?\b|^what are your goals$|^what are you planning(?: next| after college| after graduation)?$/,
   research: /^(?:tell me about |what (?:does|do) (?:you|your) |what )?(?:your )?research(?: work| projects| do)?$|^what (?:research|research projects) (?:do|have|are|does) you/,
   biography: /^(?:tell me about |introduce )?(?:you|yourself)$|^who (?:are|is) you$/,
-  favorite: /\b(best|proudest|favorite) project\b|which project should i look at first/,
+  favorite: /\b(best|proudest|favorite) project\b|which project should i look at first|^what (?:are you|work are you|project are you) (?:most )?proud of$|^what is something you are proud of$/,
   built: /\b(what (?:have|has|did) you (?:built|build|make)|show your repos)\b/,
 };
 // Compile the larger routing expressions during setup, before a visitor types.
@@ -227,6 +235,8 @@ function cardTitle(tab, card) {
 }
 
 const genericNoteKeyword = /^(?:when|date|dates|who|how|why|end|team|role|result|results|contribution|responsibility|how many)$/;
+// Tools the résumé lists only as coursework exposure.
+const courseworkOnly = new Set(['typescript', 'wireshark', 'metasploit', 'hashcat', 'autopsy']);
 const qualificationTerms = { rust: 'Rust', react: 'React', 'c++': 'C++', kubernetes: 'Kubernetes', aws: 'AWS', azure: 'Azure', gcp: 'GCP' };
 const unsupportedQualification = /\b(?:rust|react|c\+\+|kubernetes|aws|azure|gcp)(?=\s|$)/;
 const releaseQuestionWords = new Set('was were is are has have did you they any of the it this that those these reports results findings incidents been ever already disclose disclosed publish published share shared release released made public publicly online yet anywhere them available'.split(' '));
@@ -374,10 +384,12 @@ export function createPortfolioGuide(topics = TOPICS) {
   }
   function topicAction(t) { return t.id === 'contact' ? contactActions[0] : action(t.tab, t.card, t.label); }
   function topicActions(t) { return [topicAction(t), ...(t.actions || [])]; }
+  // The entry link sits on its own line, named for where it goes.
   function linkedBody(t, body) {
     if (!t.card || body.includes(`](#/${t.tab}/${t.card})`)) return body;
-    return `${body} [View details](#/${t.tab}/${t.card}).`;
+    return `${body}\nRead more: [${t.label}](#/${t.tab}/${t.card})`;
   }
+  const promptFor = t => GUIDE_PROMPTS[t.id] || `Tell me about ${t.label}`;
   function choice(behavior, title, body, suggestions = ['What have you built?', 'How can I contact you?'], actions = [], options = [], keep = false) {
     if (!keep) context = options.length ? { options, topicId: null, menu: true } : null;
     return { tag: 'Portfolio guide', behavior, ...(keep && context?.topicId ? { topicId: context.topicId } : {}), title, body, suggestions: suggestions.slice(0, 2), actions };
@@ -388,7 +400,7 @@ export function createPortfolioGuide(topics = TOPICS) {
       ? 'I keep private details out of this portfolio. For professional questions, email **ngoym@kean.edu** or connect on LinkedIn. I can share my public projects, skills, and experience.'
       : behavior === 'refusal'
         ? 'I answer from my written portfolio notes. Ask about a project, my contribution, or what its results show. For credentials, you can check my [industry resume](#/industry).'
-        : 'I don’t have an answer for that in my written portfolio notes. I can cover my projects, research, skills, and experience. Did you mean one of those? For other questions, email **ngoym@kean.edu**.';
+        : 'That isn’t something my notes cover. I can tell you about my projects, research, skills and experience. For anything else, email **ngoym@kean.edu**.';
     const { topicId, ...answer } = choice(behavior, 'I don’t have that in my portfolio notes', body, undefined, contactActions, [], true);
     return answer;
   }
@@ -396,22 +408,30 @@ export function createPortfolioGuide(topics = TOPICS) {
     const choices = options.map(id => byId.get(id)).filter(Boolean).slice(0, 2);
     const subjectName = t => t.id === 'npcir' ? 'Non-Profit Cyber Incident Repository (NPCIR)' : t.label;
     return choice('clarify', title, choices.length
-      ? `Did you mean ${choices.map(t => `**${subjectName(t)}**`).join(' or ')}? Pick one and I’ll use the notes for that topic.`
-      : 'I can walk through my projects, research, or roles. Name a topic first; then ask about my role, dates, results, or “Tell me more.”',
-    choices.length ? choices.map(t => `Tell me about ${subjectName(t)}`) : ['Tell me about Debate Coach', 'Tell me about CougarCTF'], choices.map(topicAction), choices.map(t => t.id), !choices.length);
+      ? choices.length === 1
+        ? `Did you mean **${subjectName(choices[0])}**? Say “yes” and I’ll answer from that entry.`
+        : `Did you mean ${choices.map(t => `**${subjectName(t)}**`).join(' or ')}? Pick one and I’ll answer from that entry.`
+      : 'Name a project, role or research topic first. Then ask about my part, the dates or the results, or say “Tell me more.”',
+    choices.length ? choices.map(promptFor) : ['Tell me about Debate Coach', 'Tell me about CougarCTF'], choices.map(topicAction), choices.map(t => t.id), !choices.length);
   }
   function summary(kind) {
     const s = GUIDE_SUMMARIES[kind], ids = s.ids.filter(id => byId.has(id));
-    const answer = choice(kind, s.title, s.body, ids.slice(0, 2).map(id => `Tell me about ${byId.get(id).label}`),
+    const answer = choice(kind, s.title, s.body, ids.slice(0, 2).map(id => promptFor(byId.get(id))),
       kind === 'availability' ? [action('industry'), ...contactActions] : ids.slice(0, 2).map(id => topicAction(byId.get(id))), ids);
     if (context) context.kind = kind;
     return answer;
+  }
+  function hiringPitch() {
+    const pitch = summary('availability');
+    return { ...pitch, title: 'What I’d bring to your team', body: 'Three examples I’d bring to an interview:\n• [CougarCTF](#/projects/cougarctf-2027): challenge design and automated solver checks\n• [LLM Red-Team Harness](#/projects/llm-red-team-harness): a local evaluation of two AI models\n• [Summer internship](#/security/summer-cybersecurity-internship): incident classification and a smart-home lab\nI’m looking for a **Summer 2027 cybersecurity or AI security internship**. Email **ngoym@kean.edu** to talk.' };
   }
   function missingDetail(t) {
     context = { topicId: t.id, options: context?.menu ? context.options : [t.id], menu: context?.menu };
     misses = 0;
     return { tag: t.tag, topicId: t.id, behavior: 'missing', title: 'That detail isn’t in my notes',
-      body: linkedBody(t, `My notes on **${t.label}** don’t cover that detail. You can read the entry or ask me about another part of the work.`),
+      body: t.id === 'about'
+        ? 'That detail about me isn’t in my notes. Ask about my projects, research or experience, or email **ngoym@kean.edu** to ask me directly.'
+        : linkedBody(t, `My notes on **${t.label}** don’t cover that detail. You can read the entry or ask me about another part of the work.`),
       actions: topicActions(t), suggestions: ['Tell me more', 'How can I contact you?'] };
   }
   function selectNote(t, q, intent, available) {
@@ -448,27 +468,33 @@ export function createPortfolioGuide(topics = TOPICS) {
     if (!t?.notes.length) return fallback();
     let seen = visited.get(t.id) || new Set();
     // The notes loop. After the last one, “Tell me more” starts the topic again
-    // rather than ending the conversation.
-    const restart = more && t.notes.every(n => seen.has(n.id));
+    // rather than ending the conversation. A quiet note (“I didn’t track that”)
+    // answers a direct question but is never the next thing to read.
+    const readable = t.notes.filter(n => !n.quiet);
+    const restart = more && readable.every(n => seen.has(n.id));
     if (restart) seen = new Set();
-    const available = more ? t.notes.filter(n => !seen.has(n.id)) : t.notes;
+    const available = more ? readable.filter(n => !seen.has(n.id)) : t.notes;
     context = { topicId: t.id, options: context?.menu ? context.options : [t.id], menu: context?.menu };
     misses = 0;
     const selected = forcedNote ? available.find(n => n.id === forcedNote) : more ? available[0] : selectNote(t, q, intentsFor(q)[0], available);
     if (!selected) return missingDetail(t);
     seen.add(selected.id); visited.set(t.id, seen);
     const lead = restart && t.notes.length > 1 ? 'That’s everything I’ve written on this, so here’s the start again. ' : '';
-    return { tag: t.tag, topicId: t.id, noteId: selected.id, title: t.title, body: linkedBody(t, lead + selected.body),
+    return { tag: t.tag, topicId: t.id, noteId: selected.id, title: selected.title || t.title, body: linkedBody(t, lead + selected.body),
       actions: t.id === 'contact' ? [...contactActions, action('industry')] : topicActions(t),
       suggestions: topicFollowups(t, seen, selected) };
   }
-  // Offer the first unread question. Once every question has been read, keep
-  // cycling through them from the current note, so follow-ups never run out.
+  // Offer the next two unread questions about this subject. Unread notes
+  // without a question of their own are behind “Tell me more”. Once a subject
+  // is used up, point to a neighboring one instead of repeating questions.
   function topicFollowups(t, seen, selected) {
     const after = [...t.notes.slice(selected.index + 1), ...t.notes.slice(0, selected.index)];
-    const next = t.notes.find(n => !seen.has(n.id) && n.question) || after.find(n => n.question);
-    if (next) return [next.question, 'Tell me more'];
-    return t.notes.length > 1 ? ['Tell me more', 'What are you working on now?'] : ['What are you working on now?', 'Show me your resumes'];
+    const askable = after.filter(n => n.question && !n.quiet);
+    const picks = askable.filter(n => !seen.has(n.id)).map(n => n.question);
+    if (after.some(n => !n.quiet && !n.question && !seen.has(n.id))) picks.push('Tell me more');
+    for (const id of GUIDE_RELATED[t.id] || []) if (byId.has(id)) picks.push(promptFor(byId.get(id)));
+    picks.push(...askable.map(n => n.question), 'What are you working on now?', 'What have you built?');
+    return [...new Set(picks)].filter(question => question !== selected.question).slice(0, 2);
   }
   function answerFacets(topic, notes) {
     const replies = notes.map(note => topicAnswer(topic, '', false, note.id));
@@ -531,12 +557,20 @@ export function createPortfolioGuide(topics = TOPICS) {
       actions: posts.slice(1).map(({ href, label }) => ({ href, label })),
       suggestions: topic && !milestone ? ['Tell me more', 'What have you built?'] : ['Show me your timeline', 'What have you built?'] };
   }
+  // Each subject gets its own paragraph under a linked name, so two answers
+  // never run together or repeat a bare link at the end.
   function combineTopics(ids) {
-    const cards = ids.map(id => topicAnswer(byId.get(id), ''));
+    const topics = ids.map(id => byId.get(id));
+    const sections = topics.map(t => {
+      const card = topicAnswer(t, '');
+      const note = t.notes.find(n => n.id === card.noteId);
+      const name = t.card ? `**[${t.label}](#/${t.tab}/${t.card})**` : `**${t.label}**`;
+      return `${name}\n${note ? note.body : card.body}`;
+    });
     context = { options: ids, topicId: null, menu: true };
-    return { tag: 'Portfolio guide', behavior: 'comparison', title: ids.map(id => byId.get(id).label).join(' + '),
-      body: cards.map((c, i) => `**${byId.get(ids[i]).label}:** ${c.body}`).join('\n\n'), topicIds: ids,
-      actions: ids.map(id => topicAction(byId.get(id))), suggestions: ids.map(id => `Tell me about ${byId.get(id).label}`) };
+    return { tag: 'Portfolio guide', behavior: 'comparison', title: topics.map(t => t.label).join(' and '),
+      body: sections.join('\n\n'), topicIds: ids,
+      actions: topics.map(topicAction), suggestions: topics.map(promptFor) };
   }
 
   function projectEvidence(q) {
@@ -758,7 +792,11 @@ export function createPortfolioGuide(topics = TOPICS) {
       return reply;
     }
     const talk = ['hola', 'bonjour', '你好', 'hallo', 'ciao', 'こんにちは'].includes(input.toLowerCase()) ? 'greeting' : smallTalk(direct);
-    if (talk === 'greeting') return choice(talk, "Hey! I'm Matthew's portfolio guide", 'I answer in Matthew’s first person from his written notes. Ask about my projects, research, skills, or experience.', undefined, [], [], true);
+    if (talk === 'greeting') {
+      const checkIn = /\bhow (?:are|is it going)\b/.test(direct);
+      return choice(talk, checkIn ? 'Doing great, thanks for asking! I’m Matthew’s portfolio guide' : 'Hey! I’m Matthew’s portfolio guide',
+        'I speak as Matthew, using his written notes. Ask me about my projects, research, skills or experience.', ['What have you built?', 'What are you working on now?'], [], [], true);
+    }
     if (talk === 'thanks') return choice(talk, 'Anytime', 'Happy to help. Ask a follow-up about that work, or pick another topic.', ['Tell me more', 'What have you built?'], [], [], true);
     if (talk === 'goodbye') return choice(talk, 'Catch you later', 'Thanks for stopping by. Email **ngoym@kean.edu** or connect on LinkedIn to talk with me directly.', undefined, contactActions, [], true);
     if (talk === 'acknowledgment' || conversationPatterns.acknowledgment.test(direct)) return choice('acknowledgment', 'Glad you like it', 'Ask a follow-up about that work, or pick another topic to explore.', ['Tell me more', 'What have you built?'], [], [], true);
@@ -766,6 +804,9 @@ export function createPortfolioGuide(topics = TOPICS) {
     // of addressing Matthew ("what has the frog built?").
     if (/\b(?:frog|mascot)\b/.test(plain)) {
       if (/\bsip\b/.test(plain)) return topicAnswer(byId.get('portfolio'), plain, false, 'interaction');
+      if (/^(?:(?:tell me|talk) about|who is|what is|explain|what is (?:up )?with|what is the deal with|why (?:a|the)) (?:the |your |this |that )?(?:frog|mascot)(?: mascot)?$/.test(plain)) {
+        return topicAnswer(byId.get('portfolio'), '', false, 'mascot');
+      }
       if (/\b(?:make|control|interact with|move|animate)\b.*\b(?:frog|mascot)\b/.test(plain)
           && /\b(?:can i|how (?:can|do) i)\b/.test(plain)) return topicAnswer(byId.get('portfolio'), plain, false, 'interaction');
       if (/\b(?:can|does) (?:the |your )?(?:frog|mascot) (?:talk|speak|answer)\b|\bis (?:the |your )?(?:frog|mascot) (?:you|matthew)\b/.test(plain)) {
@@ -786,7 +827,7 @@ export function createPortfolioGuide(topics = TOPICS) {
       const bio = topicAnswer(byId.get('about'), '', false, 'overview');
       return { ...bio, body: 'My name is **Matthew Ngoy**. I haven’t included a pronunciation recording or phonetic spelling here. You can ask me directly at **' + PROFILE.email + '**.', actions: contactActions };
     }
-    if (isMeta(direct)) return { ...choice('meta', 'A scripted guide, not a live AI', 'I’m a scripted guide speaking in Matthew’s first person from his written notes. I match questions locally, including typos and follow-ups; I don’t browse or generate new facts.', ['What can I ask?', 'What have you built?'], [topicAction(byId.get('guide') || compiled[0])], [], true), topicId: 'guide' };
+    if (isMeta(direct)) return { ...choice('meta', 'A scripted guide, not a live AI', 'I’m a scripted guide that speaks as Matthew, using his written notes. I match your question right in your browser, typos and follow-ups included. I don’t browse the web or make up new facts.', ['What can I ask?', 'What have you built?'], [topicAction(byId.get('guide') || compiled[0])], [], true), topicId: 'guide' };
     const q = prepare(plain);
     const offered = offeredQuestions.get(direct);
     if (offered) {
@@ -890,8 +931,15 @@ export function createPortfolioGuide(topics = TOPICS) {
       return note ? topicAnswer(active, direct, false, note.id) : missingDetail(active);
     }
     const followup = /\b(?:your|you) (?:skills|tech stack)\b/.test(q) ? null : followupIntent(direct) || followupIntent(q);
-    if (conversationPatterns.more.test(q) || conversationPatterns.yes.test(q) || followup === 'more') return context?.topicId ? topicAnswer(byId.get(context.topicId), '', true) : clarify(context?.options);
-    if (conversationPatterns.no.test(q)) return clarify();
+    if (conversationPatterns.more.test(q) || conversationPatterns.yes.test(q) || followup === 'more') {
+      if (context?.topicId) return topicAnswer(byId.get(context.topicId), '', true);
+      // “Did you mean PocketWatch?” “Yes.” A single suggested subject is the answer.
+      if (context?.options?.length === 1 && byId.has(context.options[0])) return topicAnswer(byId.get(context.options[0]), '');
+      return clarify(context?.options);
+    }
+    if (conversationPatterns.no.test(q)) {
+      return choice('clarify', 'No problem', 'Which project, role or research topic did you have in mind? For a quick tour, ask “What have you built?”', ['What have you built?', 'Tell me about your research']);
+    }
     if ((followup && context?.topicId) || conversationPatterns.facet.test(q) || conversationPatterns.short.test(q) || conversationPatterns.followup.test(q)) {
       if (!context?.topicId) return clarify(context?.options);
       const active = byId.get(context.topicId);
@@ -912,7 +960,7 @@ export function createPortfolioGuide(topics = TOPICS) {
     }
     if (conversationPatterns.resume.test(q) || context?.kind === 'resume' && /^(?:the )?(?:research|industry)(?: one)?$|^(?:can i )?download it$/.test(q)) {
       const actions = /research/.test(q) ? [action('research_resume')] : /industry/.test(q) ? [action('industry')] : [action('industry'), action('research_resume')];
-      const answer = choice('resume', 'Read a resume here', 'My [industry resume](#/industry) is one page and my [research resume](#/research_resume) is two. Both open here with accessible text and a **Download PDF** button.', ['What are your technical skills?', 'Tell me about your research'], actions);
+      const answer = choice('resume', 'Read a resume here', 'My one-page [industry resume](#/industry) covers skills, projects and experience. My two-page [research resume](#/research_resume) goes deeper into methods and presentations. Both open right here with accessible text and a **Download PDF** button.', ['What are your technical skills?', 'Tell me about your research'], actions);
       if (/\bgithub\b/.test(q)) {
         answer.body += '\n\n' + byId.get('projects').notes.find(n => n.id === 'github').body;
         answer.actions.push({ label: 'GitHub · Vaunty', href: PROFILE.github });
@@ -925,14 +973,22 @@ export function createPortfolioGuide(topics = TOPICS) {
       return summary('availability');
     }
     if (conversationPatterns.contact.test(q)) return topicAnswer(byId.get('contact'), q, false, 'overview');
+    if (/\b(?:why hire|why should we hire|why you|stand out|strengths|elevator pitch|sets? you apart)\b/.test(q) && !/\b(phd|grad school|graduate school|radio|interviewed)\b/.test(q)) return hiringPitch();
     if (conversationPatterns.availability.test(q) && !/\b(phd|grad school|graduate school)\b/.test(q)) return summary('availability');
     if (conversationPatterns.timeline.test(q)) return summary('timeline');
-    if (conversationPatterns.ai.test(q) || conversationPatterns.research.test(q)) return summary('research');
+    if (conversationPatterns.ai.test(q)) return summary('ai');
+    if (conversationPatterns.security.test(q)) return summary('security');
+    if (conversationPatterns.fieldExperience.test(q)) return summary(/\b(?:cyber|security|infosec)/.test(q) ? 'security' : 'ai');
+    if (conversationPatterns.challenge.test(q)) return summary('challenge');
+    if (conversationPatterns.plans.test(q)) return topicAnswer(byId.get('about'), q, false, 'plans');
+    if (conversationPatterns.research.test(q)) return summary('research');
     if (/\b(intern|internship|internships)\b/.test(q) && !/\b(summer|fall|acdc|well|npcir|iot|2027|looking|seeking)\b/.test(q)) return summary('internships');
     if (/\bharness\b/.test(q) && /\bsurvey\b/.test(q) && /\b(difference|different|compare|same|vs|versus)\b/.test(q)) return combineTopics(['llm_harness', 'inference_survey']);
     if (/\bharness\b/.test(q) && /\bhadagent\b/.test(q) && /\b(difference|different|compare|same|vs|versus)\b/.test(q)) return topicAnswer(byId.get('llm_harness'), q, false, 'difference');
     if (/\bsurvey\b/.test(q) && /\bhadagent\b/.test(q) && /\b(difference|different|compare|same|vs|versus)\b/.test(q)) return topicAnswer(byId.get('inference_survey'), q, false, 'difference');
 
+    // Test the uncorrected words: spelling repair would turn “summary” into “summer”.
+    if (conversationPatterns.snapshot.test(direct)) return { ...summary('snapshot'), topicId: 'about' };
     const ranked = rankTopics(q), topic = ranked[0]?.topic;
     if (topic && context?.menu && !context.options.includes(topic.id)) context = null;
     // A named project takes precedence over general career/skill questions.
@@ -964,7 +1020,7 @@ export function createPortfolioGuide(topics = TOPICS) {
     if (conversationPatterns.favorite.test(q)) {
       const card = topicAnswer(byId.get('projects'), '');
       context = { topicId: 'projects', options: ['cougarctf', 'hackathon', 'llm_harness'], menu: true };
-      return { ...card, body: 'I haven’t ranked a personal favorite in my notes. For a starting point, try [CougarCTF](#/projects/cougarctf-2027) for security engineering, [PocketWatch](#/projects/pocketwatch) for a hackathon build, or my [LLM Red-Team Harness](#/projects/llm-red-team-harness) for AI evaluation.', actions: context.options.map(id => topicAction(byId.get(id))) };
+      return { ...card, title: 'Where I’d start, by area', body: 'I haven’t ranked a personal favorite in my notes, so here’s one per area:\n• Security engineering: [CougarCTF](#/projects/cougarctf-2027)\n• A hackathon build: [PocketWatch](#/projects/pocketwatch)\n• AI evaluation: [LLM Red-Team Harness](#/projects/llm-red-team-harness)', actions: context.options.map(id => topicAction(byId.get(id))) };
     }
     if (conversationPatterns.built.test(q) && (!topic || ['about', 'projects', 'guide'].includes(topic.id))) return projectOverview();
     if (/\b(certification|certifications|certified|certs|comptia|cisco)\b/.test(q)) return topicAnswer(byId.get('skills'), q, false, 'certifications');
@@ -1085,10 +1141,7 @@ export function createPortfolioGuide(topics = TOPICS) {
         && /\b(?:built|build|made|make|stack|tools|technology)\b/.test(q) && !/\b(?:chat|mascot|machine|frog)\b/.test(q)) return answer('portfolio', 'overview');
     const hiringDecision = /\b(?:hire|interview|shortlist|consider|bring in)\b/.test(q)
       && /\b(?:why|what makes|good reason)\b/.test(q) && /\b(?:you|candidate|fit)\b/.test(q);
-    if (hiringDecision && !/\b(?:interviewed|interviewing|stakeholder|panels?|radio)\b/.test(q)) {
-      const pitch = summary('availability');
-      return { ...pitch, body: 'For security engineering, look at my [CougarCTF challenge and solver work](#/projects/cougarctf-2027) and [local evaluation of two AI models](#/projects/llm-red-team-harness). During my [summer internship](#/security/summer-cybersecurity-internship) I classified public incident reports and connected a browser to a smart-home lab. Those are three concrete examples we could discuss in an interview. ' + pitch.body };
-    }
+    if (hiringDecision && !/\b(?:interviewed|interviewing|stakeholder|panels?|radio)\b/.test(q)) return hiringPitch();
     const locationPreference = /\b(?:remote(?:ly)?|hybrid|on ?site|in person)\b/.test(q)
       && /\b(?:remote(?:ly)?|hybrid|prefer|position|role|job|internship|work|based)\b/.test(q)
       && !/\b(?:server|model|ai|chat|tools?|database|access|repository|website|guide|classes|research methods?)\b/.test(q);
@@ -1193,8 +1246,9 @@ export function createPortfolioGuide(topics = TOPICS) {
     if (/^what.*\bmentor in\b/.test(q)) return answer('samurai_paid', 'courses');
     if (/\bstudents who are stuck\b/.test(q)) return answer('samurai_paid', 'method');
     if (/\b(?:dean(?: s)? list)\b/.test(q)) return answer('about', 'honors');
+    if (/\bleadership (?:experience|roles?|positions?)\b|\b(?:have you|did you) (?:ever )?(?:led|lead) (?:a |an )?(?:team|club|group|organization)\b|\bare you a leader\b/.test(q)) return summary('experience');
     if (/\b(?:a good leader|leadership example)\b/.test(q)) return answer('community', 'role');
-    if (/\bwhat makes you different\b/.test(q)) return summary('availability');
+    if (/\bwhat makes you (?:different|unique|special|stand out)\b|\bsets? you apart\b/.test(q)) return hiringPitch();
     if (/\b(?:passionate|motivates|interests)\b/.test(q)) return answer('about', 'interests');
     if (/\b(?:5 years|five years|your life|with your life|you life)\b/.test(q)) return answer('about', 'plans');
     if (/\b(?:weekends|off duty|free time)\b/.test(q)) return answer('hobbies', 'overview');
@@ -1214,12 +1268,26 @@ export function createPortfolioGuide(topics = TOPICS) {
     if (/\b(?:learn from well|learn in the career course)\b/.test(q)) return answer('well_program', 'reflection');
     return null;
   }
+  // “Do you know Python?” gets a direct yes, the documented evidence and,
+  // for a language, a project whose stack lists it.
+  function knownSkill(direct) {
+    const asked = direct.match(/^(?:do|can) you (?:know|use|write|code in|program in|work with) (.+)$|^(?:are you )?(?:familiar|experienced|proficient|comfortable) (?:with|in) (.+)$|^(?:have you (?:ever )?used|do you have (?:any )?experience (?:with|in)) (.+)$/);
+    const term = (asked?.[1] || asked?.[2] || asked?.[3] || '').replace(/ (?:at all|much|well|before|too)$/, '').trim();
+    const group = term && normalizedSkillTerms.find(g => g.terms.some(t => t.text === term));
+    if (!group) return null;
+    const reply = topicAnswer(byId.get('skills'), '', false, group.id);
+    const example = group.id === 'overview' && TABS.projects.cards.find(card => card.tags?.some(tag => normalize(tag) === term));
+    const tail = example ? ` For example, [${example.title}](#/projects/${example.id}) uses **${example.tags.find(tag => normalize(tag) === term)}**.` : '';
+    return { ...reply, body: (courseworkOnly.has(term) ? 'In coursework, yes. ' : 'Yes. ') + reply.body + tail };
+  }
   function generalQuestion(direct, q) {
     const answer = (id, note) => topicAnswer(byId.get(id), q, false, note);
+    const skill = knownSkill(direct);
+    if (skill) return skill;
     const tool = unsupportedQualification.exec(direct)?.[0];
     if (tool && /\b(?:know|no|code|used?|proficient|experienced?|familiar|work)\b/.test(direct)) {
       const reply = missingDetail(byId.get('skills'));
-      return { ...reply, body: 'My portfolio doesn’t document experience with that technology. For a language I’ve used on a specific project, I wrote SQL queries for the [Gen Z housing study](#/research/where-is-gen-z-living).' };
+      return { ...reply, body: 'That one isn’t among my documented skills, so I won’t claim it. I can speak to **Python, Java, JavaScript, SQL, PHP and PowerShell**, plus Docker, Linux and Git. My [industry resume](#/industry) has the full list.' };
     }
     if (/\b(high school|speak|spoken|fluent|rust|react|c\+\+|kubernetes|aws|azure|gcp)\b/.test(direct)) return missingDetail(byId.get(/speak|spoken|fluent|high school/.test(direct) ? 'about' : 'skills'));
     if (/\b(?:where (?:are|is|do) you (?:from|live|based)|where did you grow|hometown|home state|new jersey|what (?:city|state) are you in)\b/.test(q)) return answer('about', 'location');
@@ -1251,7 +1319,7 @@ export function createPortfolioGuide(topics = TOPICS) {
     const seen = visited.get(t.id) || new Set();
     seen.add('overview'); visited.set(t.id, seen);
     return { tag: t.tag, topicId: t.id, noteId: 'overview', title: 'Things I’ve built',
-      body: 'Start with [CougarCTF 2027](#/projects/cougarctf-2027), [PocketWatch](#/projects/pocketwatch), or my [LLM Red-Team Harness](#/projects/llm-red-team-harness). They cover security challenges, a verified student-deal assistant, and adversarial LLM evaluation.',
+      body: 'Three good places to start:\n• [CougarCTF 2027](#/projects/cougarctf-2027): capture-the-flag challenges for my club’s competition\n• [PocketWatch](#/projects/pocketwatch): a hackathon assistant that only shares verified student deals\n• [LLM Red-Team Harness](#/projects/llm-red-team-harness): how I test AI models against adversarial prompts',
       actions: context.options.map(id => byId.get(id)).filter(Boolean).map(topicAction), suggestions: ['Tell me about CougarCTF', 'Tell me about PocketWatch'] };
   }
   // Prepare the pure matching stages during construction, without creating an

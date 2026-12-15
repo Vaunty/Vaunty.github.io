@@ -1,11 +1,11 @@
 // Keep answers, follow-ups and evidence links tied to the same milestones as the timeline.
 export const isDeansList = event => /^deans?-list-/.test(event.id);
 const groups = {
-  year: { label: 'milestones', match: () => true },
-  deans: { label: 'Dean’s List', match: isDeansList },
-  honors: { label: 'Honors', match: event => isDeansList(event) || event.honor === true },
-  courses: { label: 'Certificates & training', match: event => Boolean(event.credentialIssuer) },
-  attended: { label: 'Events I took part in', match: event => /\b(?:attended|presented|co-presented|participated|gave a talk)\b/i.test(event.desc) },
+  year: { label: 'milestones', noun: ['milestone', 'milestones'], match: () => true },
+  deans: { label: 'Dean’s List', noun: ['semester', 'semesters'], match: isDeansList },
+  honors: { label: 'Honors', noun: ['honor', 'honors'], match: event => isDeansList(event) || event.honor === true },
+  courses: { label: 'Certificates & training', noun: ['course certificate', 'course certificates'], match: event => Boolean(event.credentialIssuer) },
+  attended: { label: 'Events I took part in', noun: ['event', 'events'], match: event => /\b(?:attended|presented|co-presented|participated|gave a talk)\b/i.test(event.desc) },
 };
 
 const termPattern = /\b(spring|summer|fall|autumn|winter)\b/;
@@ -15,6 +15,17 @@ const sourceTerms = /\b(?:verif(?:y|ied|ication)|proof|sources?|official|rosters
 const sourceFollowup = /^(?:links?|proof|sources?|official (?:page|website|record|source)|(?:show me|what is|where is|can i (?:have|see|open)) (?:the |your )?(?:(?:actual|official) )?(?:sources?|proof|links?|evidence|roster|certificates?)(?: for (?:this|that|those))?|(?:how|where) (?:do|can|could) i (?:verify|confirm|check|see|find|read) (?:this|that|those|it|them|the (?:official )?(?:sources?|roster|list))|who (?:issued|awarded|published) (?:it|them|those|these))$/;
 const more = /^(?:(?:show|tell|give) me )?(?:more(?: from that year)?|the (?:next|remaining|other) (?:entries|milestones|events)|what else(?: did you do(?: that year)?)?|anything else(?: that year)?)$/;
 const pageSize = 3;
+
+// “2023 has 7 milestones on my timeline. Here are the first 3:”
+function listLead([one, many], period, total, offset, count) {
+  const noun = total === 1 ? one : many;
+  const intro = period ? `**${period}** has ${total} ${noun} on my timeline.` : `My timeline has ${total} ${noun}.`;
+  if (!offset && count === total) return intro.replace(/\.$/, ':');
+  if (!offset) return `${intro} Here are the first ${count}:`;
+  const last = offset + count === total;
+  if (last) return count === 1 ? 'Here’s the last one:' : `Here are the last ${count}:`;
+  return `Here are ${many} ${offset + 1}–${offset + count} of ${total}:`;
+}
 
 function linked(event, label = event.title) {
   return `[${label}](#/timeline/${event.id})`;
@@ -53,7 +64,7 @@ function sourceLine(event) {
 function details(event) {
   return {
     tag: 'Timeline', behavior: 'timeline', title: event.title,
-    body: [`${event.date} · ${event.org}`, event.desc, event.evidenceNote, linked(event, 'Open this milestone')].filter(Boolean).join('\n\n'),
+    body: [`${event.date} · ${event.org}`, event.desc, event.evidenceNote].filter(Boolean).join('\n\n') + `\nRead more: ${linked(event, 'Open this milestone')}`,
     actions: [{ tab: 'timeline', card: event.id, label: event.title }],
     suggestions: ['Where can I verify that?', `What else happened in ${event.year}?`],
   };
@@ -171,14 +182,13 @@ function timelineReply(query, context, events, named, requestedIssuer) {
     }
   } else if (filter === 'deans') {
     lines.push(deansListSentence(shown));
-  } else if (filter === 'courses') {
-    if (fullCertificate) lines.push('I can verify individual courses here. I don’t have a completion record for the whole professional certificate in this timeline.');
-    lines.push(...shown.map(event => `${linked(event)} · ${event.credentialIssuer}, ${event.date}`));
   } else {
-    lines.push(...shown.map(event => `${event.date} — ${linked(event)}`));
+    if (fullCertificate) lines.push('I can verify individual courses here. I don’t have a completion record for the whole professional certificate in this timeline.');
+    const items = shown.map(event => filter === 'courses'
+      ? `• ${linked(event)} (${event.credentialIssuer}, ${event.date})` : `• ${event.date}: ${linked(event)}`);
+    lines.push(`${listLead(groups[filter].noun, period, matches.length, offset, shown.length)}\n${items.join('\n')}`);
   }
   const next = offset + shown.length;
-  if (shown.length && next < matches.length) lines.push(`Showing ${offset + 1}–${next} of ${matches.length} milestones.`);
   const suggestions = [];
   if (next < matches.length) suggestions.push('Show me more');
   if (shown.length && !asksSource) suggestions.push('Where can I verify that?');

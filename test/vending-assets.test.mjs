@@ -138,17 +138,17 @@ test('Delivered cabinet GLB has the deep envelope, eight aligned keys and comple
   for (const name of ['ScreenPanel', 'DispensedDrink', 'DispenseFlap', 'DisplayGlass', 'DrinkLibrary']) assert.ok(rig.getObjectByName(name), name);
   const panel = rig.getObjectByName('ScreenPanel');
   vectorNear(panel.position.toArray(), [.75, -.25, .788], 'panel center');
-  vectorNear(localBounds(panel).getSize(new THREE.Vector3()).toArray(), [1.20, 1.52, .024], 'panel size');
+  vectorNear(localBounds(panel).getSize(new THREE.Vector3()).toArray(), [1.72, 1.53, .024], 'panel size');
   for (const [i, key] of keys.entries()) {
     const button = rig.getObjectByName(`Selection_${key}`);
     assert.ok(button, key);
-    vectorNear(button.position.toArray(), [.45 + i % 2 * .60, .32 - Math.floor(i / 2) * .38, .80], `${key} button center`);
-    vectorNear(localBounds(button).getSize(new THREE.Vector3()).toArray(), [.54, .32, .0715], `${key} button size`);
+    vectorNear(button.position.toArray(), [.32 + i % 2 * .86, .32 - Math.floor(i / 2) * .38, .80], `${key} button center`);
+    vectorNear(localBounds(button).getSize(new THREE.Vector3()).toArray(), [.80, .33, .0715], `${key} button size`);
   }
-  vectorNear(rig.getObjectByName('DispensedDrink').position.toArray(), [-.75, -1.90, 1.00], 'delivery location');
+  vectorNear(rig.getObjectByName('DispensedDrink').position.toArray(), [-.55, -1.90, 1.00], 'delivery location');
   rig.getObjectByName('DrinkLibrary').visible = false;
   rig.getObjectByName('DispensedDrink').visible = false;
-  vectorNear(localBounds(rig).getSize(new THREE.Vector3()).toArray(), [3.16, 5.6, 3.01], 'deep cabinet envelope');
+  vectorNear(localBounds(rig).getSize(new THREE.Vector3()).toArray(), [3.66, 5.6, 3.01], 'deep cabinet envelope');
 
   const templates = json.nodes.filter(node => node.extras?.drink);
   assert.deepEqual(templates.map(node => node.extras.drink.key).sort(), [...keys].sort());

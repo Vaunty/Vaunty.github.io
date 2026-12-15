@@ -351,7 +351,7 @@ test('recruiter signals distinguish hiring decisions, actual deadline evidence a
     'Where did he first start doing research?', 'How did Debate Coach use interviews?',
   );
   assert.equal(pitch.behavior, 'availability');
-  assert.match(pitch.body, /CougarCTF.*summer internship/);
+  assert.match(pitch.body, /CougarCTF.*summer internship/is);
   assert.equal(anecdote.topicId, 'hackathon');
   assert.equal(firstStudy.topicId, 'iuse2025');
   assert.equal(interviewMethod.topicId, 'debate_coach');

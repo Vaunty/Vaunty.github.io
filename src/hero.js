@@ -33,6 +33,8 @@ function boot(root) {
   const soundBtn = root.querySelector(".mascot-sound");
   const answerHost = root.querySelector('#guideAnswer');
   const noteHost = root.querySelector('#guideNote');
+  const askBar = root.querySelector('[data-ask-bar]');
+  const companionFooter = root.querySelector('.companion-footer');
   const noteText = noteHost.querySelector('.speech-note-text');
   const noteInteraction = createNoteInteraction(noteHost, moveBubbleCard);
   const measureIdle = createIdleBubbleMeasure(noteHost);
@@ -1211,6 +1213,23 @@ function boot(root) {
     Object.assign(current, { sx, sy, lift, renderWidth, renderHeight, px: p[0], py: p[5], ox: p[8], oy: p[9] });
     drawnSpeech = current;
   }
+  // Wide home screens run the stage behind the composer column (index.html).
+  // The bubble stays above the composer and the frog and machine to its right.
+  function composerOverlap(stageRect) {
+    const ask = askBar?.getBoundingClientRect();
+    // Only a left-hand composer column across the lower part of the stage.
+    if (!ask?.height || ask.top < stageRect.top + stageRect.height * .4 || ask.top >= stageRect.bottom - 1 ||
+      ask.right > stageRect.left + stageRect.width * .6) return null;
+    const foot = companionFooter?.getBoundingClientRect();
+    return { top: ask.top - stageRect.top, height: stageRect.bottom - ask.top,
+      right: Math.max(ask.right, foot?.height ? foot.right : 0) - stageRect.left };
+  }
+  // There the music dock floats over the stage's bottom right.
+  function dockClearance(stageRect, right) {
+    const box = root.parentElement?.querySelector(':scope > .spotify-player-dock')?.getBoundingClientRect();
+    if (!box?.height || box.left >= stageRect.left + right || box.top >= stageRect.bottom) return 0;
+    return Math.ceil(stageRect.bottom - box.top) + 26;
+  }
   function resize(render = true) {
     worldProps.bustSpot = null; // the bust's collectible spot follows the cabinet's new layout
     // Layout lives in the unzoomed camera. Reflow/DPR changes during an action
@@ -1233,6 +1252,7 @@ function boot(root) {
     const w = Math.max(1, Math.round(initial.width));
     const vh = Math.max(1, window.innerHeight);
     const sideBySide = !section && w >= 715 && (w >= 920 || w >= vh * .9);
+    const composer = sideBySide ? composerOverlap(initial) : null;
     const gutter = Math.max(6, Math.min(40, w * .024));
     const slotWidth = Math.max(1, Math.round(section ? w * .94 : sideBySide
       ? THREE.MathUtils.clamp(w * .32, 255, 565) : Math.min(w * .96, 555)));
@@ -1248,9 +1268,10 @@ function boot(root) {
     const idleHeight = !section && !sideBySide && vending.ready && !machineFocus.active
       ? measureIdle(homeNotes, slotWidth, model, fontRevision) + rim * 2 : 0;
     const reserved = machineFocus.active ? 0 : Math.max(panelHeight, idleHeight);
-    const modelHeight = sideBySide ? Math.max(265, vh - 219) : THREE.MathUtils.clamp(w * .77, 195, 455);
+    // A composer inside the stage adds its own height to the model area.
+    const modelHeight = sideBySide ? Math.max(265, vh - 219 + (composer?.height || 0)) : THREE.MathUtils.clamp(w * .77, 195, 455);
     const sectionExtra = section && panelHeight ? Math.ceil(panelHeight + tailRoom + 8) : 0;
-    const minimum = sideBySide ? Math.ceil(Math.max(Math.min(modelHeight, 370) + focusClear, reserved + 12))
+    const minimum = sideBySide ? Math.ceil(Math.max(Math.min(modelHeight, 370) + focusClear, reserved + 12 + (composer ? composer.height + 8 : 0)))
       : Math.ceil(reserved + tailRoom + modelHeight + focusClear + 12);
     const setLength = (name, length) => {
       const value = length + 'px';
@@ -1267,15 +1288,24 @@ function boot(root) {
     camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(baseFov) / 2) * h / framingHeight));
     const fullBodyPlace = FULL_BODY[layout.physicalPhone ? 'phone' : 'desktop'];
     const y0 = section ? sectionExtra + 8 : sideBySide ? 5 : reserved + tailRoom + 6;
-    const available = Math.max(8, h - y0 - focusClear);
+    const placed = composer && stage.getBoundingClientRect();
+    const overlay = composer && (composerOverlap(placed) || composer);
+    const subjectsX0 = sideBySide ? Math.max(gutter + slotWidth + Math.max(18, tailRoom), overlay ? overlay.right + 12 : 0) : gutter;
+    const subjectsX1 = Math.max(gutter + 10, w - gutter);
+    const bottomClear = overlay ? Math.max(focusClear, dockClearance(placed, subjectsX1)) : focusClear;
+    const available = Math.max(8, h - y0 - bottomClear);
     const subjectsHeight = section ? available : Math.min(available, modelHeight);
     const top = y0 + (section || sideBySide ? 0 : Math.max(0, (available - subjectsHeight) / 2));
-    const subjects = {
-      x0: sideBySide ? gutter + slotWidth + Math.max(18, tailRoom) : gutter,
-      x1: Math.max(gutter + 10, w - gutter), y0: top, y1: top + subjectsHeight,
-    };
+    const subjects = { x0: subjectsX0, x1: subjectsX1, y0: top, y1: top + subjectsHeight };
     const bubbleLeft = sideBySide ? gutter : (w - slotWidth) / 2;
-    const bubbleTop = sideBySide ? Math.max(4, (Math.min(h, modelHeight) - panelHeight) * .43) : 4;
+    const bubbleRoom = Math.min(h, modelHeight, overlay ? overlay.top - 8 : Infinity);
+    const bubbleTop = sideBySide ? Math.max(4, (bubbleRoom - panelHeight) * .43) : 4;
+    stage.classList.toggle('composer-overlay', !!overlay);
+    if (overlay) {
+      setLength('--subjects-left', Math.round(subjects.x0));
+      setLength('--subjects-width', Math.round(subjects.x1 - subjects.x0));
+      setLength('--subjects-clear', Math.round(h - subjects.y1));
+    }
     const split = subjects.x0 + (subjects.x1 - subjects.x0) * .49;
     let distance;
     if (state.skeletal) {
@@ -1349,6 +1379,19 @@ function boot(root) {
     // is already current, so avoid resetting the dock and remapping the mesh.
     if (Math.round(entry.contentRect.width) !== renderWidth || Math.round(entry.contentRect.height) !== renderHeight) requestResize();
   }).observe(stage);
+  // The music dock arrives, collapses and leaves after boot (spotify-player.js);
+  // wide stages keep the frog and machine above it.
+  if (typeof MutationObserver === 'function' && root.parentElement) {
+    const dockSize = new ResizeObserver(() => requestResize());
+    let watchedDock = null;
+    new MutationObserver(() => {
+      const dock = root.parentElement.querySelector(':scope > .spotify-player-dock');
+      if (dock === watchedDock) return;
+      dockSize.disconnect();
+      if (dock) dockSize.observe(dock); else requestResize();
+      watchedDock = dock;
+    }).observe(root.parentElement, { childList: true });
+  }
   stage.addEventListener('mascot-answer-layout', () => { resize(false); start(); });
 
   answerBridge = createBubbleAnswerBridge({ host: answerHost,

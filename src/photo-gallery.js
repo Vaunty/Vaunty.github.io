@@ -23,6 +23,14 @@ export function bindPhotoGallery(doc, loadPhotos) {
       return first === second;
     }
   };
+  // The #/tab/card route of the card a photo was opened from (cards use id="card-<tab>-<card>").
+  const openerRoute = () => {
+    const card = opener?.closest?.('[id^="card-"][data-card-id]');
+    const cardId = card?.dataset.cardId;
+    if (!cardId || !card.id.endsWith(`-${cardId}`)) return '';
+    const tab = card.id.slice('card-'.length, -(cardId.length + 1));
+    return tab ? `#/${tab}/${cardId}` : '';
+  };
 
   const camera = doc.createElement('img');
   camera.sizes = '(max-width: 440px) 32px, 48px';
@@ -68,7 +76,9 @@ export function bindPhotoGallery(doc, loadPhotos) {
     part('title').textContent = photo.title;
     part('caption').textContent = photo.caption;
     const contextualHref = photo.href || '';
-    const showContextualLink = Boolean(contextualHref) && !sameDestination(contextualHref, originalHref);
+    // A photo opened from a card shouldn't offer a link straight back to that card.
+    const showContextualLink = Boolean(contextualHref) && !sameDestination(contextualHref, originalHref)
+      && !sameDestination(contextualHref, openerRoute());
     link.hidden = !showContextualLink;
     if (showContextualLink) {
       link.textContent = photo.linkLabel || 'Read more';
