@@ -13,7 +13,7 @@ import { createCompanionSticky } from './companion-sticky.js';
 import { createHeroMusicPicker } from './hero-music-picker.js';
 import { getSpotifyPlayer } from './spotify-player.js';
 import { esc, prefersReducedMotion, scrollBehavior } from './util.js';
-import { richText, bubblePlainText } from './rich-text.js';
+import { richText, richBody, bubblePlainText } from './rich-text.js';
 import { cardVisual, portraitSources } from './section-visuals.js';
 import { breakbricksFigure } from './breakbricks-media.js';
 import { linkedPeople, profileUrl } from './profile-links.js';
@@ -295,7 +295,7 @@ function ask(q, { fresh = false } = {}) {
       .join('');
     answerText.innerHTML = `<div class="speech-heading"><span class="speech-tag">${esc(card.tag || 'Portfolio guide')}</span></div>
       <h2 id="answerTitle" tabindex="-1">${esc(card.title)}</h2>
-      <p class="speech-body">${richText(card.body)}</p>
+      <p class="speech-body">${richBody(card.body)}</p>
       <div class="speech-footer">
         <p class="asked-question">${esc(q)}</p>
         <details class="answer-followups"><summary>Follow-ups</summary>
@@ -533,7 +533,12 @@ function openTab(key, card = null, reading = null) {
   }
   sectionStack.focusWithoutScroll(title);
   if (card) revealCard(key, card);
-  else scrollToStackTarget(matchMedia('(max-width: 760px)').matches ? drawer : hero, motion());
+  else scrollToSectionTop();
+}
+
+// Phones stack the companion above the page, so there the page itself is the top.
+function scrollToSectionTop() {
+  scrollToStackTarget(matchMedia('(max-width: 760px)').matches ? drawer : hero, motion());
 }
 
 function revealCard(key, card) {
@@ -687,6 +692,11 @@ drawer.addEventListener('focusin', event => {
 document.getElementById('readSection').addEventListener('click', () => {
   sectionStack.focusWithoutScroll(title);
   scrollToStackTarget(drawer, motion());
+});
+// The end of a long section leads back to where it opened.
+document.getElementById('sectionTop').addEventListener('click', () => {
+  sectionStack.focusWithoutScroll(title);
+  scrollToSectionTop();
 });
 
 // Restore the initial route as soon as the native controls exist.

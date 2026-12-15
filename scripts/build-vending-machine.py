@@ -11,24 +11,25 @@ the viewer) and converted to Blender space only when a mesh is finalised, so the
 exported file (export_yup) matches the numbers written here.
 
 Physical design (a graphite structural carcass wearing deep-red formed enamel panels):
-  * envelope 3.16 wide x 5.60 high x 3.0 deep (z -1.825 .. 1.18): carcass z -1.80 .. 0.40,
+  * envelope 3.66 wide x 5.60 high x 3.0 deep (z -1.825 .. 1.18): carcass z -1.80 .. 0.40,
     0.46-thick wrapping door z 0.40 .. 0.86, formed graphite top cap with a chrome belt line,
     recessed kick plate on four chrome levelling feet, pressed red side panels with hinge knuckles,
     finished service back (louvres, raised service panel with fasteners, cord grommet)
-  * door: deeply inset stock window on the left (glass 0.24 behind the door face), compact
+  * door: deeply inset stock window on the left (glass 0.24 behind the door face), a large
     2 x 4 key bank in a recessed pod on the right, readout / card-reader service recess above it,
-    coin mechanism, coin return and key lock below it, hinged PUSH delivery flap over a hollow cavity
+    coin mechanism, coin return and key lock below it, a wide hinged PUSH delivery bay over a hollow cavity
   * window: four brushed shelves, dispensing coils and 60 pieces of large packed stock
     (eight drinks, five columns, three rows deep) in front of a warm backlit wall
 
-Integration contract (consumed by src/vending-machine.js; coordinates CHANGED in this revamp):
-  * root node VendingMachine; ScreenPanel 1.20 x 1.52 x 0.024 at (0.75, -0.25, 0.788), front z=.80.
+Integration contract (consumed by src/vending-machine.js; coordinates CHANGED 2026-12-14 when the cabinet
+was widened 0.50 for larger, more readable keys):
+  * root node VendingMachine; ScreenPanel 1.72 x 1.53 x 0.024 at (0.75, -0.25, 0.788), front z=.80.
     It is EXACTLY the key-bank quad (keys sit 0.03 inside its edges), so the runtime's per-key
     face projection lands one HTML label / hit region on each modelled key face.
   * Selection_<key> keys in a 2-column x 4-row bank, row-major in KEYS order:
-    columns x = 0.45, 1.05; rows y = 0.32, -0.06, -0.44, -0.82 (pitch 0.38); node z 0.80,
-    faces 0.54 x 0.32, front face z 0.87 (mesh bounds z 0 .. 0.0715 incl. the inlaid accent/LED)
-  * DispensedDrink movable parent at the tray (-0.75, -1.90, 1.00) under the window; DispenseFlap and DisplayGlass kept
+    columns x = 0.32, 1.18; rows y = 0.32, -0.06, -0.44, -0.82 (pitch 0.38); node z 0.80,
+    faces 0.80 x 0.33, front face z 0.87 (mesh bounds z 0 .. 0.0715 incl. the inlaid accent/LED)
+  * DispensedDrink movable parent at the tray (-0.55, -1.90, 1.00) in the wide pickup bay; DispenseFlap and DisplayGlass kept
   * DrinkLibrary holds the eight Drink_<key> templates centred on their own origin,
     labels facing +Z; the runtime hides the library and clones the chosen template.
   * Drink_activity is the Yoo-hoo GLASS bottle (kind "bottle", removable Drink_activity_Cap and a
@@ -1135,32 +1136,37 @@ def build_materials():
 
 
 # ---------------------------------------------------------------- cabinet layout (glTF space)
-CAB_W = 3.10                                                # graphite carcass, x +-1.55
+CAB_W = 3.60                                                # graphite carcass, x +-1.80 (widened 0.50 for a larger key bank)
 BODY_Y0, BODY_Y1 = -2.72, 2.45                              # carcass; the cap sits on it, the feet hang under it
 BODY_Z0, BODY_Z1 = -1.80, 0.40
 DOOR_Z0, DOOR_Z1 = 0.40, 0.86                               # 0.46-thick wrapping door
 DOOR_Y0, DOOR_Y1 = -2.42, 2.445                             # door bottom edge sits on the recessed kick plate
 DOOR_INSET, DOOR_ROUND = 0.035, 0.10                        # seam reveal around the door, outer front round
 CAP_Y0, CAP_TOP = 2.45, 2.80                                # formed graphite top cap
-CAP_W, CAP_Z0, CAP_Z1 = 3.136, -1.80, 0.86                  # flush with the door face; the chrome belt is the widest point (3.16)
+CAP_W, CAP_Z0, CAP_Z1 = 3.636, -1.80, 0.86                  # flush with the door face; the chrome belt is the widest point (3.66)
 BELT_Y, BELT_H, BELT_PROUD = 2.45, 0.036, 0.012
 KICK_Y1, KICK_Z = -2.42, 0.72                               # kick plate zone y -2.72 .. -2.42, set back 0.14 from the door
 FLOOR_Y = -2.80                                             # feet reach the envelope floor
-SIDE_OUT = 1.562                                            # red side panel outer face (pressed field 1.574, stripe 1.579)
-WINDOW = dict(cx=-0.75, cy=0.60, w=1.40, h=3.00, r=0.10)    # x -1.45 .. -0.05, y -0.90 .. 2.10
-BANK = dict(cx=0.75, cy=-0.25, w=1.20, h=1.52)              # the key bank = ScreenPanel quad, y -1.01 .. 0.51
-BANK_HOLE = dict(cx=0.75, cy=-0.25, w=1.32, h=1.64, r=0.08) # pod recess cut through the door around the bank
-SERVICE = dict(cx=0.75, cy=1.495, w=1.10, h=1.21, r=0.08)   # readout + card reader recess, y 0.89 .. 2.10
-MOUTH = dict(cx=-0.75, cy=-1.75, w=1.40, h=0.90, r=0.10)    # x -1.45 .. -0.05, y -2.20 .. -1.30
-BUTTON_COLS = [0.45, 1.05]
+SIDE_OUT = CAB_W / 2 + 0.012                                # red side panel outer face (pressed field +0.012, stripe +0.017)
+WINDOW = dict(cx=-1.00, cy=0.60, w=1.40, h=3.00, r=0.10)    # x -1.70 .. -0.30, y -0.90 .. 2.10
+BANK = dict(cx=0.75, cy=-0.25, w=1.72, h=1.53)              # the key bank = ScreenPanel quad, x -0.11 .. 1.61, y -1.015 .. 0.515
+BANK_HOLE = dict(cx=0.75, cy=-0.25, w=1.82, h=1.63, r=0.08) # pod recess cut through the door around the bank, y -1.065 .. 0.565
+SERVICE = dict(cx=0.75, cy=1.495, w=1.60, h=1.21, r=0.08)   # readout + card reader recess, x -0.05 .. 1.55, y 0.89 .. 2.10
+MOUTH = dict(cx=-0.80, cy=-1.75, w=1.80, h=0.90, r=0.10)    # wide pickup bay x -1.70 .. 0.10 (window-aligned left edge), y -2.20 .. -1.30
+# Large, readable keys (2026-12-14 accessibility pass): 0.80 x 0.33 faces (0.06 column gap, 0.05 row gap, 0.03 inside
+# the bank edges). The extra width all goes into the keys (labels are width-limited); the rows keep the frog's
+# pressing band: a lower bottom row leaves the pressing forearm pointing down at the key instead of rising to it,
+# and a higher top row pushes the reaching sleeve into the head.
+BUTTON_COLS = [0.32, 1.18]
 BUTTON_ROWS = [0.32, -0.06, -0.44, -0.82]
 BUTTON_PITCH = 0.38
-BUTTON_W, BUTTON_H = 0.54, 0.32
+BUTTON_W, BUTTON_H = 0.80, 0.33
 BUTTON_TRAVEL = 0.07                                        # key cap depth: node at z PANEL_Z1, face at PANEL_Z1 + 0.07
 BUTTONS = [(x, y) for y in BUTTON_ROWS for x in BUTTON_COLS]   # row-major: KEYS[i] sits at BUTTONS[i]
 PANEL_Z1 = 0.80                                             # ScreenPanel front face (the keys stand on it)
 PANEL = dict(cx=BANK["cx"], cy=BANK["cy"], w=BANK["w"], h=BANK["h"])
 READOUT_Y, CARD_Y, COIN_Y, COIN_RETURN_Y = 1.93, 1.30, -1.40, -1.92
+LOCK_X = BANK["cx"] + 0.70                                  # key lock beside the coin return, inside the pod's width
 CASE_BACK_Z, GLASS_Z = -0.34, 0.62
 SHELF_TOPS = [1.42, 0.70, -0.02, -0.74]                     # four shelves on a 0.72 pitch
 SHELF_Z0, SHELF_Z1 = -0.30, 0.52
@@ -1168,7 +1174,9 @@ STOCK_SCALE = 0.70                                          # cans 0.42 x 0.23, 
 STOCK_ROWS_Z = [0.38, 0.12, -0.14]
 STOCK_COLUMNS = 5
 # Floor top y0 + 0.019 = -2.181; a can centred on the rig (bottom rim 0.282 below its centre) stands on it with 1 mm clearance.
-TRAY_RIG = (MOUTH["cx"], -1.90, 1.00)
+# The served drink lands right of the bay's centre, 1.73 from the right key column: the frog's sidestep from those
+# keys to the tray then stays four steps (its click-to-unlock budget); centred under the window it took five or six.
+TRAY_RIG = (-0.55, -1.90, 1.00)
 ROOT = None
 
 
@@ -1242,11 +1250,11 @@ def build_carcass():
     # Kick plate zone under the door, set back 0.14 so the enamel door reads as sitting on a base.
     slab("KickPlate", plan_outline(CAB_W - 0.10, KICK_Z - (BODY_Z1 - 0.02), (BODY_Z1 - 0.02 + KICK_Z) / 2, (0.0, 0.0, 0.06, 0.06), seg=4),
          BODY_Y0, KICK_Y1 - 0.005, MAT["graphite"], axes=("x", "-z", "y"), parent=ROOT)
-    slab("KickStrip", rrect(2.80, 0.10, 0.02, seg=3, cy=(BODY_Y0 + KICK_Y1) / 2), KICK_Z, KICK_Z + 0.014, MAT["brushed"],
+    slab("KickStrip", rrect(CAB_W - 0.30, 0.10, 0.02, seg=3, cy=(BODY_Y0 + KICK_Y1) / 2), KICK_Z, KICK_Z + 0.014, MAT["brushed"],
          front=0.004, segments=2, parent=ROOT)
     foot = [(0.0, FLOOR_Y, 0, 0), (0.09, FLOOR_Y, 0, 0), (0.09, FLOOR_Y + 0.022, 0, 0), (0.07, FLOOR_Y + 0.022, 1, 0),
             (0.07, BODY_Y0 + 0.02, 1, 0), (0.0, BODY_Y0 + 0.02, 1, 0)]
-    for x in (-1.22, 1.22):
+    for x in (-(CAB_W / 2 - 0.33), CAB_W / 2 - 0.33):
         for z, tag in ((-1.45, "B"), (0.50, "F")):
             lathe(f"Foot_{'R' if x > 0 else 'L'}{tag}", foot, [MAT["rubber"], MAT["chrome"]], segments=20, loc=(x, 0, z), parent=ROOT)
     # Pressed enamel side panels (both sides): panel, raised inner field, brushed speed line.
@@ -1281,16 +1289,17 @@ def build_carcass():
     text_mesh("CapText", "PICK A DRINK", 0.075, FONTS["rounded"], MAT["cream"], (0, 2.545, CAP_Z1), extrude=0.010,
               spacing=1.3, parent=ROOT, resolution=2)
     # Service back: raised service panel with four fasteners, a louvred vent and a cord grommet.
-    slab("BackService", rrect(1.90, 2.10, 0.06, seg=4, cy=-0.95), BODY_Z0 - 0.012, BODY_Z0 + 0.01, MAT["graphite"],
+    slab("BackService", rrect(CAB_W - 1.20, 2.10, 0.06, seg=4, cy=-0.95), BODY_Z0 - 0.012, BODY_Z0 + 0.01, MAT["graphite"],
          back=0.006, back_segments=2, parent=ROOT)
     screw = [(0.0, 0.0, 0, 0), (0.03, 0.0, 0, 0), (0.03, 0.008, 0, 0), (0.022, 0.013, 0, 0), (0.0, 0.015, 0, 0)]
-    for i, (x, y) in enumerate(((-0.85, -1.95), (0.85, -1.95), (-0.85, 0.05), (0.85, 0.05))):
+    fx = CAB_W / 2 - 0.70
+    for i, (x, y) in enumerate(((-fx, -1.95), (fx, -1.95), (-fx, 0.05), (fx, 0.05))):
         finish(lathe_bmesh(screw, 16), f"Fastener_{i}", MAT["chrome"], loc=(x, y, BODY_Z0 - 0.010), rot=(-math.pi / 2, 0, 0), parent=ROOT)
     for i in range(7):
-        slab(f"BackLouvre_{i}", rrect(2.00, 0.06, 0.02, seg=3, cy=2.05 - i * 0.11), BODY_Z0 - 0.015, BODY_Z0 + 0.01, MAT["graphite_gloss"],
+        slab(f"BackLouvre_{i}", rrect(CAB_W - 1.10, 0.06, 0.02, seg=3, cy=2.05 - i * 0.11), BODY_Z0 - 0.015, BODY_Z0 + 0.01, MAT["graphite_gloss"],
              back=0.006, back_segments=2, parent=ROOT)
     grommet = [(0.0, 0.0, 0, 0), (0.055, 0.0, 0, 0), (0.055, 0.016, 0, 0), (0.035, 0.02, 0, 0), (0.0, 0.02, 0, 0)]
-    finish(lathe_bmesh(grommet, 16), "BackGrommet", MAT["rubber"], loc=(1.15, -2.45, BODY_Z0 + 0.002), rot=(-math.pi / 2, 0, 0), parent=ROOT)
+    finish(lathe_bmesh(grommet, 16), "BackGrommet", MAT["rubber"], loc=(CAB_W / 2 - 0.40, -2.45, BODY_Z0 + 0.002), rot=(-math.pi / 2, 0, 0), parent=ROOT)
     return body
 
 
@@ -1355,7 +1364,7 @@ def build_control_column():
                  segments=2, loc=(PANEL["cx"], PANEL["cy"], PANEL_Z1 - 0.012), parent=ROOT)
     for index, key in enumerate(KEYS):
         x, y = BUTTONS[index]
-        button = slab(f"Selection_{key}", rrect(BUTTON_W, BUTTON_H, 0.05, seg=5), 0.0, BUTTON_TRAVEL, MAT["key"], front=0.022,
+        button = slab(f"Selection_{key}", rrect(BUTTON_W, BUTTON_H, 0.06, seg=5), 0.0, BUTTON_TRAVEL, MAT["key"], front=0.022,
                       segments=3, profile=0.70, loc=(x, y, PANEL_Z1), parent=ROOT)
         # Status LED (top right), 1.5 mm proud so the pressed contact stays the key face (side accent bars removed
         # so glowing bold colored key text owns the full key face cleanly).
@@ -1363,33 +1372,33 @@ def build_control_column():
              loc=(BUTTON_W / 2 - 0.065, BUTTON_H / 2 - 0.055, 0), parent=button)
     # Service recess: graphite plate 0.12 behind the door face carrying the readout and a brushed card reader.
     slab("ServiceBack", frame_outline(SERVICE, -0.004), 0.56, 0.74, MAT["graphite"], parent=ROOT)
-    slab("ReadoutBezel", rrect(0.96, 0.22, 0.05, seg=5), 0.74, 0.78, MAT["graphite_gloss"], front=0.010, segments=3,
+    slab("ReadoutBezel", rrect(1.30, 0.22, 0.05, seg=5), 0.74, 0.78, MAT["graphite_gloss"], front=0.010, segments=3,
          loc=(cx, READOUT_Y, 0), parent=ROOT)
-    slab("ReadoutScreen", rrect(0.88, 0.12, 0.03, seg=4), 0.78, 0.784, MAT["screen"], loc=(cx, READOUT_Y, 0), parent=ROOT)
-    text_mesh("ReadoutText", "READY", 0.060, FONTS["rounded"], MAT["readout"], (cx, READOUT_Y, 0.784), extrude=0.004,
+    slab("ReadoutScreen", rrect(1.22, 0.12, 0.03, seg=4), 0.78, 0.784, MAT["screen"], loc=(cx, READOUT_Y, 0), parent=ROOT)
+    text_mesh("ReadoutText", "READY", 0.068, FONTS["rounded"], MAT["readout"], (cx, READOUT_Y, 0.784), extrude=0.004,
               spacing=1.25, parent=ROOT, resolution=2)
-    slab("CardReader", rrect(0.74, 0.50, 0.04, seg=5), 0.74, DOOR_Z1, MAT["brushed"], front=0.014, segments=3,
+    slab("CardReader", rrect(0.92, 0.50, 0.04, seg=5), 0.74, DOOR_Z1, MAT["brushed"], front=0.014, segments=3,
          loc=(cx, CARD_Y, 0), parent=ROOT)
-    slab("CardSlot", rrect(0.48, 0.022, 0.01, seg=3), DOOR_Z1 - 0.006, DOOR_Z1 + 0.004, MAT["dark"], loc=(cx, CARD_Y + 0.13, 0), parent=ROOT)
-    slab("CardLight", circle(0.018, 16), DOOR_Z1 - 0.002, DOOR_Z1 + 0.006, MAT["amber"], loc=(cx + 0.28, CARD_Y - 0.14, 0), parent=ROOT)
-    text_mesh("CardText", "TAP · INSERT", 0.034, FONTS["bold"], MAT["cream"], (cx - 0.05, CARD_Y - 0.14, DOOR_Z1 + 0.003),
+    slab("CardSlot", rrect(0.56, 0.022, 0.01, seg=3), DOOR_Z1 - 0.006, DOOR_Z1 + 0.004, MAT["dark"], loc=(cx, CARD_Y + 0.13, 0), parent=ROOT)
+    slab("CardLight", circle(0.018, 16), DOOR_Z1 - 0.002, DOOR_Z1 + 0.006, MAT["amber"], loc=(cx + 0.36, CARD_Y - 0.14, 0), parent=ROOT)
+    text_mesh("CardText", "TAP · INSERT", 0.038, FONTS["bold"], MAT["cream"], (cx - 0.06, CARD_Y - 0.14, DOOR_Z1 + 0.003),
               extrude=0.004, spacing=1.2, parent=ROOT, resolution=2)
     # Coin mechanism, coin return and key lock on the enamel below the pod.
-    slab("CoinModule", rrect(0.70, 0.18, 0.04, seg=5), DOOR_Z1 - 0.02, DOOR_Z1 + 0.04, MAT["brushed"], front=0.014, segments=3,
+    slab("CoinModule", rrect(0.86, 0.18, 0.04, seg=5), DOOR_Z1 - 0.02, DOOR_Z1 + 0.04, MAT["brushed"], front=0.014, segments=3,
          loc=(cx, COIN_Y, 0), parent=ROOT)
-    slab("CoinSlot", rrect(0.36, 0.026, 0.01, seg=3), DOOR_Z1 + 0.036, DOOR_Z1 + 0.046, MAT["dark"], loc=(cx - 0.07, COIN_Y, 0), parent=ROOT)
-    slab("CoinLight", circle(0.018, 16), DOOR_Z1 + 0.036, DOOR_Z1 + 0.048, MAT["led"], loc=(cx + 0.26, COIN_Y, 0), parent=ROOT)
+    slab("CoinSlot", rrect(0.42, 0.026, 0.01, seg=3), DOOR_Z1 + 0.036, DOOR_Z1 + 0.046, MAT["dark"], loc=(cx - 0.08, COIN_Y, 0), parent=ROOT)
+    slab("CoinLight", circle(0.018, 16), DOOR_Z1 + 0.036, DOOR_Z1 + 0.048, MAT["led"], loc=(cx + 0.32, COIN_Y, 0), parent=ROOT)
     slab("CoinReturn", circle(0.095, 32), DOOR_Z1 - 0.02, DOOR_Z1 + 0.026, MAT["graphite_gloss"], holes=[circle(0.07, 28)],
          front=0.012, segments=3, loc=(cx, COIN_RETURN_Y, 0), parent=ROOT)
     slab("CoinReturnCup", circle(0.068, 28), DOOR_Z1 - 0.06, DOOR_Z1 + 0.012, MAT["dark"], loc=(cx, COIN_RETURN_Y, 0), parent=ROOT)
     slab("LockBody", circle(0.046, 20), DOOR_Z1 - 0.02, DOOR_Z1 + 0.034, MAT["chrome"], front=0.010, segments=3,
-         loc=(1.30, COIN_RETURN_Y, 0), parent=ROOT)
-    slab("LockKeyway", rrect(0.010, 0.044, 0.004, seg=2), DOOR_Z1 + 0.030, DOOR_Z1 + 0.038, MAT["dark"], loc=(1.30, COIN_RETURN_Y, 0), parent=ROOT)
+         loc=(LOCK_X, COIN_RETURN_Y, 0), parent=ROOT)
+    slab("LockKeyway", rrect(0.010, 0.044, 0.004, seg=2), DOOR_Z1 + 0.030, DOOR_Z1 + 0.038, MAT["dark"], loc=(LOCK_X, COIN_RETURN_Y, 0), parent=ROOT)
     return panel
 
 
 def build_delivery():
-    """Delivery port under the window: hollow dark cavity, glossy PUSH flap hinged 0.16 inside the door throat
+    """Wide delivery bay under the window: hollow dark cavity, glossy PUSH flap hinged 0.16 inside the door throat
     with a chrome handle, and the brushed scoop sill the dispensed drink is presented on."""
     cx, cy = MOUTH["cx"], MOUTH["cy"]
     x0, x1 = cx - MOUTH["w"] / 2, cx + MOUTH["w"] / 2
@@ -1413,7 +1422,7 @@ def build_delivery():
     flap.rotation_euler.x = math.radians(12)
     text_mesh("PushText", "PUSH", 0.15, FONTS["rounded"], MAT["cream"], (0, -0.33, 0.016), extrude=0.008,
               spacing=1.2, parent=flap, resolution=3)
-    slab("FlapHandle", rrect(0.56, 0.06, 0.028, seg=5), 0.014, 0.046, MAT["chrome"], front=0.012, segments=3,
+    slab("FlapHandle", rrect(0.66, 0.06, 0.028, seg=5), 0.014, 0.046, MAT["chrome"], front=0.012, segments=3,
          loc=(0, -0.64, 0), parent=flap)
     rod = [(0.0, -(MOUTH["w"] - 0.02) / 2, 0, 0), (0.02, -(MOUTH["w"] - 0.02) / 2, 0, 0),
            (0.02, (MOUTH["w"] - 0.02) / 2, 0, 0), (0.0, (MOUTH["w"] - 0.02) / 2, 0, 0)]
@@ -2389,15 +2398,15 @@ PREVIEW_SHOTS = [
     # key, file, size, camera (glTF coordinates)
     ("cabinet", "cabinet-three-quarter.png", (1200, 1500), dict(loc=(4.6, 1.7, 11.6), target=(0.0, -0.1, -0.2), lens=60)),
     ("rear", "cabinet-rear-three-quarter.png", (1200, 1500), dict(loc=(-4.6, 1.4, -11.0), target=(0.0, -0.1, -0.2), lens=60)),
-    ("front", "cabinet-front.png", (900, 1500), dict(loc=(0.0, 0.0, 14.0), target=(0.0, 0.0, 0.0), ortho=6.2)),
+    ("front", "cabinet-front.png", (1000, 1500), dict(loc=(0.0, 0.0, 14.0), target=(0.0, 0.0, 0.0), ortho=6.2)),
     ("side", "cabinet-side.png", (900, 1500), dict(loc=(16.0, 0.0, -0.4), target=(0.0, 0.0, -0.4), ortho=6.2)),
-    ("back", "cabinet-back.png", (900, 1500), dict(loc=(0.0, 0.0, -14.0), target=(0.0, 0.0, 0.0), ortho=6.2)),
+    ("back", "cabinet-back.png", (1000, 1500), dict(loc=(0.0, 0.0, -14.0), target=(0.0, 0.0, 0.0), ortho=6.2)),
     ("top", "cabinet-top.png", (1000, 1000), dict(loc=(0.0, 14.0, 2.0), target=(0.0, 0.0, -0.3), ortho=4.0)),
     ("underside", "cabinet-underside.png", (1000, 1000), dict(loc=(0.0, -14.0, 2.0), target=(0.0, 0.0, -0.3), ortho=4.0)),
-    ("panel", "panel-closeup.png", (1300, 1000), dict(loc=(2.6, 0.9, 3.9), target=(0.75, -0.3, 0.8), lens=70)),
-    ("tray", "tray-closeup.png", (1300, 1000), dict(loc=(1.1, -0.9, 3.6), target=(-0.75, -1.85, 0.8), lens=60)),
-    ("display", "display-closeup.png", (1300, 1300), dict(loc=(0.5, 1.9, 3.8), target=(-0.6, 0.6, 0.4), lens=60)),
-    ("feet", "side-detail.png", (1300, 1000), dict(loc=(3.4, -1.5, 3.2), target=(0.9, -2.3, -0.5), lens=60)),
+    ("panel", "panel-closeup.png", (1300, 1000), dict(loc=(3.0, 0.8, 5.0), target=(0.75, -0.3, 0.8), lens=60)),
+    ("tray", "tray-closeup.png", (1300, 1000), dict(loc=(1.1, -0.9, 3.9), target=(-0.75, -1.85, 0.8), lens=55)),
+    ("display", "display-closeup.png", (1300, 1300), dict(loc=(0.25, 1.9, 3.8), target=(-0.85, 0.6, 0.4), lens=60)),
+    ("feet", "side-detail.png", (1300, 1000), dict(loc=(3.65, -1.5, 3.2), target=(1.15, -2.3, -0.5), lens=60)),
     ("orbit-low", "cabinet-orbit-low.png", (1200, 1200), dict(loc=(-5.0, -4.5, 9.0), target=(0.0, -0.4, 0.0), lens=55)),
     ("orbit-high", "cabinet-orbit-high.png", (1200, 1200), dict(loc=(6.0, 6.0, -7.0), target=(0.0, 0.2, 0.0), lens=55)),
 ]
@@ -2482,7 +2491,7 @@ CONTRACT = {
     "buttons": BUTTONS, "button_z": PANEL_Z1,
     # key meshes carry their inlaid accent bar and LED (1.5 mm proud of the 0.07 face)
     "button_lo": [-BUTTON_W / 2, -BUTTON_H / 2, 0.0], "button_hi": [BUTTON_W / 2, BUTTON_H / 2, BUTTON_TRAVEL + 0.0015],
-    "tray": list(TRAY_RIG), "envelope": [3.16, 5.6],          # chrome belt line x +-1.58, feet to y -2.80, cap to 2.80
+    "tray": list(TRAY_RIG), "envelope": [CAP_W + 2 * BELT_PROUD, 5.6],  # chrome belt line x +-1.83, feet to y -2.80, cap to 2.80
     "holes": [WINDOW, BANK_HOLE, SERVICE, MOUTH],
     "door_front": DOOR_Z1,
 }

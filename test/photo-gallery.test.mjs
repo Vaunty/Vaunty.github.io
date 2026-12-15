@@ -55,7 +55,7 @@ test('card and timeline gallery links open the intended photos', () => {
   const cards = Object.values(TABS).flatMap(section => section.cards || []);
   const stories = [...cards, ...TIMELINE].filter(item => item.galleryPhoto);
   assert.equal(TABS.research.cards.find(card => card.id === 'debate-coach').galleryPhoto.file, 'debate-coach-poster-session');
-  assert.equal(TIMELINE.find(event => event.id === 'ur2phd-showcase').galleryPhoto.file, 'new-orleans-showcase');
+  assert.ok([].concat(TIMELINE.find(event => event.id === 'ur2phd-showcase').galleryPhoto).some(photo => photo.file === 'new-orleans-showcase'));
   for (const galleryPhoto of stories.flatMap(story => [].concat(story.galleryPhoto))) {
     assert(photos.has(`assets/gallery/${galleryPhoto.file}.webp`), galleryPhoto.file);
     assert(galleryPhoto.label);
@@ -100,7 +100,7 @@ test('the studio, GMiS and Cornell photos link their own named posts to the righ
     ['gmis-2025', 'gmis-adaptive-learning-poster', 'matthewngoy_gmis2025-edtech-ai-ugcPost-7382906084715413504'],
     ['ifwy-cornell', 'cornell-ifwy-dialogue', 'matthewngoy_earlier-this-month-i-had-the-incredible-ugcPost-7370186890311786496'],
   ]) {
-    assert.equal(milestones.get(event).galleryPhoto.file, file);
+    assert.ok([].concat(milestones.get(event).galleryPhoto).some(photo => photo.file === file), event);
     const photo = album.get(`assets/gallery/${file}.webp`);
     assert.equal(new URL(photo.href).hostname, 'www.linkedin.com');
     assert.ok(new URL(photo.href).pathname.startsWith(`/posts/${post}`));
@@ -272,4 +272,37 @@ test('local slide excerpts and external documents open separately and preserve t
   assert(!link.hasAttribute('aria-label'));
   link.click();
   assert(!dialog.open);
+});
+
+test('a photo opened from its own card does not link straight back to that card', async t => {
+  const photos = [...sample, {
+    src: 'assets/gallery/photo-2.webp', alt: 'Seoul', title: 'Seoul', caption: 'From IFWY.',
+    href: '#/timeline/ifwy-seoul', linkLabel: 'Read about IFWY Seoul',
+  }];
+  const { doc, dialog, trigger } = setup(t, async () => photos);
+  const card = doc.createElement('article');
+  card.id = 'card-timeline-well-program';
+  card.dataset.cardId = 'well-program';
+  const source = doc.createElement('a');
+  source.href = photos[0].src;
+  source.dataset.galleryPhoto = '';
+  card.append(source);
+  doc.body.append(card);
+  const link = dialog.querySelector('[data-photo-link]');
+  const next = () => dialog.querySelector('[data-photo-next]').click();
+  source.click();
+  await new Promise(resolve => setTimeout(resolve));
+  assert.equal(dialog.querySelector('[data-photo-frame] img').getAttribute('src'), photos[0].src);
+  assert.equal(link.hidden, true);
+  next();
+  assert.equal(link.hidden, true, 'every photo of the opening milestone skips the loop');
+  next();
+  assert.equal(link.hidden, false, 'another milestone is still one click away');
+  assert.equal(link.getAttribute('href'), '#/timeline/ifwy-seoul');
+  dialog.querySelector('[data-photo-close]').click();
+  // From the camera there is no card to return to, so the milestone link is useful.
+  trigger.click();
+  dialog.querySelector('[data-photo-prev]').click();
+  assert.equal(link.hidden, false);
+  assert.equal(link.getAttribute('href'), '#/timeline/well-program');
 });

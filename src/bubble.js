@@ -1,12 +1,12 @@
 import { BUBBLE_INDEX } from './content.js';
-import { richText, bubblePlainText } from './rich-text.js';
+import { richText, richBody, bubblePlainText } from './rich-text.js';
 import { esc } from './util.js';
 
 export { BUBBLE_INDEX };
 
 export function renderBubbleNote(card) {
   return '<div class="speech-heading"><span class="speech-tag">' + esc(card.tag || 'Portfolio guide') + '</span></div>' +
-    '<h2>' + esc(card.title) + '</h2><p class="speech-body">' + richText(card.body) + '</p>' +
+    '<h2>' + esc(card.title) + '</h2><p class="speech-body">' + richBody(card.body) + '</p>' +
     (card.footer ? '<p class="speech-footer speech-note-footer">' + richText(card.footer) + '</p>' : '');
 }
 

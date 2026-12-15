@@ -38,7 +38,7 @@ test('year, topic and text combine; a visitor can recover from an empty intersec
   window.close();
 });
 
-test('changing direction preserves opened stories, date qualifiers and milestone URLs', () => {
+test('changing direction preserves opened stories and date qualifiers', () => {
   const { window } = new JSDOM('<main></main>');
   const root = window.document.querySelector('main');
   renderTimeline(root);
@@ -52,8 +52,21 @@ test('changing direction preserves opened stories, date qualifiers and milestone
   assert.match(findPyCon().textContent, /personal attendance dates are not recorded/);
   assert.match(findPyCon().querySelector('summary').textContent, /Conference schedule/);
   assert.match(root.querySelector('#card-timeline-spyder-verse summary').textContent, /Repository created/);
-  assert.equal(findPyCon().querySelector('.tl-permalink').hash, '#/timeline/pycon-2024');
   assert.equal(root.querySelector('#card-timeline-upe-induction time').dateTime, '2026');
+  window.close();
+});
+
+test('milestone cards never link back into the timeline', () => {
+  const { window } = new JSDOM('<main></main>');
+  const root = window.document.querySelector('main');
+  renderTimeline(root);
+  // The visitor is already in the timeline, so a self-link or a same-tab jump only loops.
+  const loops = [...root.querySelectorAll('.tl-item a[href^="#/timeline"]')]
+    .map(link => `${link.closest('.tl-item').dataset.cardId} -> ${link.getAttribute('href')}`);
+  assert.deepEqual(loops, []);
+  assert.doesNotMatch(root.textContent, /Link to this milestone/);
+  const tip103 = root.querySelector('#card-timeline-codepath-tip103');
+  assert.ok(tip103.querySelector('a[href="https://www.codepath.org/courses/tech-interview-prep"]'));
   window.close();
 });
 
@@ -86,5 +99,29 @@ test('Dean’s List searches use the academic term even when the notice appeared
   root.querySelector('[data-year="2024"]').click();
   assert.equal(root.querySelector('time').textContent, 'Fall 2024');
   assert.match(root.querySelector('.tl-desc').textContent, /February 5, 2025/);
+  window.close();
+});
+
+test('milestones link their photos and deeper write-ups, with several photos in their own list', async () => {
+  const { TABS } = await import('../src/content.js');
+  const { GALLERY_PHOTOS } = await import('../src/gallery-photos.js');
+  const { window } = new JSDOM('<main></main>');
+  const root = window.document.querySelector('main');
+  renderTimeline(root);
+  // A photo whose caption points at a milestone is linked from that milestone's card.
+  for (const photo of GALLERY_PHOTOS.filter(item => item.href?.startsWith('#/timeline/'))) {
+    const card = root.querySelector(`#card-timeline-${photo.href.split('/').pop()}`);
+    assert.ok(card.querySelector(`a[data-gallery-photo][href="${photo.src}"]`), `${photo.title} is linked from its milestone`);
+  }
+  // Links into other sections land on real cards.
+  const cards = new Set(Object.entries(TABS).flatMap(([tab, section]) => (section.cards || []).map(card => `#/${tab}/${card.id}`)));
+  for (const link of root.querySelectorAll('.tl-item a[href^="#/"]')) assert.ok(cards.has(link.getAttribute('href')), link.getAttribute('href'));
+  const seoul = root.querySelector('#card-timeline-ifwy-seoul');
+  assert.ok(seoul.querySelector('a[href="#/experience/ifwy-explorer-seoul"]'));
+  assert.match(seoul.querySelector('.entry-photos > summary').textContent, /Photos\s*\(11\)/);
+  assert.ok(seoul.querySelector('.entry-photos a[href="assets/gallery/ifwy-big-screen.webp"]'));
+  assert.equal(seoul.querySelector('.entry-links a[data-gallery-photo]'), null, 'photos stay out of the source list');
+  // A single photo still sits with the card's other links.
+  assert.equal(root.querySelector('#card-timeline-game-preservation .entry-photos'), null);
   window.close();
 });

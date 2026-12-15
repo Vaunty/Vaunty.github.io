@@ -298,6 +298,11 @@
   .assistant-response h2 { margin: 0 0 .4rem; font-size: var(--speech-title-size, 1.2rem); font-weight: 800; line-height: 1.19; letter-spacing: -.02em; color: #111827; }
   .assistant-response p { margin: 0; font-size: var(--speech-body-size, 1rem); line-height: 1.4; color: #37413d; }
   .assistant-response strong { color: #166534; font-weight: 750; }
+  /* Answers use line breaks for lists and blank lines between paragraphs. */
+  .speech-body { white-space: pre-line; }
+  .speech-body .speech-line, .speech-body .speech-item { display: block; white-space: normal; }
+  .speech-body .speech-item { padding-left: .95em; text-indent: -.95em; }
+  .speech-body .speech-gap { margin-top: .6em; }
   .speech-body a, .speech-note-footer a { color: #174e88; text-decoration: underline; text-underline-offset: .14em; }
   .mascot-speech :is(a, button):focus-visible { outline: 2px solid #174e88; outline-offset: 2px; }
   .speech-footer { margin-top: .65rem; padding-top: .55rem; border-top: 1px solid #26332820; }
@@ -560,9 +565,10 @@
   .section-return { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #3b3b3b; }
   .section-return p { margin: 0; color: #bcbcbc; font-size: .88rem; line-height: 1.6; }
   .section-return .portfolio-back { margin-bottom: 0; }
+  .section-return-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
   .section-return:has(.section-portrait:not([hidden])) { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "prompt portrait" "back portrait"; justify-items: start; gap: .5rem 1rem; }
   .section-return p { grid-area: prompt; }
-  .section-return .portfolio-back { grid-area: back; }
+  .section-return-actions { grid-area: back; }
   .section-return .section-portrait { width: clamp(4rem, 10vw, 8rem); max-height: 7rem; }
 
   /* Cards, tags, links */
@@ -792,7 +798,6 @@
   .tl-org, .tl-date-note { font-size: .875rem; line-height: 1.55; color: #c4c2ba; margin: 0 0 .65rem; }
   .tl-desc { margin: 0 0 .65rem; }
   .tl-season { margin: 1.2rem 0 0; }
-  .tl-permalink { display: flex; align-items: center; min-height: 44px; width: fit-content; color: #d4c9ac; font-size: .85rem; text-underline-offset: .2em; padding-block: .65rem; }
   :is(.timeline-tools, .timeline-list) :is(button, summary, select, input, a):focus-visible { outline: 3px solid #9dcdf5; outline-offset: 2px; }
   .tl-years button:focus-visible { z-index: 1; outline-offset: -4px; }
   @container timeline (max-width: 550px) {
@@ -1100,6 +1105,7 @@
     .section-toolbar { gap: .4rem; }
     .section-toolbar .portfolio-back { flex: 1 1 10rem; justify-content: flex-start; font-size: .8rem; }
     .section-help { padding-inline: .5rem; font-size: .8rem; }
+    .section-return-actions { width: 100%; }
     .section-return .portfolio-back { width: 100%; }
     .portfolio-page .drawer-title { font-size: clamp(1.75rem, 7.5vw, 2.1rem); line-height: 1.14; }
     .portfolio-page .info-card { padding: 1rem; }
@@ -1258,6 +1264,25 @@
     [data-view='home'] .ask-bar-wrap, [data-view='home'] .companion-footer {
       width: min(42%, 540px); align-self: flex-start;
     }
+    /* The 3D stage runs behind the composer column to the bottom of the
+       window, so the machine and its keys can use the full height on the
+       right. hero.js keeps the bubble above the composer and the frog and
+       machine to its right. */
+    .vending-hero[data-view='home']:not(.mascot-fallback) .mascot-companion {
+      display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto;
+    }
+    .vending-hero[data-view='home']:not(.mascot-fallback) .companion-top-bar { grid-row: 1; }
+    .vending-hero[data-view='home']:not(.mascot-fallback) .mascot-stage { grid-area: 2 / 1 / 5 / 2; }
+    .vending-hero[data-view='home']:not(.mascot-fallback) :is(.ask-bar-wrap, .companion-footer) {
+      grid-column: 1; justify-self: start; position: relative; z-index: 5;
+    }
+    .vending-hero[data-view='home']:not(.mascot-fallback) .ask-bar-wrap { grid-row: 3; }
+    .vending-hero[data-view='home']:not(.mascot-fallback) .companion-footer { grid-row: 4; }
+    .vending-hero[data-view='home'] .composer-overlay :is(.vending-status, .machine-focus) {
+      left: calc(var(--subjects-left) + var(--subjects-width) / 2); max-width: var(--subjects-width); transform: translateX(-50%);
+    }
+    .vending-hero[data-view='home'] .composer-overlay .vending-status { width: auto; bottom: max(4px, calc(var(--subjects-clear) - 20px)); }
+    .vending-hero[data-view='home'] .composer-overlay .machine-focus { bottom: max(5px, calc(var(--subjects-clear) - 50px)); }
   }
   @media (min-width: 1060px) {
     [data-view='home']:has(#heroMusicToggle[aria-expanded='true']) .mascot-stage { width: calc(100% - 262px); }
@@ -1616,7 +1641,10 @@
       <div id="drawerBody"></div>
       <nav class="section-return" aria-label="Section navigation">
         <p>Choose another drink to keep exploring.</p>
-        <button type="button" class="portfolio-back" data-vending-back><span aria-hidden="true">←</span> Back to vending machine</button>
+        <div class="section-return-actions">
+          <button type="button" class="portfolio-back" data-vending-back><span aria-hidden="true">←</span> Back to vending machine</button>
+          <button type="button" class="portfolio-back" id="sectionTop" aria-controls="tabDrawer"><span aria-hidden="true">↑</span> Back to top</button>
+        </div>
       </nav>
     </section>
     </div>

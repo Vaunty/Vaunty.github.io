@@ -5,9 +5,9 @@ export const BUBBLE_INDEX = {
   "about": [
     {
       "tag": "About me",
-      "title": "Hey, I'm Matthew",
-      "body": "I'm **Matthew Ngoy**, a computer science student (Cybersecurity Option) at **Kean University**. I started in fall 2023 and expect to graduate in **May 2027**.",
-      "footer": "Ask what I'm working on now."
+      "title": "Hey, I’m Matthew",
+      "body": "I’m **Matthew Ngoy**, a computer science student (Cybersecurity Option) at **Kean University**. I started in fall 2023 and expect to graduate in **May 2027**.",
+      "footer": "Ask what I’m working on now."
     },
     {
       "tag": "Projects",
@@ -18,25 +18,25 @@ export const BUBBLE_INDEX = {
     {
       "tag": "Research · Verifying AI",
       "title": "Did the AI actually run?",
-      "body": "With **Dr. Boyang Li**, I'm using my [HadAgent study](#/research/hadagent-verification-study) to ask what a verifier can actually establish about a claimed model run.",
+      "body": "With **Dr. Boyang Li**, I’m using my [HadAgent study](#/research/hadagent-verification-study) to ask what a verifier can actually establish about a claimed model run.",
       "footer": "Ask what the verifier cannot establish."
     },
     {
       "tag": "Wenzhou & Beijing · June 2026",
       "title": "Ten days in Wenzhou and Beijing",
-      "body": "The [Young Envoys Scholarship](#/experience/young-envoys-scholarship) funded my place in Wenzhou-Kean University's Work & Learn exchange from June 13–22, 2026. In Beijing, I was one of four student speakers representing Kean before international delegates.",
+      "body": "The [Young Envoys Scholarship](#/experience/young-envoys-scholarship) funded my place in Wenzhou-Kean University’s Work & Learn exchange from June 13–22, 2026. In Beijing, I was one of four student speakers representing Kean before international delegates.",
       "footer": "Ask what I spoke about in Beijing."
     },
     {
       "tag": "IFWY Final Conference · Seoul",
       "title": "Four days in Seoul",
-      "body": "After the fully funded Cornell Tech dialogue, my peers elected me one of **25 North American Explorers** for IFWY's final conference in **Seoul, October 26–29, 2025**. There, I co-drafted part of the forum's regional working section with a four-person team.",
+      "body": "After the fully funded Cornell Tech dialogue, my peers elected me one of **25 North American Explorers** for IFWY’s final conference in **Seoul, October 26–29, 2025**. There, I co-drafted part of the forum’s regional working section with a four-person team.",
       "footer": "Ask what I contributed in Seoul."
     },
     {
       "tag": "CRA UR2PhD · Debate Coach",
       "title": "Persuasive is not the same as reliable",
-      "body": "For **CRA UR2PhD** in February–April 2026, I helped fine-tune [Debate Coach](#/research/debate-coach) with two teammates. We tested whether it could challenge a user's premise without losing sight of tone, fairness or factual support.",
+      "body": "For **CRA UR2PhD** in February–April 2026, I helped fine-tune [Debate Coach](#/research/debate-coach) with two teammates. We tested whether it could challenge a user’s premise without losing sight of tone, fairness or factual support.",
       "footer": "Ask how we checked arguments and citations."
     },
     {
@@ -48,7 +48,7 @@ export const BUBBLE_INDEX = {
     {
       "tag": "Community",
       "title": "Clubs and giving back",
-      "body": "I'm secretary of Kean's [WiCyS](#/experience/wicys-secretary) (Women in CyberSecurity) chapter. I coordinated and co-presented [PHD4FREE!](#/timeline/phd4free-2026) with Demetrius Hernandez for **15 attendees**, covering research paths and graduate funding.",
+      "body": "I’m secretary of Kean’s [WiCyS](#/experience/wicys-secretary) (Women in CyberSecurity) chapter. I coordinated and co-presented [PHD4FREE!](#/timeline/phd4free-2026) with Demetrius Hernandez for **15 attendees**, covering research paths and graduate funding.",
       "footer": "Ask how a New Orleans lunch table led to the event."
     }
   ],
@@ -63,7 +63,7 @@ export const BUBBLE_INDEX = {
       {
         "tag": "Connecting the dots",
         "title": "The thread through all of it",
-        "body": "A professor's recommendation, a classmate's invitation and a lunch table in **New Orleans** opened several of these doors.",
+        "body": "A professor’s recommendation, a classmate’s invitation and a lunch table in **New Orleans** opened several of these doors.",
         "footer": "Ask me how New Orleans led to PHD4FREE!"
       }
     ],
@@ -71,7 +71,7 @@ export const BUBBLE_INDEX = {
       {
         "tag": "Projects",
         "title": "Built under real deadlines",
-        "body": "[PocketWatch](#/projects/pocketwatch) started in an all-nighter after I flew back from New Orleans. I'm now co-building [CougarCTF 2027](#/projects/cougarctf-2027).",
+        "body": "[PocketWatch](#/projects/pocketwatch) started in an all-nighter after I flew back from New Orleans. I’m now co-building [CougarCTF 2027](#/projects/cougarctf-2027).",
         "footer": "Ask me about the 5:41 AM commit."
       },
       {
@@ -84,13 +84,13 @@ export const BUBBLE_INDEX = {
     "research": [
       {
         "tag": "Research",
-        "title": "Research questions I've tested",
+        "title": "Research questions I’ve tested",
         "body": "My AI work asks how to challenge an argument fairly in [Debate Coach](#/research/debate-coach) and what a verifier can establish in [HadAgent](#/research/hadagent-verification-study). A separate Gen Z study compared age concentration with rent across **3,114 counties**.",
         "footer": "Ask me to compare any two projects."
       },
       {
         "tag": "Posters & talks",
-        "title": "Where I've presented",
+        "title": "Where I’ve presented",
         "body": "I presented our adaptive-learning study at **GMiS 2025** as first author, Debate Coach at the **CRA UR2PhD** showcase in New Orleans, and my Gen Z study at **GMiS 2026** in Albuquerque as sole student author.",
         "footer": "Ask what the Gen Z chart actually showed."
       }
@@ -105,7 +105,7 @@ export const BUBBLE_INDEX = {
       {
         "tag": "Public tips",
         "title": "What I told radio listeners",
-        "body": "Don't reply **STOP** to scam texts, check which Wi-Fi you're joining, and use a **password manager** instead of reusing passwords.",
+        "body": "Don’t reply **STOP** to scam texts, check which Wi-Fi you’re joining, and use a **password manager** instead of reusing passwords.",
         "footer": "Ask what password reuse taught me."
       }
     ],
@@ -1123,6 +1123,7 @@ export const PLAYTESTING = {
 
 export const TIMELINE = [
   {
+    "links": [{ "href": "#/experience/nextgen-cyber", "label": "Read about my NextGen Cyber role" }],
     "id": "nextgen-vice-president",
     "year": 2026,
     "date": "Dec. 2026",
@@ -1167,6 +1168,10 @@ export const TIMELINE = [
       {
         "href": "https://www.kean.edu/academics/college-business-and-public-management/center-cybersecurity-5",
         "label": "Kean C.Y.B.E.R. Talk Show page"
+      },
+      {
+        "href": "#/security/cyber-talk-wknj",
+        "label": "Explore my C.Y.B.E.R. Talk segments"
       }
     ],
     "id": "radio-2026",
@@ -1186,6 +1191,7 @@ export const TIMELINE = [
     "links": [{ "href": "https://github.com/sarfooo/TryOn-Fitz", "label": "Open the team’s Sprint 1 prototype" }]
   },
   {
+    "links": [{ "href": "#/experience/wicys-secretary", "label": "Read about my WiCyS role and PHD4FREE!" }],
     "date": "Oct. 16, 2026",
     "group": "community",
     "title": "From New Orleans to PHD4FREE! at Kean",
@@ -1193,13 +1199,13 @@ export const TIMELINE = [
     "org": "Women in CyberSecurity (WiCyS), Kean University chapter",
     "desc": "I met Notre Dame PhD student Demetrius Hernandez at the New Orleans research showcase in April. Six months later, I coordinated PHD4FREE! at Kean and the two of us spoke to 15 attendees about research and funding for graduate school.",
     "linkLabel": "View the PHD4FREE! event record",
-    "links": [{ "href": "#/timeline/ur2phd-showcase", "label": "Where I met Demetrius in New Orleans" }],
     "id": "phd4free-2026",
     "year": 2026,
     "dateTime": "2026-10-16",
     "datePrecision": "day"
   },
   {
+    "links": [{ "href": "#/research/where-is-gen-z-living", "label": "Explore the housing study" }],
     "date": "Sep. 17–19, 2026",
     "group": "conferences",
     "title": "GMiS 2026 · CAHSI Travel Scholar",
@@ -1209,7 +1215,12 @@ export const TIMELINE = [
     "linkLabel": "View the GMiS 2026 conference details",
     "id": "gmis-2026",
     "honor": true,
-    "galleryPhoto": { "file": "gen-z-county-rent", "label": "Inspect the county rent chart I presented" },
+    "galleryPhoto": [
+      { "file": "gmis-2026-gen-z-poster", "label": "See my Gen Z poster at GMiS" },
+      { "file": "gen-z-county-rent", "label": "Inspect the county rent chart I presented" },
+      { "file": "gmis-2026-cahsi-students", "label": "See me with the CAHSI group" },
+      { "file": "sandia-peak-albuquerque", "label": "See Albuquerque from Sandia Peak" }
+    ],
     "year": 2026,
     "dateTime": "2026-09-17",
     "datePrecision": "day",
@@ -1218,6 +1229,7 @@ export const TIMELINE = [
     "dateNote": "The event source records the three-day conference window."
   },
   {
+    "links": [{ "href": "#/research/hadagent-verification-study", "label": "Explore the HadAgent verification study" }],
     "date": "Sep. 2026–present",
     "group": "research",
     "title": "HadAgent verification study",
@@ -1243,6 +1255,7 @@ export const TIMELINE = [
     "datePrecision": "month"
   },
   {
+    "links": [{ "href": "#/security/mobile-acdc", "label": "Explore the Mobile ACDC internship" }],
     "date": "Sep. 2026–present",
     "group": "security",
     "title": "Mobile ACDC · research internship",
@@ -1256,15 +1269,16 @@ export const TIMELINE = [
     "datePrecision": "month"
   },
   {
+    "links": [{ "href": "#/experience/wicys-secretary", "label": "Read about my WiCyS role and PHD4FREE!" }],
     "id": "wicys-secretary",
     "year": 2026, "date": "Sep. 2026–present", "dateTime": "2026-09", "datePrecision": "month",
     "group": "community", "title": "From WiCyS member to chapter secretary",
     "org": "Women in CyberSecurity · Kean University",
     "desc": "Two years after joining WiCyS as a student member, I became chapter secretary. I coordinate events and reach out to speakers, including the guest for our October PHD4FREE! session.",
-    "link": "https://kean.campuslabs.com/engage/organization/wicyskean", "linkLabel": "View the Kean WiCyS chapter profile",
-    "links": [{ "href": "#/timeline/phd4free-2026", "label": "Read how I organized PHD4FREE!" }]
+    "link": "https://kean.campuslabs.com/engage/organization/wicyskean", "linkLabel": "View the Kean WiCyS chapter profile"
   },
   {
+    "links": [{ "href": "#/experience/code-samurai-paid-peer-mentor", "label": "Read about my paid mentoring role" }],
     "date": "Sep. 2026–present",
     "group": "community",
     "title": "Code Samurai peer mentor (paid)",
@@ -1278,6 +1292,7 @@ export const TIMELINE = [
     "datePrecision": "month"
   },
   {
+    "links": [{ "href": "#/projects/cougarctf-2027", "label": "Explore the CougarCTF 2027 project" }],
     "date": "Sep. 2026–present",
     "group": "security",
     "title": "Co-developer · CougarCTF 2027",
@@ -1291,6 +1306,7 @@ export const TIMELINE = [
     "datePrecision": "month"
   },
   {
+    "links": [{ "href": "#/research/where-is-gen-z-living", "label": "Explore the housing study" }],
     "date": "Apr.–Sep. 2026",
     "group": "research",
     "title": "\"Where Is Gen Z Living?\" · NSF IUSE 2026",
@@ -1299,7 +1315,10 @@ export const TIMELINE = [
     "desc": "I aggregated demographic and rent data into 3,114 U.S. counties using compound geographic keys, population weights and rent-specific nonmissing denominators. I then compared the share of residents aged 20–29 with mean rent. The chart’s gentle upward slope and wide spread point to only a weak county-level association.",
     "linkLabel": "View the conference where I presented the study",
     "id": "gen-z-housing",
-    "galleryPhoto": { "file": "gen-z-county-rent", "label": "Inspect the chart from my GMiS poster" },
+    "galleryPhoto": [
+      { "file": "gen-z-county-rent", "label": "Inspect the chart from my GMiS poster" },
+      { "file": "gmis-2026-gen-z-poster", "label": "See my poster at GMiS 2026" }
+    ],
     "evidenceNote": "A May 7, 2026 Scholars Academy selection notice confirms the program. The conference page records where I shared the work.",
     "honor": true,
     "year": 2026,
@@ -1321,6 +1340,10 @@ export const TIMELINE = [
       {
         "href": "https://www.kean.edu/news/kean-cybersecurity-project-identifies-threats-facing-nonprofit-organizations",
         "label": "Kean News feature on NPCIR"
+      },
+      {
+        "href": "#/security/summer-cybersecurity-internship",
+        "label": "Explore the summer internship"
       }
     ],
     "id": "summer-internship",
@@ -1332,6 +1355,7 @@ export const TIMELINE = [
     "dateNote": "These dates cover the WELL Program work period."
   },
   {
+    "links": [{ "href": "#/experience/well-program", "label": "Read about my WELL Program experience" }],
     "date": "May 18–Aug. 14, 2026",
     "group": "programs",
     "title": "WELL Program (Work-Earn-Live-Learn)",
@@ -1358,12 +1382,13 @@ export const TIMELINE = [
     "desc": "I used my closing presentation to connect the summer’s cybersecurity research, STEaM Camp teaching and China exchange. I reflected on how each one changed the way I communicate technical work.",
     "id": "well-presentation",
     "galleryPhoto": { "file": "great-wall-exchange", "label": "See the Great Wall photo" },
-    "links": [{ "href": "assets/gallery/well-presentation-excerpt.pdf", "label": "Read my closing slides (PDF excerpt)" }],
+    "links": [{ "href": "assets/gallery/well-presentation-excerpt.pdf", "label": "Read my closing slides (PDF excerpt)" }, { "href": "#/experience/well-program", "label": "Read about my WELL Program experience" }],
     "year": 2026,
     "dateTime": "2026-08-13",
     "datePrecision": "day"
   },
   {
+    "links": [{ "href": "#/security/steam-camp-teaching", "label": "Explore my STEaM Camp lessons" }],
     "date": "July 2026",
     "group": "security",
     "title": "Teaching cryptography at Port Authority STEaM Camp",
@@ -1393,6 +1418,7 @@ export const TIMELINE = [
     "desc": "Ahead of taking on two club officer roles that fall, I attended Kean’s summer conference for student organization leaders. The sessions covered planning campus events and reporting them through Cougar Link."
   },
   {
+    "links": [{ "href": "#/experience/young-envoys-scholarship", "label": "Read about the Young Envoys exchange" }],
     "date": "June 13–22, 2026",
     "group": "global",
     "title": "Young Envoys Scholarship · Wenzhou & Beijing",
@@ -1400,13 +1426,23 @@ export const TIMELINE = [
     "desc": "The Young Envoys Scholarship funded my place in Wenzhou-Kean University’s Work & Learn exchange. In Beijing, I was one of four student speakers representing Kean before international delegates at a CEAIE event.",
     "id": "china-2026",
     "honor": true,
-    "galleryPhoto": { "file": "beijing-student-address", "label": "See the Beijing address" },
+    "galleryPhoto": [
+      { "file": "wenzhou-shared-dinner", "label": "See dinner in Wenzhou" },
+      { "file": "wenzhou-bridge-at-night", "label": "See the Nantang River at night" },
+      { "file": "wenzhou-dragon-boat", "label": "See a dragon boat at the Wenzhou museum" },
+      { "file": "shuomen-ancient-port-ruins", "label": "See the Shuomen Ancient Port Ruins" },
+      { "file": "wutian-old-street-lanterns", "label": "See the lanterns on Wutian Old Street" },
+      { "file": "beijing-student-address", "label": "See the Beijing address" },
+      { "file": "forbidden-city-hall", "label": "See the Hall of Supreme Harmony" },
+      { "file": "great-wall-ridges", "label": "See the Great Wall outside Beijing" }
+    ],
     "year": 2026,
     "dateTime": "2026-06-13",
     "datePrecision": "day",
     "dateEnd": "2026-06-22"
   },
   {
+    "links": [{ "href": "#/projects/llm-red-team-harness", "label": "Explore the red-team harness project" }],
     "date": "June 2026",
     "group": "security",
     "title": "LLM Red-Team Harness",
@@ -1429,10 +1465,11 @@ export const TIMELINE = [
     "title": "Advanced technical interview practice",
     "org": "CodePath · Advanced Technical Interview Prep (TIP 103)",
     "desc": "Vincent Pronel and I paired in weekly breakout rooms to work through advanced interview problems. We practiced CodePath’s UMPIRE method and built on the data-structure, algorithm and mock-interview work from the intermediate course I’d completed the previous summer.",
-    "link": "#/timeline/codepath-interview-prep",
-    "linkLabel": "My intermediate course in 2025"
+    "link": "https://www.codepath.org/courses/tech-interview-prep",
+    "linkLabel": "Read CodePath’s TIP 103 course description"
   },
   {
+    "galleryPhoto": { "file": "debate-coach-poster-session", "label": "See our poster session in New Orleans" },
     "date": "Feb. 18–Apr. 30, 2026",
     "group": "programs",
     "title": "CRA UR2PhD research course · Debate Coach",
@@ -1441,7 +1478,7 @@ export const TIMELINE = [
     "desc": "With Kiana Nunez and Vincent Pronel, I helped fine-tune a debate coach that challenged users’ premises. We compared a baseline model, one prompted to disagree and one trained on debate data. I refined its tone, tested edge cases, scored arguments with a rubric, checked citations and interviewed users about whether its counterarguments felt fair.",
     "linkLabel": "Explore the Debate Coach repository",
     "id": "debate-coach",
-    "links": [{ "href": "https://github.com/ponzek/DebateCoach/blob/main/Section_A___Group_44___Spring_2026.pdf", "label": "Read our team’s research paper" }],
+    "links": [{ "href": "https://github.com/ponzek/DebateCoach/blob/main/Section_A___Group_44___Spring_2026.pdf", "label": "Read our team’s research paper" }, { "href": "#/research/debate-coach", "label": "Explore the Debate Coach study" }],
     "year": 2026,
     "dateTime": "2026-02-18",
     "datePrecision": "day",
@@ -1458,7 +1495,8 @@ export const TIMELINE = [
     "id": "pocketwatch",
     "links": [
       { "href": "https://devpost.com/software/pocketwatch-6vmc2f", "label": "Read our team submission on Devpost" },
-      { "href": "https://github.com/emanifesto/MVB-KUHACKS", "label": "Browse the PocketWatch source code" }
+      { "href": "https://github.com/emanifesto/MVB-KUHACKS", "label": "Browse the PocketWatch source code" },
+      { "href": "#/projects/pocketwatch", "label": "Explore the PocketWatch project" }
     ],
     "year": 2026,
     "dateTime": "2026-04-25",
@@ -1466,6 +1504,7 @@ export const TIMELINE = [
     "dateEnd": "2026-04-26"
   },
   {
+    "links": [{ "href": "#/research/debate-coach", "label": "Explore the Debate Coach study" }],
     "date": "Apr. 24, 2026",
     "group": "conferences",
     "title": "CRA UR2PhD showcase · New Orleans",
@@ -1474,7 +1513,10 @@ export const TIMELINE = [
     "desc": "I presented Debate Coach with my undergraduate research team. The workshop brought together more than 120 students from 51 universities. At lunch I met Demetrius Hernandez, who later joined me for a graduate-funding event at Kean.",
     "linkLabel": "Read about the CRA UR2PhD program",
     "id": "ur2phd-showcase",
-    "galleryPhoto": { "file": "new-orleans-showcase", "label": "See the showcase opening slide" },
+    "galleryPhoto": [
+      { "file": "new-orleans-showcase", "label": "See the showcase opening slide" },
+      { "file": "debate-coach-poster-session", "label": "See our Debate Coach poster session" }
+    ],
     "year": 2026,
     "dateTime": "2026-04-24",
     "datePrecision": "day"
@@ -1505,6 +1547,7 @@ export const TIMELINE = [
     "links": [{ "href": "#/projects/sonder", "label": "Read the Sonder project case study" }, { "href": "https://figbuild2026.devpost.com/", "label": "View the FigBuild 2026 event page" }]
   },
   {
+    "links": [{ "href": "#/research/adaptive-learning-with-llms", "label": "Explore the adaptive-learning study" }],
     "id": "adaptive-learning-research-days",
     "guideAliases": ["Research Days poster", "Kean Research Days"],
     "year": 2026, "date": "April 2026", "dateTime": "2026-04", "datePrecision": "month",
@@ -1522,6 +1565,7 @@ export const TIMELINE = [
     "linkLabel": "Read Kean’s announcement naming me"
   },
   {
+    "links": [{ "href": "#/experience/ifwy-explorer-seoul", "label": "Read about my IFWY Explorer role" }],
     "date": "Oct. 26–29, 2025",
     "group": "global",
     "title": "IFWY final conference · Seoul",
@@ -1531,13 +1575,26 @@ export const TIMELINE = [
     "linkLabel": "Read UNRISD’s report on the IFWY program",
     "id": "ifwy-seoul",
     "honor": true,
-    "galleryPhoto": { "file": "seoul-forum-posters", "label": "See the Seoul forum posters" },
+    "galleryPhoto": [
+      { "file": "korea-riverside-morning", "label": "See the morning of my first full day in Korea" },
+      { "file": "seoul-forum-posters", "label": "See the Seoul forum posters" },
+      { "file": "ifwy-final-conference-backdrop", "label": "See me at the final conference" },
+      { "file": "ifwy-final-conference-lectern", "label": "See me at the conference lectern" },
+      { "file": "ifwy-big-screen", "label": "See me on the big screen during MBC’s broadcast" },
+      { "file": "ifwy-conference-lunch", "label": "See the dosirak lunch at the conference" },
+      { "file": "ifwy-concert-stage", "label": "See the U&I Concert at Gyeongbokgung" },
+      { "file": "ifwy-concert-light-balloon", "label": "See the U&I concert’s light balloons" },
+      { "file": "ifwy-jinkwansa-performance", "label": "See the hanbok performance at Jinkwansa" },
+      { "file": "jinkwansa-lanterns", "label": "See the lanterns at Jinkwansa" },
+      { "file": "korea-last-morning-selfie", "label": "See my last morning in Korea" }
+    ],
     "year": 2025,
     "dateTime": "2025-10-26",
     "datePrecision": "day",
     "dateEnd": "2025-10-29"
   },
   {
+    "links": [{ "href": "#/experience/nextgen-cyber", "label": "Read about my NextGen Cyber role" }],
     "id": "nextgen-membership",
     "year": 2025,
     "date": "Oct. 22, 2025",
@@ -1551,6 +1608,7 @@ export const TIMELINE = [
     "linkLabel": "View NextGen Cyber’s Cougar Link profile"
   },
   {
+    "links": [{ "href": "#/experience/nextgen-cyber", "label": "Read about my NextGen Cyber role" }],
     "id": "nextgen-roblox",
     "year": 2025, "date": "Oct. 20, 2025", "dateTime": "2025-10-20", "datePrecision": "day",
     "group": "community", "title": "Roblox event with NextGen Cyber",
@@ -1566,9 +1624,12 @@ export const TIMELINE = [
     "org": "Great Minds in STEM · CAHSI academic host · San Diego, CA",
     "desc": "I presented our adaptive-learning poster as first author and sole presenter. The experiments compared generated explanations across synthetic learner profiles. They did not measure student learning gains.",
     "linkLabel": "GMiS 2025 conference dates",
-    "links": [{ "href": "https://greatmindsinstem.org/wp-content/uploads/2023/09/2025-GMiS-Conference-Brochure-V2.pdf#page=11", "label": "See CAHSI's 2025 conference partnership" }],
+    "links": [{ "href": "https://greatmindsinstem.org/wp-content/uploads/2023/09/2025-GMiS-Conference-Brochure-V2.pdf#page=11", "label": "See CAHSI’s 2025 conference partnership" }, { "href": "#/research/adaptive-learning-with-llms", "label": "Explore the adaptive-learning study" }],
     "id": "gmis-2025",
-    "galleryPhoto": { "file": "gmis-adaptive-learning-poster", "label": "See the adaptive-learning poster session" },
+    "galleryPhoto": [
+      { "file": "gmis-adaptive-learning-poster", "label": "See the adaptive-learning poster session" },
+      { "file": "gmis-2025-smash-burger", "label": "See my first smash burger" }
+    ],
     "year": 2025,
     "dateTime": "2025-10-02",
     "datePrecision": "day",
@@ -1577,6 +1638,7 @@ export const TIMELINE = [
     "dateNote": "The source records the conference dates, with the individual presentation day not recorded."
   },
   {
+    "links": [{ "href": "#/experience/ifwy-explorer-seoul", "label": "Read about my IFWY Explorer role" }],
     "date": "Sep. 2–3, 2025",
     "group": "global",
     "title": "IFWY Catalyst · Cornell Tech",
@@ -1585,7 +1647,10 @@ export const TIMELINE = [
     "desc": "I proposed SelectSolar to track retired solar panels, inform reuse or recycling decisions and route viable panels toward low-cost power for schools and nonprofits. The proposal received 97 public upvotes but was not deployed. During the fully funded dialogue, I recommended extended producer responsibility, and my peers elected me to continue the work in Seoul.",
     "linkLabel": "Read UNRISD’s report on the IFWY program",
     "id": "ifwy-cornell",
-    "galleryPhoto": { "file": "cornell-ifwy-dialogue", "label": "See the regional dialogue at Cornell Tech" },
+    "galleryPhoto": [
+      { "file": "cornell-ifwy-dialogue", "label": "See the regional dialogue at Cornell Tech" },
+      { "file": "jinkwansa-temple-pines", "label": "See Jinkwansa, in the Seoul district our group studied" }
+    ],
     "year": 2025,
     "dateTime": "2025-09-02",
     "datePrecision": "day",
@@ -1600,7 +1665,7 @@ export const TIMELINE = [
     "desc": "I prepared and validated role-structured tutoring dialogues across 30,738 synthetic records, then ran the fine-tuning experiments. Holding the question constant, I compared how the model explained the topic to different fictional learner profiles with mentor Dr. Iyadunni Adenuga.",
     "linkLabel": "See the GMiS conference where I presented the project",
     "id": "iuse-2025",
-    "links": [{ "href": "https://github.com/Vaunty/fine-tuned-llm-adaptive-learning", "label": "Explore the data preparation and validation code" }],
+    "links": [{ "href": "https://github.com/Vaunty/fine-tuned-llm-adaptive-learning", "label": "Explore the data preparation and validation code" }, { "href": "#/research/adaptive-learning-with-llms", "label": "Explore the adaptive-learning study" }],
     "evidenceNote": "A May 14, 2025 Scholars Academy selection email confirms the program. The conference page records where I presented the project.",
     "honor": true,
     "year": 2025,
@@ -1609,6 +1674,7 @@ export const TIMELINE = [
     "dateEnd": "2025-08-15"
   },
   {
+    "links": [{ "href": "#/experience/code-samurai-volunteer-peer-mentor", "label": "Read about my volunteer mentoring" }],
     "date": "Jan.–May 2025",
     "group": "community",
     "title": "Code Samurai peer mentor (volunteer)",
@@ -1651,6 +1717,7 @@ export const TIMELINE = [
     "galleryPhoto": { "file": "os-page-replacement", "label": "Preview my page-replacement slides" }
   },
   {
+    "links": [{ "href": "#/projects/spyder-verse", "label": "Explore the Spyder Verse project" }],
     "date": "Mar. 22, 2025",
     "group": "community",
     "title": "Spyder Verse earns a hackathon honorable mention",
@@ -1756,7 +1823,7 @@ export const TIMELINE = [
     "org": "pyOpenSci · Community News",
     "desc": "My proposed Windows instructions for installing Hatch with pipx closed without merging. A maintainer added me to the guide’s contributor list for code and review in May. The August newsletter thanked me by name.",
     "dateLabel": "Newsletter published", "link": "https://www.pyopensci.org/blog/pyos-community-news-aug-2024.html", "linkLabel": "Find my name in the newsletter",
-    "links": [{ "href": "https://github.com/pyOpenSci/python-package-guide/pull/290", "label": "See the maintainer’s contributor credit" }]
+    "links": [{ "href": "https://github.com/pyOpenSci/python-package-guide/pull/290", "label": "See the maintainer’s contributor credit" }, { "href": "#/projects/open-source-contributions", "label": "Read about my open-source contributions" }]
   },
   {
     "date": "May 15–23, 2024",
@@ -1769,7 +1836,8 @@ export const TIMELINE = [
     "links": [
       { "href": "https://github.com/annotated-types/annotated-types/pull/68", "label": "My proposal for iterator typing" },
       { "href": "https://github.com/pyOpenSci/python-package-guide/pull/278", "label": "My Windows setup instructions" },
-      { "href": "https://github.com/pyscript/docs/pull/121", "label": "My PyScript documentation change" }
+      { "href": "https://github.com/pyscript/docs/pull/121", "label": "My PyScript documentation change" },
+      { "href": "#/projects/open-source-contributions", "label": "Read about my open-source contributions" }
     ],
     "id": "pycon-2024",
     "year": 2024,
@@ -1943,7 +2011,7 @@ const BASE_TOPICS = [
   {
     "id": "about",
     "tag": "about me",
-    "title": "Hey, I'm Matthew",
+    "title": "Hey, I’m Matthew",
     "keywords": [
       "who are you",
       "about you",
@@ -1957,15 +2025,15 @@ const BASE_TOPICS = [
       "graduation",
       "class of",
       "gpa",
-      "dean's list",
+      "dean’s list",
       "phd",
       "grad school",
       "future",
       "goal"
     ],
     "facts": [
-      "I'm **Matthew Ngoy**, a computer science student (cybersecurity option) at **Kean University**. I started in fall 2023 and graduate in **May 2027**.",
-      "I'm applying to CS PhD programs for **fall 2027**, and **UT Dallas** is my top target. I met their graduate recruitment director at the GMiS 2026 career fair.",
+      "I’m **Matthew Ngoy**, a computer science student (cybersecurity option) at **Kean University**. I started in fall 2023 and graduate in **May 2027**.",
+      "I’m applying to CS PhD programs for **fall 2027**, and **UT Dallas** is my top target. I met their graduate recruitment director at the GMiS 2026 career fair.",
       "My GPA is 3.52.",
       "What I like most in security is taking a claim and figuring out how you could actually test it."
     ],
@@ -1995,9 +2063,9 @@ const BASE_TOPICS = [
       "inspired"
     ],
     "facts": [
-      "It started with Minecraft. A factions server called **CosmicPvP** gave me my first look at Wireshark and DDoS attacks, and watching servers get knocked offline showed me how systems really break. I left that scene, but the curiosity stayed.",
-      "My path went code.org in elementary school, then **AP Computer Science** (Java and Python) in high school, then CS and security at Kean.",
-      "My high school CS teacher, **Vito Cangelosi**, is my role model. He showed me that mastery is being able to explain something simply. He's an adjunct at Kean now, too."
+      "It started with Minecraft. On a factions server called **CosmicPvP**, I got my first look at Wireshark and DDoS attacks. Watching servers get knocked offline showed me how systems really break. I left that scene, but the curiosity stayed.",
+      "I started with code.org in elementary school, took **AP Computer Science** (Java and Python) in high school, and now study CS and security at Kean.",
+      "My high school CS teacher, **Vito Cangelosi**, is my role model. He showed me that real mastery means you can explain something simply. He teaches at Kean now too, as an adjunct."
     ],
     "next": "ask me about my first tech conference"
   },
@@ -2034,10 +2102,10 @@ const BASE_TOPICS = [
     ],
     "facts": [
       "Languages: **Python**, Java, JavaScript, SQL, PHP and PowerShell.",
-      "Tools I've actually used on projects: Linux, **Docker**, Git, MySQL, SQLite, Node.js, Arduino/ESP8266, Ollama and the OpenAI API.",
-      "I don't hold any industry certifications yet. Everything I list comes from coursework, research and projects."
+      "Tools I’ve actually used on projects: Linux, **Docker**, Git, MySQL, SQLite, Node.js, Arduino/ESP8266, Ollama and the OpenAI API.",
+      "I don’t hold any industry certifications yet. Everything I list comes from coursework, research and projects."
     ],
-    "next": "ask me what I've built"
+    "next": "ask me what I’ve built"
   },
   {
     "id": "pycon",
@@ -2064,7 +2132,7 @@ const BASE_TOPICS = [
     ],
     "facts": [
       "**PyCon US 2024** in Pittsburgh (May 2024, my freshman year) was my first tech conference and the first time I ever traveled alone.",
-      "It's also where I opened my first open-source PRs. I got stuck on a Windows step in **pyOpenSci**'s packaging tutorial, wrote up the fix, and pyOpenSci added me to its contributors list for code and review.",
+      "It’s also where I opened my first open-source PRs. I got stuck on a Windows step in **pyOpenSci**’s packaging tutorial, wrote up the fix, and pyOpenSci added me to its contributors list for code and review.",
       "I also sent a docs correction to **PyScript** and a GroupedMetadata change to annotated-types. None of those three PRs got merged, and that was a good lesson in how open source actually works."
     ],
     "next": "ask me what I did after PyCon"
@@ -2088,8 +2156,8 @@ const BASE_TOPICS = [
       "sophomore"
     ],
     "facts": [
-      "I volunteered as a **Code Samurai** peer mentor from January to May 2025. I'd struggled through Data Structures and Computer Organization, and my Data Structures professor recommended me.",
-      "As a volunteer I helped students one-on-one and tried to steer them to their next debugging step instead of handing over answers. I wanted people to get the help I'd wished I had.",
+      "I volunteered as a **Code Samurai** peer mentor from January to May 2025. I’d struggled through Data Structures and Computer Organization, and my Data Structures professor recommended me.",
+      "As a volunteer I helped students one-on-one and tried to steer them to their next debugging step instead of handing over answers. I wanted people to get the help I’d wished I had.",
       "I paused in summer 2025 to focus on research and projects."
     ],
     "next": "ask me how I came back as a paid mentor"
@@ -2142,10 +2210,10 @@ const BASE_TOPICS = [
       "first author"
     ],
     "facts": [
-      "In summer 2025 (June 23–Aug. 15) I joined Kean's **NSF IUSE** Scholars' Academy with mentor **Dr. Iyadunni Adenuga** on a five-person team studying adaptive learning with LLMs.",
+      "In summer 2025 (June 23–Aug. 15) I joined Kean’s **NSF IUSE** Scholars’ Academy with mentor **Dr. Iyadunni Adenuga** on a five-person team studying adaptive learning with LLMs.",
       "I had very little machine-learning experience, took the fine-tuning job anyway, and learned it from my mentor and YouTube. I wrote Node.js scripts to prepare and check training dialogues, then ran **GPT-3.5 Turbo** fine-tuning jobs.",
       "Our run compared base and fine-tuned answers across nine synthetic learner profiles. We could compare the responses, but we never measured whether students actually learned more.",
-      "I covered **$171** in OpenAI API credits on my own card to keep the runs going. I was first author on our poster and the team's sole presenter at **GMiS 2025**."
+      "I covered **$171** in OpenAI API credits on my own card to keep the runs going. I was first author on our poster and the team’s sole presenter at **GMiS 2025**."
     ],
     "next": "ask me about Debate Coach"
   },
@@ -2176,11 +2244,11 @@ const BASE_TOPICS = [
       "united nations"
     ],
     "facts": [
-      "My way into **IFWY** (International Forum \"We, the Youth\") was a written proposal, **SelectSolar**: a plan to keep retired solar panels out of landfills and get low-cost power to schools and nonprofits.",
-      "That got me selected as a **Catalyst** for the North America Regional Dialogue at **Cornell Tech** in NYC, Sept. 2–3, 2025.",
-      "At Cornell Tech our group worked a scenario about reviving **Eunpyeong District** in Seoul after a 40% budget cut. I pushed **extended producer responsibility**, meaning companies stay responsible for a product's whole life cycle.",
-      "My North American peers then voted me one of **25 Explorers** for the Final Conference in **Seoul** (Oct. 26–29, 2025). IFWY's regional dialogues ran in São Paulo, Bangkok, Gaborone, New York and Geneva, plus a Korean dialogue.",
-      "IFWY was co-organized by **UNRISD** and **MBC**, with Debate Korea handling program communications. **SelectSolar remained a proposal**, not a deployed product."
+      "I got into **IFWY** (the International Forum “We, the Youth”) with a written proposal called **SelectSolar**. It was a plan to keep retired solar panels out of landfills and get low-cost power to schools and nonprofits.",
+      "That proposal got me selected as a **Catalyst** for the North America Regional Dialogue at **Cornell Tech** in NYC on Sept. 2–3, 2025.",
+      "At Cornell Tech, our group worked a scenario about reviving **Eunpyeong District** in Seoul after a 40% budget cut. I pushed for **extended producer responsibility**, which keeps companies responsible for a product’s whole life cycle.",
+      "My North American peers then voted me one of **25 Explorers** for the Final Conference in **Seoul** (Oct. 26–29, 2025). IFWY also held regional dialogues in São Paulo, Bangkok, Gaborone and Geneva, plus a Korean dialogue.",
+      "IFWY was co-organized by **UNRISD** (the UN Research Institute for Social Development) and **MBC**, with Debate Korea handling program communications. SelectSolar stayed a proposal, not a deployed product."
     ],
     "next": "ask me what the Seoul conference was like"
   },
@@ -2232,9 +2300,9 @@ const BASE_TOPICS = [
       "what did you do in korea"
     ],
     "facts": [
-      "My peers elected me one of **25 North American Explorers** for IFWY's final conference in **Seoul, October 26–29, 2025**, after the fully funded Cornell Tech dialogue.",
-      "I contributed environmental recommendations and co-drafted Article I's regional working section in a four-person team. The work connected sustainability proposals with youth policy discussions.",
-      "I participated as an **Explorer**. The forum's youth recommendations are a collective output; they are not UN-adopted policy or a document I authored alone."
+      "My peers elected me one of **25 North American Explorers** for IFWY’s final conference in **Seoul, October 26–29, 2025**. That came after the fully funded Cornell Tech dialogue.",
+      "In Seoul, I contributed environmental recommendations and co-drafted Article I’s regional working section with a four-person team. The work connected sustainability proposals to youth policy discussions.",
+      "I took part as an **Explorer**. The forum’s youth recommendations were a shared output from many delegates. They aren’t official UN policy, and I didn’t write them alone."
     ],
     "next": "ask me how I got to IFWY in the first place"
   },
@@ -2254,7 +2322,7 @@ const BASE_TOPICS = [
       "fake citations",
       "336",
       "sycophancy",
-      "devil's advocate",
+      "devil’s advocate",
       "kiana",
       "vincent",
       "ponze",
@@ -2287,9 +2355,9 @@ const BASE_TOPICS = [
       "cra showcase"
     ],
     "facts": [
-      "Our Debate Coach team applied and was accepted to present at the **CRA UR2PhD** mentoring workshop and research showcase in **New Orleans** on April 24, 2026, with 120+ students from 51 universities.",
-      "**Dr. Pamela Gibbs** said success isn't always \"linearly increasing,\" which I needed to hear. I also had dinner with Google researcher **Dr. Kathryn S. McKinley**.",
-      "I shared a lunch table with Notre Dame PhD student **Demetrius Hernandez** before his panel. Six months later he spoke at the PHD4FREE! event I helped run at Kean.",
+      "Our Debate Coach team was accepted to present at the **CRA UR2PhD** mentoring workshop and research showcase in **New Orleans** on April 24, 2026. It brought together 120+ students from 51 universities.",
+      "**Dr. Pamela Gibbs** said success isn’t always “linearly increasing,” and I needed to hear that. I also had dinner with Google researcher **Dr. Kathryn S. McKinley**.",
+      "I shared a lunch table with Notre Dame PhD student **Demetrius Hernandez** before his panel. Six months later, he spoke at the PHD4FREE! event I helped run at Kean.",
       "The image I left with: a PhD is a tiny dent at the edge of a huge circle of human knowledge."
     ],
     "next": "ask me what happened the day after New Orleans"
@@ -2316,10 +2384,10 @@ const BASE_TOPICS = [
       "vercel"
     ],
     "facts": [
-      "**KeanUHackThis 2026** (Apr. 25–26) started while I was still in New Orleans. I competed; I wasn't an organizer that year. We landed late, our third teammate dropped out, and it was two of us for day two.",
-      "We built **PocketWatch**, a student-discount feed: a Puppeteer scraper of SheerID discounts, an admin page where a human approves each deal, and a **Snowflake Cortex** chatbot that's only fed verified, unexpired deals.",
+      "**KeanUHackThis 2026** (Apr. 25–26) started while I was still in New Orleans. I competed; I wasn’t an organizer that year. We landed late, our third teammate dropped out, and it was two of us for day two.",
+      "We built **PocketWatch**, a student-discount feed: a Puppeteer scraper of SheerID discounts, an admin page where a human approves each deal, and a **Snowflake Cortex** chatbot that’s only fed verified, unexpired deals.",
       "My 4:55 AM commit message was literally \"ugh\" (the mic was starting twice). At 5:41 AM I tried porting the backend to Vercel serverless, then reverted it that morning.",
-      "This year I'm on the sponsor outreach team for **KeanUHackThis 2027**."
+      "This year I’m on the sponsor outreach team for **KeanUHackThis 2027**."
     ],
     "next": "ask me about my summer internship"
   },
@@ -2343,8 +2411,8 @@ const BASE_TOPICS = [
       "flask"
     ],
     "facts": [
-      "My first hackathon was Kean's ACM hackathon in March 2025, the original **KeanUHackThis**. Team **Spyder Verse** (me, Mariah Weatherspoon and John Manganelli) earned an **honorable mention**.",
-      "We used Replit’s coding assistant on our Flask prototype. The chatbot matched keywords, and some features used placeholders during the hackathon."
+      "My first hackathon was Kean’s ACM hackathon in March 2025, the original **KeanUHackThis**. Team **Spyder Verse** (me, Mariah Weatherspoon and John Manganelli) earned an **honorable mention**.",
+      "We built a Flask prototype with help from Replit’s coding assistant. Its chatbot matched keywords, and some features were placeholders during the hackathon."
     ],
     "next": "ask me about my second hackathon, the all-nighter"
   },
@@ -2377,11 +2445,11 @@ const BASE_TOPICS = [
       "career"
     ],
     "facts": [
-      "Summer 2026 was Kean's **WELL** program (Work-Earn-Live-Learn): a 20-hour-a-week internship at the **Kean Center for Cybersecurity** with **Stanley Mierzwa**, plus a career course.",
-      "For the **Non-Profit Cyber Incident Repository** I investigated nonprofit cyber incidents through OSINT, classifying each by CIA-triad impact, CISA sector and TAG Cyber taxonomy.",
-      "I built a browser-controlled smart-home IoT lab on an Arduino MEGA and ESP8266. When one keypad only registered its right-side keys, I confirmed the code worked, documented exactly what failed, and kept the build on schedule.",
+      "Summer 2026 was Kean’s **WELL** program (Work-Earn-Live-Learn): a 20-hour-a-week internship at the **Kean Center for Cybersecurity** with **Stanley Mierzwa**, plus a career course.",
+      "For the **Non-Profit Cyber Incident Repository**, I used OSINT (open-source intelligence) to investigate cyber incidents at nonprofits. I classified each one by its impact on confidentiality, integrity and availability, its CISA sector and the TAG Cyber taxonomy.",
+      "I built a browser-controlled smart-home IoT lab on an Arduino MEGA and ESP8266. When one keypad only registered its right-side keys, I confirmed the code worked, documented exactly what failed and kept the build on schedule.",
       "I also prepared and tested 30 laptops for the summer camp.",
-      "In the career course (taught by Rita Papaleo Ruiz and John C. Raue), the line that stuck with me was: ability gets you considered, but **positioning gets you chosen**."
+      "In the career course, taught by Rita Papaleo Ruiz and John C. Raue, one line stuck with me: ability gets you considered, but **positioning gets you chosen**."
     ],
     "next": "ask me about teaching at the STEaM camp"
   },
@@ -2405,8 +2473,8 @@ const BASE_TOPICS = [
       "students"
     ],
     "facts": [
-      "At the **Port Authority of NY & NJ STEaM Camp** (from July 6, 2026) I taught cryptography, programming and IP addressing across **12 lessons** to **60 high school students**.",
-      "My favorite moment: after I connected a hand-decoded **Caesar cipher** to what code automates, students wrote their own hidden messages and raced to crack each other's."
+      "At the **Port Authority of NY & NJ STEaM Camp**, starting July 6, 2026, I taught cryptography, programming and IP addressing to **60 high school students** across **12 lessons**.",
+      "My favorite moment: after I connected a hand-decoded **Caesar cipher** to what code automates, students wrote their own hidden messages and raced to crack each other’s."
     ],
     "next": "ask me about my trip to China"
   },
@@ -2435,16 +2503,16 @@ const BASE_TOPICS = [
       "anthony",
       "hans",
       "mcdonald",
-      "mcdonald's",
+      "mcdonald’s",
       "alipay",
       "lockbox",
       "great wall",
       "travel"
     ],
     "facts": [
-      "I was a **Young Envoys Scholarship Fellow** in Wenzhou and Beijing from June 13–22, 2026, through the WELL program. I completed Wenzhou-Kean University's Work & Learn exchange.",
-      "I addressed international delegates at a **China Education Association for International Exchange** event as a Kean student representative. The exchange gave me practice communicating across cultures.",
-      "My WELL reflection described dragon boat racing and visiting the Great Wall. The trip pushed me outside my comfort zone."
+      "I was a **Young Envoys Scholarship Fellow** in Wenzhou and Beijing from June 13–22, 2026, through the WELL program. I completed Wenzhou-Kean University’s Work & Learn exchange.",
+      "As a Kean student representative, I addressed international delegates at a **China Education Association for International Exchange** event. The exchange gave me practice communicating across cultures.",
+      "In my WELL reflection, I wrote about dragon boat racing and visiting the Great Wall. The trip pushed me outside my comfort zone."
     ],
     "next": "ask me what I learned from IFWY in Seoul"
   },
@@ -2478,8 +2546,8 @@ const BASE_TOPICS = [
     ],
     "facts": [
       "For my **NSF IUSE 2026** project with Prof. Pao-lien Wang, I studied young-adult concentration and rent across **3,114 U.S. counties**. I was the sole student author and presented at **GMiS 2026**.",
-      "I used compound geographic keys, population weights and rent-specific missing-data rules to aggregate ZIP-level data. MySQL, PHP and JavaScript connected the analysis to county drill-down charts.",
-      "The county-level association between young-adult concentration and rent was weak. Correlation alone cannot explain why people move or establish causation."
+      "I combined ZIP-level data using compound geographic keys, population weights and rent-specific rules for missing data. MySQL, PHP and JavaScript connected the analysis to county drill-down charts.",
+      "Across counties, the link between young-adult concentration and rent was weak. And a correlation alone can’t explain why people move or prove cause and effect."
     ],
     "next": "ask me about grad school plans"
   },
@@ -2509,7 +2577,7 @@ const BASE_TOPICS = [
       "toploc"
     ],
     "facts": [
-      "With **Dr. Boyang Li**, I'm studying what a verifier can actually establish about a claimed AI computation.",
+      "With **Dr. Boyang Li**, I’m studying what a verifier can actually establish about a claimed AI computation.",
       "I directed **AI-run local tests** of a copied HadAgent verifier and disclosed a score-validation gap to the authors. The first author reported fixes; independent retesting is pending. Local tests do not establish deployed-network impact.",
       "My **literature survey** on verifiable LLM inference is a separate, unfinished project. It compares approaches such as trusted hardware, zero-knowledge proofs and interactive verification."
     ],
@@ -2533,15 +2601,15 @@ const BASE_TOPICS = [
     ],
     "facts": [
       "I came back to the **Kean Center for Cybersecurity** as a research intern in September 2026, a separate role from my summer one.",
-      "I'm designing solar-power and rack-energy monitoring for **Mobile ACDC**, the Center's portable teaching data center, with a student teammate. It's design work, not deployed yet.",
-      "I'm also working on a mobile-forensics lab and helping plan a campus CTF."
+      "I’m designing solar-power and rack-energy monitoring for **Mobile ACDC**, the Center’s portable teaching data center, with a student teammate. It’s design work, not deployed yet.",
+      "I’m also working on a mobile-forensics lab and helping plan a campus CTF."
     ],
     "next": "ask me about KEAN CTF"
   },
   {
     "id": "projects",
     "tag": "projects",
-    "title": "Things I've built",
+    "title": "Things I’ve built",
     "keywords": [
       "project",
       "projects",
@@ -2563,7 +2631,7 @@ const BASE_TOPICS = [
       "yoohoo"
     ],
     "facts": [
-      "I'm co-developing **CougarCTF 2027** with two teammates. We check containerized challenges with reference solvers in CI. A player-view review caught a leaked flag and **10 hint/text issues**.",
+      "I’m co-developing **CougarCTF 2027** with two teammates. We check containerized challenges with reference solvers in CI. A player-view review caught a leaked flag and **10 hint/text issues**.",
       "My **LLM Red-Team Harness** records per-probe responses, verdicts and run metadata in JSONL and SQLite. Later re-analysis separated model behavior from safety introduced by output filtering.",
       "This portfolio uses **Blender and three.js** for the frog and vending machine. I wrote the notes the guide uses to answer questions."
     ],
@@ -2589,9 +2657,9 @@ const BASE_TOPICS = [
       "events"
     ],
     "facts": [
-      "I'm Secretary of Kean's **WiCyS** (Women in CyberSecurity) chapter. I coordinated speakers and planning for **PHD4FREE!** on Oct. 16, 2026, and presented research and funding pathways with Demetrius Hernandez to 15 attendees.",
-      "I was inducted into **Upsilon Pi Epsilon** (UPE), the computing honor society, in spring 2026. I'm a member, not an officer.",
-      "I'm a Code Samurai peer mentor and on the KeanUHackThis 2027 sponsor outreach team."
+      "I’m Secretary of Kean’s **WiCyS** (Women in CyberSecurity) chapter. For **PHD4FREE!** on Oct. 16, 2026, I coordinated speakers and planning, and I presented research and funding pathways with Demetrius Hernandez to 15 attendees.",
+      "In spring 2026, I was inducted into **Upsilon Pi Epsilon** (UPE), the computing honor society, as a member.",
+      "I’m also a Code Samurai peer mentor and on the KeanUHackThis 2027 sponsor outreach team."
     ],
     "next": "ask me how New Orleans led to PHD4FREE!"
   },
@@ -2612,8 +2680,8 @@ const BASE_TOPICS = [
       "broadcast"
     ],
     "facts": [
-      "On Nov. 2, 2026 I was on Episode 3 of **Kean C.Y.B.E.R. Talk** (\"Connecting Your Brain to Everyday Risks\") on **WKNJ 90.3 FM** with fellow Center for Cybersecurity interns Paris, Sherwin and Farbah. The ~25-minute broadcast recording is on YouTube and Kean's C.Y.B.E.R. Talk Show page.",
-      "My segments: fake toll texts, finding your path in cybersecurity, public Wi-Fi, and my own first security mistake."
+      "On Nov. 2, 2026, I was on Episode 3 of **Kean C.Y.B.E.R. Talk** (“Connecting Your Brain to Everyday Risks”) on **WKNJ 90.3 FM**, with fellow Center for Cybersecurity interns Paris, Sherwin and Farbah. The recording runs about 25 minutes and is on YouTube and Kean’s C.Y.B.E.R. Talk Show page.",
+      "My segments covered fake toll texts, finding your path in cybersecurity, public Wi-Fi and my own first security mistake."
     ],
     "next": "ask me what to do about a fake toll text"
   },
@@ -2637,8 +2705,8 @@ const BASE_TOPICS = [
     ],
     "facts": [
       "Scammers blast \"unpaid toll\" texts to tons of numbers, and the pressure to pay right now is the giveaway. The link usually goes to a fake payment page.",
-      "If you think you really owe something, open the agency's official app or website yourself. Don't use the link or number in the text.",
-      "Don't reply, not even with **STOP**. That tells the sender your number is active. Forward it to **7726** (SPAM), report it at **ReportFraud.ftc.gov**, then block and delete. Already entered your card? Call your card issuer right away."
+      "If you think you really owe something, open the agency’s official app or website yourself. Don’t use the link or number in the text.",
+      "Don’t reply, not even with **STOP**. That tells the sender your number is active. Forward it to **7726** (SPAM), report it at **ReportFraud.ftc.gov**, then block and delete. Already entered your card? Call your card issuer right away."
     ],
     "next": "ask me about public Wi-Fi"
   },
@@ -2660,9 +2728,9 @@ const BASE_TOPICS = [
       "network"
     ],
     "facts": [
-      "Check which network you're joining: ask staff at a coffee shop, follow IT's instructions on campus. Anyone can set up a fake hotspot with a familiar name.",
-      "Most sites use **HTTPS**, so people nearby can't just read your traffic. But a fake site can use HTTPS too, so still check where you're signing in, and never click through a browser security warning.",
-      "Keep your device updated, turn off auto-connect to public networks, and for something sensitive like banking, use your phone's data or your own hotspot."
+      "Check which network you’re joining. At a coffee shop, ask the staff. On campus, follow IT’s instructions. Anyone can set up a fake hotspot with a familiar name.",
+      "Most sites use **HTTPS**, so people nearby can’t just read your traffic. But a fake site can use HTTPS too, so still check where you’re signing in, and never click through a browser security warning.",
+      "Keep your device updated, turn off auto-connect to public networks, and for something sensitive like banking, use your phone’s data or your own hotspot."
     ],
     "next": "ask me about my first security mistake"
   },
@@ -2685,8 +2753,8 @@ const BASE_TOPICS = [
       "account"
     ],
     "facts": [
-      "Mine was **reusing passwords**. It's convenient, but if one site gets breached, attackers try that password on your other accounts.",
-      "Now I use a **password manager**, so every account gets its own password and I don't memorize any of them.",
+      "Mine was **reusing passwords**. It’s convenient, but if one site gets breached, attackers try that password on your other accounts.",
+      "Now I use a **password manager**, so every account gets its own password and I don’t memorize any of them.",
       "I also used to accept every cookie banner. Some cookies keep you signed in, others track you for ads, so when a site gives you the choice, reject the optional tracking ones."
     ],
     "next": "ask me how to spot a fake toll text"
@@ -2694,7 +2762,7 @@ const BASE_TOPICS = [
   {
     "id": "tip_path",
     "tag": "finding your path in cyber",
-    "title": "How I'm finding my path",
+    "title": "How I’m finding my path",
     "keywords": [
       "career",
       "path",
@@ -2711,7 +2779,7 @@ const BASE_TOPICS = [
     ],
     "facts": [
       "Trying different kinds of work helped me most: digital forensics classes, then looking into cyberattacks on nonprofits during my internship.",
-      "I'm most interested in **AI security research**, especially checking what a system actually did. I like taking a claim and figuring out how you'd test it.",
+      "I’m most interested in **AI security research**, especially checking what a system actually did. I like taking a claim and figuring out how you’d test it.",
       "Try a small task before deciding a role is for you: a guided forensics lab, or writing a simple security policy for a club. Notice which kind of thinking you enjoy."
     ],
     "next": "ask me about my research"
@@ -2735,8 +2803,8 @@ const BASE_TOPICS = [
     ],
     "facts": [
       "On our radio panel, **Paris** discussed how browsing, searches, app activity and location can help advertisers predict interests. A well-targeted ad alone does not prove that a phone recorded a conversation.",
-      "Her tip: audit app permissions (mic, camera, location, contacts, photos) in Settings -> Permission Manager, ask if the app really needs that access, and limit it to 'Only while using'.",
-      "Paris also shared how the **Virtual Cybersecurity Career Challenge** taught her why teamwork and documentation matter so much: setting up a virtual computer, network and user access from scratch, where thorough logs let teammates pick up where someone left off."
+      "Her tip: open your phone’s Settings, find the Permission Manager and audit what each app can use (mic, camera, location, contacts, photos). Ask whether the app really needs that access, and limit it to “Only while using.”",
+      "Paris also explained what the **Virtual Cybersecurity Career Challenge** taught her about teamwork and documentation. Her team set up a virtual computer, network and user access from scratch, and thorough logs let teammates pick up where someone left off."
     ],
     "next": "ask me what Sherwin talked about"
   },
@@ -2757,7 +2825,7 @@ const BASE_TOPICS = [
       "$1,000",
       "1000",
       "scammed 1000",
-      "post where you've been",
+      "post where you’ve been",
       "phishing target",
       "spear phishing",
       "quiz",
@@ -2785,8 +2853,8 @@ const BASE_TOPICS = [
       "personal notes"
     ],
     "facts": [
-      "Our radio panel discussed checking an AI service's privacy and data controls before sharing personal information.",
-      "Privacy settings do not make every document appropriate to upload. Avoid sharing secrets or other people's private information, and check the service's current terms."
+      "Our radio panel discussed checking an AI service’s privacy and data controls before sharing personal information.",
+      "Privacy settings do not make every document appropriate to upload. Avoid sharing secrets or other people’s private information, and check the service’s current terms."
     ],
     "next": "ask me how Sherwin manages cyber burnout"
   },
@@ -2807,7 +2875,7 @@ const BASE_TOPICS = [
       "sherwin burnout"
     ],
     "facts": [
-      "With 24/7 breaking zero-days and constant LLM releases, **Sherwin** emphasized that cyber professionals must maintain a strict work-life balance so technical stress doesn't follow them home.",
+      "With 24/7 breaking zero-days and constant LLM releases, **Sherwin** emphasized that cyber professionals must maintain a strict work-life balance so technical stress doesn’t follow them home.",
       "His approach is spending time on completely unrelated hobbies like shooting billiards, reading, or watching anime so work stress stays at work."
     ],
     "next": "ask me what Sherwin told incoming freshmen"
@@ -2815,7 +2883,7 @@ const BASE_TOPICS = [
   {
     "id": "radio_freshman_advice",
     "tag": "radio · freshman & beginner advice",
-    "title": "Don't overthink it, just dive in",
+    "title": "Don’t overthink it, just dive in",
     "keywords": [
       "freshman",
       "beginner",
@@ -2829,9 +2897,9 @@ const BASE_TOPICS = [
     ],
     "facts": [
       "Reflecting on his early college days, **Sherwin** shared that his biggest obstacle was self-induced **imposter syndrome** from the sheer depth of cybersecurity.",
-      "His advice for freshmen: **'Don't overthink it, just dive in.'** Spin up a home lab, write small security scripts, and learn by doing instead of waiting until you feel ready."
+      "His advice for freshmen: **“Don’t overthink it, just dive in.”** Spin up a home lab, write small security scripts, and learn by doing instead of waiting until you feel ready."
     ],
-    "next": "ask me about Paris's setup for password fatigue"
+    "next": "ask me about Paris’s setup for password fatigue"
   },
   {
     "id": "radio_mfa",
@@ -2868,8 +2936,8 @@ const BASE_TOPICS = [
       "composure"
     ],
     "facts": [
-      "My co-panelist **Sherwin** shared a crucial non-technical habit for students: **attentiveness**. Phishing rarely relies on advanced malware; it relies on people skimming past warning signs like 'urgent bank alert'.",
-      "For landing cyber internships, Sherwin emphasized **interview composure**: technical projects get you considered, but staying calm, collected and communicating with charisma makes employers remember you."
+      "My co-panelist **Sherwin** shared a non-technical habit that matters a lot: **attentiveness**. Phishing rarely relies on advanced malware. It relies on people skimming past warning signs like “urgent bank alert.”",
+      "For landing cyber internships, Sherwin stressed **interview composure**. Technical projects get you considered, but staying calm and communicating with charisma makes employers remember you."
     ],
     "next": "ask me what I covered on public Wi-Fi"
   },
@@ -2895,7 +2963,7 @@ const BASE_TOPICS = [
   {
     "id": "contact",
     "tag": "contact",
-    "title": "Let's talk",
+    "title": "Let’s talk",
     "keywords": [
       "contact",
       "email",
@@ -2913,7 +2981,7 @@ const BASE_TOPICS = [
       "Email me at **ngoym@kean.edu**, find me on GitHub as **Vaunty**, or connect on LinkedIn as **Matthew Ngoy**.",
       "Open the **Industry resume** or **Research resume** tab to read it here. Each viewer includes a Download PDF button."
     ],
-    "next": "ask me what I'm working on now"
+    "next": "ask me what I’m working on now"
   }
 ];
 export const TOPICS = enrichGuideTopics(BASE_TOPICS, TIMELINE);

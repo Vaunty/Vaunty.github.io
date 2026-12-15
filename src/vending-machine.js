@@ -40,13 +40,18 @@ function paintKeyLabelCanvas(ctx, width, height, text, style, { highlighted = fa
   }
   const lines = String(text || '').split('\n').filter(Boolean);
   if (!lines.length) return;
-  const maxW = width * 0.90, maxH = height * 0.86;
-  let size = Math.round(height * (lines.length > 1 ? 0.40 : 0.48));
+  // Wide keys (2026-12-14) are height-capped rather than width-limited: the
+  // widest single word ("Research") fits at 0.54 of the face height, so every
+  // single-line label starts there (within 1% of one shared size), and the
+  // two-line CV labels sit a little tighter (line height 1.0) at 0.44.
+  const twoLine = lines.length > 1, lineGap = twoLine ? 1.0 : 1.06;
+  const maxW = width * 0.90, maxH = height * (twoLine ? 0.90 : 0.86);
+  let size = Math.round(height * (twoLine ? 0.44 : 0.54));
   const minSize = Math.max(24, Math.round(height * 0.16));
   while (size > minSize) {
     ctx.font = `700 ${size}px ${KEY_FONT}`;
     const widest = Math.max(...lines.map(line => ctx.measureText(line).width));
-    const totalH = lines.length * size * 1.06;
+    const totalH = lines.length * size * lineGap;
     if (widest <= maxW && totalH <= maxH) break;
     size -= 2;
   }
@@ -55,9 +60,9 @@ function paintKeyLabelCanvas(ctx, width, height, text, style, { highlighted = fa
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
   ctx.miterLimit = 2;
-  const lineH = size * 1.06;
+  const lineH = size * lineGap;
   // Leave the top-right status LED clear of the long first line on CV keys.
-  const startY = height * (lines.length > 1 ? 0.56 : 0.5) - ((lines.length - 1) * lineH) / 2 + size * 0.03;
+  const startY = height * (twoLine ? 0.56 : 0.5) - ((lines.length - 1) * lineH) / 2 + size * 0.03;
   const drawLines = stroke => lines.forEach((line, i) => {
     const y = startY + i * lineH;
     if (stroke) ctx.strokeText(line, width / 2, y);
@@ -351,7 +356,7 @@ export function createVendingMachine({ scene, camera, loader, stage, onReady, on
       const label = document.createElement('span');
       label.className = 'vending-key-label'; label.textContent = short;
       button.replaceChildren(label);
-      const description = `${full} — ${DRINKS[button.dataset.tab]?.name || 'Explore this section'}`;
+      const description = `${full} (${DRINKS[button.dataset.tab]?.name || 'Explore this section'})`;
       button.setAttribute('aria-label', description); button.title = description;
     }
     const axisCount = (axis, size) => {

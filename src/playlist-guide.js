@@ -55,13 +55,15 @@ export function playlistAnswer(query, stage) {
   }
   if (heldDrink.test(query)) return describeDrink(stage);
   if (wardrobe.test(query) || /\b(?:change|customize|switch) (?:how (?:the|this) (?:site|page|scene) looks|(?:the |this )?(?:backdrop|background|color theme))\b/.test(query)) {
-    return mascotCard('Eight playlists, eight outfits', 'Each playlist cover changes the backdrop, the frog’s outfit, and the collectible beside him. Open **Music** and try **Mood Junkie** for Finn’s white bear hat, then **Matthew** for the MF DOOM mask. You can browse the looks before pressing Play.', ['What music do you like?', 'What is that collectible?']);
+    return mascotCard('Eight playlists, eight outfits', 'Each playlist cover changes the backdrop, the frog’s outfit, and the collectible beside him. Open **Music** and try **Mood Junkie** for Finn’s white bear hat, then **Matthew** for the MF DOOM mask. You can browse the looks before pressing Play.', ['What music do you like?', getPlaylistTheme(stage?.worldId) ? 'What is that collectible?' : 'Why a frog mascot?']);
   }
-  if (playlistTaste.test(query) || /^(?:(?:your|his) )?favou?rite music$/.test(query)) {
+  const favoritePlaylist = /^(?:what is |which is )?(?:your|his) favou?rite playlist$/.test(query);
+  if (favoritePlaylist || playlistTaste.test(query) || /^(?:(?:your|his) )?favou?rite music$/.test(query)) {
     return {
       tag: 'Off duty', topicId: 'hobbies', noteId: 'overview', behavior: 'playlist',
       title: 'Two playlists to try',
-      body: 'I curate eight public playlists. Try **Mood Junkie** for the mix paired with Finn’s world, or **Tune In**, a baile funk and phonk mix I made for a friend. Browse the covers in [Off duty](#/activity).',
+      body: (favoritePlaylist ? 'I haven’t picked a favorite out of my eight public playlists, but try' : 'I curate eight public playlists. Try')
+        + ' **Mood Junkie** for the mix paired with Finn’s world, or **Tune In**, a baile funk and phonk mix I made for a friend. Browse the covers in [Off duty](#/activity).',
       suggestions: ['Which playlist is this?', 'What is on your Off duty page?'],
       actions: [{ label: 'Browse my playlists', tab: 'activity' }],
     };

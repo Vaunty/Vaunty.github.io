@@ -7,7 +7,7 @@ export const BREAKBRICKS_GALLERY_PHOTO = Object.freeze({
   thumb: 'assets/gallery/thumbs/breakbricks-scoring-playtest.webp',
   alt: 'BreakBricks gameplay after a Red-team score, with a glowing blue goal ring, a 1–0 scoreboard, YOU SCORED feedback, and the ball reset to center.',
   title: 'Scoring in BreakBricks',
-  caption: 'A successful throw raises Red to 1–0 as BreakBricks confirms the goal and resets the gold ball to center.',
+  caption: 'Frankie and I playtested BreakBricks together over Discord. Here a throw lands in the ring: Red goes up 1–0, and the game confirms the goal and resets the gold ball to center.',
   href: '#/projects/breakbricks-roblox',
   linkLabel: 'Explore the BreakBricks project',
 });

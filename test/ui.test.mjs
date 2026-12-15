@@ -123,8 +123,8 @@ test('Vending selections open inline pages; the companion answers only explicit,
   ask('What did you contribute to Debate Coach?');
   assert.equal(stage.dataset.answerHeight, '420', 'A longer answer updates the existing anchored slot');
   assert.equal(document.querySelectorAll('#answerText h2').length, 1, 'Keep only the latest full answer');
-  assert.match(document.getElementById('answerText').textContent, /Persuasive is not the same as reliable/);
-  assert.equal(answer.bubbleCard.title,'Persuasive is not the same as reliable','The same answer is supplied to the 3D texture renderer');
+  assert.match(document.getElementById('answerText').textContent, /My part in Debate Coach/);
+  assert.equal(answer.bubbleCard.title,'My part in Debate Coach','The same answer is supplied to the 3D texture renderer');
   const researchFollowups = answer.querySelector('details.answer-followups');
   assert.equal(researchFollowups.querySelector('summary').textContent, 'Follow-ups');
   assert.equal(researchFollowups.open, false, 'Each answer starts with its follow-ups collapsed');
@@ -194,22 +194,23 @@ test('Vending selections open inline pages; the companion answers only explicit,
   assert.equal(answer.hidden, false, 'Both question buttons use the same speech bubble as typed answers');
   assert.equal(answer.parentElement, stage);
   const asked = () => document.querySelector('.asked-question').textContent;
+  const industryQuestions = SECTION_GUIDES.industry.questions.map(([, q]) => q);
   const suggestions = [asked()];
-  while (suggestions.length < 3) {
+  while (suggestions.length < industryQuestions.length) {
     focusedButton.click();
     suggestions.push(asked());
   }
-  assert.deepEqual(new Set(suggestions), new Set(SECTION_GUIDES.industry.questions.map(([, q]) => q)), 'Each section question appears before the next cycle');
+  assert.deepEqual(new Set(suggestions), new Set(industryQuestions), 'Each section question appears before the next cycle');
   focusedButton.click();
   assert.notEqual(asked(), suggestions.at(-1), 'The first question of a new cycle also changes');
-  // Four distinct questions from a portfolio-wide pool cannot all belong to
-  // the three-question industry résumé section, regardless of shuffle order.
+  // One more distinct question than the industry résumé section holds must
+  // come from elsewhere in the portfolio-wide pool, whatever the shuffle order.
   const random = new Set();
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i <= industryQuestions.length; i++) {
     document.getElementById('questionIdea').click();
     random.add(asked());
   }
-  assert.equal(random.size, 4);
+  assert.equal(random.size, industryQuestions.length + 1);
   assert([...random].some(q => !suggestions.includes(q)));
 
   input.value = 'Go home';
@@ -325,6 +326,11 @@ test('Vending selections open inline pages; the companion answers only explicit,
       assert.equal(document.activeElement,filter,'Filtering keeps the same focused button');
       assert.equal(filter.getAttribute('aria-pressed'),'true');
     }
+    const toTop=document.getElementById('sectionTop');
+    assert(panel.querySelector('.section-return').contains(toTop),'Every section ends with a way back to its top');
+    toTop.focus();lastScrollTarget=undefined;toTop.click();
+    assert.equal(document.activeElement,document.getElementById('drawerTitle'),'Back to top lands on the section title');
+    assert.equal(lastScrollTarget,panel,'Back to top scrolls to where the section opened');
     const returns=[...document.querySelectorAll('[data-vending-back]')];
     assert.equal(returns.length,2,'Return controls are available before and after every section');
     returns[key==='projects'||key==='activity'?1:0].click();

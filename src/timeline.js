@@ -58,7 +58,6 @@ function eventMarkup(event, open) {
           ${event.dateNote ? `<p class="tl-date-note">${esc(event.dateNote)}</p>` : ''}
           ${event.evidenceNote ? `<p class="tl-date-note">${esc(event.evidenceNote)}</p>` : ''}
           ${entryLinks('timeline', event)}
-          <a class="tl-permalink" href="#/timeline/${esc(event.id)}" aria-label="Link to ${esc(event.title)}">Link to this milestone</a>
         </div>
       </div>
     </details></article>`;
