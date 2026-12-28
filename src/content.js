@@ -236,6 +236,22 @@ export const TABS = {
         ]
       },
       {
+        "id": "dodge-a-frog",
+        "title": "Dodge a Frog",
+        "org": { "name": "Roblox", "logo": "assets/logos/roblox-r.webp" },
+        "meta": "In development · Private playtests",
+        "desc": "I’m making a Roblox dodgeball game where you throw live frogs. Dive out of the way to save yourself, or risk a catch to bring a teammate back. If your opponent ducks behind cover, try banking a frog off a drum.",
+        "image": {
+          "src": "assets/dodge-a-frog.jpg",
+          "alt": "A player tumbles across the turquoise court beneath the frog spectators. The tip reads “Catch to bring a teammate back.”",
+          "width": 1280, "height": 720
+        },
+        "tags": ["Roblox Studio", "Luau", "Game design"],
+        "people": [
+          { "name": "Matthew Ngoy", "github": "Vaunty", "role": "Creator · AI-assisted development", "avatar": "assets/people/avatar-vaunty.webp" }
+        ]
+      },
+      {
         "id": "breakbricks-roblox",
         "title": "BreakBricks",
         "org": { "name": "Roblox", "logo": "assets/logos/roblox-r.webp" },

@@ -132,6 +132,14 @@ for (const [input, noteId, before = []] of [
   ['Who were your teammates?', 'team', ['Tell me about FigBuild']],
 ]) add(input, { topicId: 'sonder', noteId }, 'FigBuild prototype', before);
 for (const [input, noteId, before = []] of [
+  ['What is Dodge a Frog?', 'overview'],
+  ['Tell me about frog dodgeball', 'overview'],
+  ['Can I play Dodge a Frog?', 'status'],
+  ['What modes does Dodge a Frog have?', 'modes'],
+  ['Can I play it?', 'status', ['What is Dodge a Frog?']],
+  ['What modes are there?', 'modes', ['Tell me about Dodge a Frog']],
+]) add(input, { topicId: 'dodge_a_frog', noteId }, 'Dodge a Frog', before);
+for (const [input, noteId, before = []] of [
   ['Tell me about BreakBricks', 'overview'],
   ['What kind of game is BreakBricks?', 'overview'],
   ['Where is the BreakBricks repository?', 'overview'],

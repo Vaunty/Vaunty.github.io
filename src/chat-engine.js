@@ -588,6 +588,7 @@ export function createPortfolioGuide(topics = TOPICS) {
     const resource = [{ href: entry?.link, label: entry?.linkLabel, kind: entry?.linkKind }, ...(entry?.links || [])]
       .find(link => link.href && (link.kind ? link.kind === (source ? 'source' : 'demo') : kind.test(link.label || '')));
     const label = topic.label;
+    if (!resource && demo && topic.id === 'dodge_a_frog') return topicAnswer(topic, q, false, 'status');
     const base = topicAnswer(topic, '', false, 'overview');
     if (!resource) return { ...base, title: label, body: linkedBody(topic, `The portfolio entry for **${label}** doesn't list a separate ${source ? 'source repository' : 'demo'} link.`) };
     return { ...base, title: label,
@@ -643,6 +644,11 @@ export function createPortfolioGuide(topics = TOPICS) {
     const active = context?.topicId;
     const scoped = (note) => topicAnswer(byId.get(active), q, false, note);
     const topic = byId.get(active);
+    if (active === 'dodge_a_frog') {
+      const followup = followupQuery(q);
+      if (/^(?:where |how )?can i play (?:it|this|the game)(?: now| yet)?$/.test(followup)) return scoped('status');
+      if (/^what (?:game )?modes (?:are there|does it have|can i play)$/.test(followup)) return scoped('modes');
+    }
     if (active === 'fitz') {
       const followup = followupQuery(q);
       // The card links two documented roles. The course roster names all five teammates.

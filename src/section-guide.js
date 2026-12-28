@@ -8,7 +8,7 @@ export const SECTION_GUIDES = {
   projects: {
     intro: 'How do you test a challenge from a player’s side, or keep expired discounts out of a chatbot’s source data? These are two of the problems I’ve worked on. The project notes include team credits, code and demos.',
     overview: 'What have you built?',
-    questions: [['Challenge testing', 'How does CougarCTF use automated checks?'], ['PocketWatch', 'How did PocketWatch keep its answers grounded?'], ['TryOn Fitz', 'What was your part in TryOn Fitz?'], ['Open source', 'Were your PyCon pull requests merged?'], ['Model evaluation', 'What was wrong with the harness’s defense comparison?'], ['This portfolio', 'Is this a real AI chatbot?']],
+    questions: [['Challenge testing', 'How does CougarCTF use automated checks?'], ['PocketWatch', 'How did PocketWatch keep its answers grounded?'], ['Dodge a Frog', 'What is Dodge a Frog?'], ['TryOn Fitz', 'What was your part in TryOn Fitz?'], ['Open source', 'Were your PyCon pull requests merged?'], ['Model evaluation', 'What was wrong with the harness’s defense comparison?'], ['This portfolio', 'Is this a real AI chatbot?']],
   },
   research: {
     intro: 'What makes a convincing answer worth trusting? I’ve studied how a debate coach uses evidence and what a verifier can establish about a model’s output. In a separate housing study, I traced a national pattern back to data for 3,114 counties.',

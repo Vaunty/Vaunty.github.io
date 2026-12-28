@@ -292,6 +292,15 @@ const additions = [
     ],
   },
   {
+    id: 'dodge_a_frog', section: 'projects', tag: 'Dodge a Frog · Roblox Studio', title: 'Dodgeball with live frogs',
+    aliases: ['dodge a frog', 'dodgeafrog', 'frog dodgeball', 'frog game'],
+    notes: [
+      note('overview', 'I’m making **Dodge a Frog** in Roblox Studio with AI assistance. You throw live frogs, bank shots off drums and catch incoming throws to bring teammates back. The game is in private playtesting.'),
+      note('status', '**Dodge a Frog** is still in private playtesting. There’s no public play link yet.', ['status'], ['play', 'public', 'released', 'link', 'available'], 'Can I play Dodge a Frog?'),
+      note('modes', 'In **Practice**, you can repeat a trick shot until you land it. **Quick Play** puts you on a team, **Free for All** pits everyone against each other and **Endless** sends you up against bosses.', ['method'], ['modes', 'practice', 'bosses'], 'What modes does Dodge a Frog have?'),
+    ],
+  },
+  {
     id: 'breakbricks', section: 'projects', tag: 'BreakBricks · Roblox Studio', title: 'Playtesting a one-ball arena',
     aliases: ['breakbricks', 'break bricks', 'one-ball arena', 'roblox course project'],
     notes: [
@@ -499,6 +508,7 @@ export const GUIDE_TARGETS = {
   npcir: ['security', 'summer-cybersecurity-internship'], iot_lab: ['security', 'summer-cybersecurity-internship'],
   well_program: ['experience', 'well-program'], phd4free: ['experience', 'wicys-secretary'],
   sonder: ['projects', 'sonder'],
+  dodge_a_frog: ['projects', 'dodge-a-frog'],
   breakbricks: ['projects', 'breakbricks-roblox'],
   roblox_playtesting: ['activity', 'roblox-playtesting'],
   fitz: ['projects', 'fitz-virtual-try-on'],
@@ -650,7 +660,8 @@ export const GUIDE_RELATED = {
   radio_social_media: ['radio_ai_privacy', 'radio'], radio_ai_privacy: ['radio_social_media', 'radio'],
   radio_burnout: ['hobbies', 'radio'], radio_freshman_advice: ['tip_path', 'radio'], radio_mfa: ['tip_passwords', 'radio'],
   radio_sherwin: ['radio_freshman_advice', 'radio'], radio_research: ['npcir', 'radio'], contact: ['about', 'projects'],
-  fitz: ['sonder', 'projects'], breakbricks: ['roblox_playtesting', 'fitz'], roblox_playtesting: ['breakbricks', 'hobbies'],
+  dodge_a_frog: ['breakbricks', 'roblox_playtesting'],
+  fitz: ['sonder', 'projects'], breakbricks: ['dodge_a_frog', 'roblox_playtesting'], roblox_playtesting: ['breakbricks', 'hobbies'],
   sonder: ['fitz', 'debate_coach'], nextgen: ['cougarctf', 'community'], cougarctf: ['nextgen', 'llm_harness'],
   llm_harness: ['research_verification', 'cougarctf'], inference_survey: ['research_verification', 'llm_harness'],
   npcir: ['iot_lab', 'radio_research'], iot_lab: ['steam_camp', 'npcir'], well_program: ['china', 'well_internship'],
@@ -662,6 +673,7 @@ export const GUIDE_RELATED = {
 // How the guide names a subject when it suggests one. Each prompt is a
 // question the guide answers with that subject's introduction.
 export const GUIDE_PROMPTS = {
+  dodge_a_frog: 'What is Dodge a Frog?',
   about: 'Tell me about yourself', origin: 'How did you get into computer science?', skills: 'What are your technical skills?',
   pycon: 'Tell me about PyCon', samurai_volunteer: 'How did you become a Code Samurai mentor?', samurai_paid: 'Tell me about Code Samurai',
   iuse2025: 'Tell me about adaptive learning', ifwy: 'Tell me about IFWY', ifwy_seoul: 'What did you do in Seoul?',
