@@ -412,7 +412,10 @@ function renderCards(cards) {
     const profiles = new Set((c.people || []).map(profileUrl));
     return `<article class="info-card" id="card-${active}-${esc(c.id)}" data-card-id="${esc(c.id)}" tabindex="-1">
     <header class="work-heading"><div><h3>${esc(c.title)}</h3><p class="info-meta">${linkedPeople(c.meta, profiles)}</p></div>${cardVisual(c)}</header>
-    ${c.image ? `<img class="card-image" src="${esc(c.image.src)}" alt="${esc(c.image.alt)}" width="${c.image.width}" height="${c.image.height}" loading="lazy" decoding="async">` : ''}
+    ${c.image ? `<div class="game-cover">
+      <img class="game-cover-scene" src="${esc(c.image.windup)}" alt="" loading="lazy" decoding="async">
+      <img class="game-cover-title" src="${esc(c.image.src)}" alt="${esc(c.image.alt)}" width="${c.image.width}" height="${c.image.height}" loading="lazy" decoding="async">
+    </div>` : ''}
     <p class="info-desc">${linkedPeople(c.desc, profiles)}</p>
     ${c.id === 'interactive-3d-portfolio' ? cabinetStudy() : c.id === 'breakbricks-roblox' ? breakbricksFigure() : ''}
     <div class="card-footer">${entryLinks(active, c)}

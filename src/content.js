@@ -239,11 +239,12 @@ export const TABS = {
         "id": "dodge-a-frog",
         "title": "Dodge a Frog",
         "org": { "name": "Roblox", "logo": "assets/logos/roblox-r.webp" },
-        "meta": "Roblox · In private playtesting",
-        "desc": "I’m building a 6v6 dodgeball game on Roblox where players throw frogs across seven courts. Grab a frog to attack or keep your hands free to catch one and revive a teammate.",
+        "meta": "Private playtesting · Summer 2027 release target",
+        "desc": "Dodge a Frog is my take on multiplayer dodgeball in Roblox. I’m designing seven courts around trick shots, from bouncing frogs off drums to knocking opponents through glass.",
         "image": {
           "src": "assets/dodge-a-frog.jpg",
-          "alt": "Dodge a Frog cover art. A player winds up to throw a green frog as a crowd of frogs watches from the stands.",
+          "windup": "assets/frog-windup.jpg",
+          "alt": "Dodge a Frog. A smiling player holds a green frog at shoulder height in front of a crowd of frogs.",
           "width": 1280, "height": 720
         },
         "tags": ["Roblox Studio", "Luau", "Game design"],

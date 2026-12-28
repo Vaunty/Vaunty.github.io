@@ -296,7 +296,7 @@ const additions = [
     aliases: ['dodge a frog', 'dodgeafrog', 'frog dodgeball', 'frog game'],
     notes: [
       note('overview', 'I’m making **Dodge a Frog** in Roblox Studio with AI assistance. You throw live frogs, bank shots off drums and catch incoming throws to bring teammates back. The game is in private playtesting.'),
-      note('status', '**Dodge a Frog** is still in private playtesting. There’s no public play link yet.', ['status'], ['play', 'public', 'released', 'link', 'available'], 'Can I play Dodge a Frog?'),
+      note('status', '**Dodge a Frog** is in private playtesting. I’m aiming for a **Summer 2027** release. There’s no public play link yet.', ['status', 'dates'], ['play', 'public', 'released', 'release', 'launch', 'link', 'available'], 'Can I play Dodge a Frog?'),
       note('modes', 'In **Practice**, you can repeat a trick shot until you land it. **Quick Play** puts you on a team, **Free for All** pits everyone against each other and **Endless** sends you up against bosses.', ['method'], ['modes', 'practice', 'bosses'], 'What modes does Dodge a Frog have?'),
     ],
   },
