@@ -240,11 +240,11 @@ export const TABS = {
         "title": "Dodge a Frog",
         "org": { "name": "Roblox", "logo": "assets/logos/roblox-r.webp" },
         "meta": "In development · Private playtests",
-        "desc": "I’m making a Roblox dodgeball game where you throw live frogs. Dive out of the way to save yourself, or risk a catch to bring a teammate back. If your opponent ducks behind cover, try banking a frog off a drum.",
+        "desc": "I’m building a Roblox dodgeball game where the frogs in the stands cheer and the ones on the court get thrown. Duck and the frog becomes your teammate’s problem. Catch it and you can bring a teammate back into the game.",
         "image": {
           "src": "assets/dodge-a-frog.jpg",
-          "alt": "A player tumbles across the turquoise court beneath the frog spectators. The tip reads “Catch to bring a teammate back.”",
-          "width": 1280, "height": 720
+          "alt": "One player leans back as a bright green frog flies inches past their head toward the next player.",
+          "width": 1472, "height": 736
         },
         "tags": ["Roblox Studio", "Luau", "Game design"],
         "people": [
