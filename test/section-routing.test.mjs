@@ -60,6 +60,10 @@ test('Card routes restore on arrival, reveal without rerendering, and recover fi
   player.resetColors();
   assert.equal(portrait.getAttribute('src'), 'assets/section-portraits/base/projects.webp');
   const pocketwatch = document.getElementById('card-projects-pocketwatch');
+  const trailer = document.querySelector('#card-projects-dodge-a-frog video[controls][playsinline]');
+  assert.equal(trailer.getAttribute('src'), 'assets/dodge-a-frog.mp4');
+  assert.equal(trailer.getAttribute('poster'), 'assets/dodge-a-frog.jpg');
+  assert.equal(trailer.preload, 'none');
   assert.equal(pocketwatch.dataset.cardId, 'pocketwatch');
   assert.equal(document.activeElement, pocketwatch);
   assert(pocketwatch.hasAttribute('data-route-highlight'));

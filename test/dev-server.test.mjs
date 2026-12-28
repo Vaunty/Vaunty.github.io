@@ -25,6 +25,19 @@ async function fixture(t, fetchImpl) {
   return { base: `http://127.0.0.1:${server.address().port}`, directory };
 }
 
+test('The trailer supports byte probes and seeking', async t => {
+  const { base, directory } = await fixture(t);
+  await writeFile(join(directory, 'clip.mp4'), '012345');
+  const read = range => fetch(base + '/clip.mp4', { headers: { Range: range } });
+  const probe = await read('bytes=0-1');
+  assert.equal(probe.status, 206);
+  assert.equal(probe.headers.get('content-type'), 'video/mp4');
+  assert.equal(probe.headers.get('content-range'), 'bytes 0-1/6');
+  assert.equal(await probe.text(), '01');
+  assert.equal(await (await read('bytes=4-')).text(), '45');
+  assert.equal((await read('bytes=6-')).status, 416);
+});
+
 test('A running preview begins serving the site as soon as its first build appears', async t => {
   const folder = await mkdtemp(join(tmpdir(), 'portfolio-first-build-'));
   const directory = join(folder, 'dist');

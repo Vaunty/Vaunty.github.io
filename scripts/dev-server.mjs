@@ -8,6 +8,7 @@ const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const activityURL = 'https://matthew-portfolio-activity.matthew-portfolio.workers.dev/v1/activity';
 const unavailable = { steam: { status: 'unavailable' }, finals: { status: 'unavailable' }, spotify: { status: 'unavailable' } };
 const types = {
+  '.mp4': 'video/mp4',
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.wasm': 'application/wasm',
@@ -104,6 +105,19 @@ export function createPreviewServer({ directory = join(projectRoot, 'dist'), fet
       if (notModified(request.headers, etag, modified)) {
         response.writeHead(304, headers);
         return response.end();
+      }
+      // Video players probe and seek with single byte ranges.
+      if (headers['Content-Type'] === 'video/mp4') {
+        headers['Accept-Ranges'] = 'bytes';
+        const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range || '');
+        if (range && request.method === 'GET' && !request.headers['if-range']) {
+          const start = Number(range[1]);
+          const end = Math.min(Number(range[2] || info.size), info.size - 1);
+          if (start > end) return send(416, '', { 'Content-Range': `bytes */${info.size}` });
+          response.writeHead(206, { ...headers, 'Content-Length': end - start + 1, 'Content-Range': `bytes ${start}-${end}/${info.size}` });
+          createReadStream(target, { start, end }).on('error', () => response.destroy()).pipe(response);
+          return;
+        }
       }
       response.writeHead(200, { ...headers, 'Content-Length': info.size });
       if (request.method === 'HEAD') return response.end();
