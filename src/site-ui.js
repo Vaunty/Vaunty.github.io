@@ -412,7 +412,7 @@ function renderCards(cards) {
     const profiles = new Set((c.people || []).map(profileUrl));
     return `<article class="info-card" id="card-${active}-${esc(c.id)}" data-card-id="${esc(c.id)}" tabindex="-1">
     <header class="work-heading"><div><h3>${esc(c.title)}</h3><p class="info-meta">${linkedPeople(c.meta, profiles)}</p></div>${cardVisual(c)}</header>
-    ${c.video ? `<video class="game-trailer" controls playsinline preload="none" poster="${esc(c.video.poster)}"
+    ${c.video ? `<video class="game-trailer" autoplay muted loop playsinline poster="${esc(c.video.poster)}"
       src="${esc(c.video.src)}" width="${c.video.width}" height="${c.video.height}" aria-label="${esc(c.video.label)}">
       <a href="${esc(c.video.src)}">Watch the trailer clip</a>
     </video>` : ''}
